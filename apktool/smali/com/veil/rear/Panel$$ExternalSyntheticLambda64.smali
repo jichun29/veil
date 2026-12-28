@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda64;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$buildBackground$34$com-veil-rear-Panel()V
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$onPrimaryAction$95$com-veil-rear-Panel()V
 
     return-void
 .end method

@@ -3,21 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Landroid/widget/LinearLayout;
-
-.field public final synthetic f$2:Ljava/lang/String;
-
-.field public final synthetic f$3:Ljava/util/Map;
+.field public final synthetic f$1:Landroid/appwidget/AppWidgetHostView;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/util/Map;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/appwidget/AppWidgetHostView;)V
     .locals 0
 
     .line 0
@@ -25,30 +21,46 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$1:Landroid/widget/LinearLayout;
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$2:Ljava/lang/String;
-
-    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$3:Ljava/util/Map;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$1:Landroid/appwidget/AppWidgetHostView;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 4
+.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
+    .locals 11
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$0:Lcom/veil/rear/Panel;
+    move-object v0, p0
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$1:Landroid/widget/LinearLayout;
+    iget-object v1, v0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$2:Ljava/lang/String;
+    iget-object v2, v0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$1:Landroid/appwidget/AppWidgetHostView;
 
-    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda100;->f$3:Ljava/util/Map;
+    move-object v0, v1
 
-    invoke-virtual {v0, v1, v2, v3}, Lcom/veil/rear/Panel;->lambda$fillUnlock$30$com-veil-rear-Panel(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/util/Map;)V
+    move-object v1, v2
+
+    move-object v2, p1
+
+    move v3, p2
+
+    move v4, p3
+
+    move v5, p4
+
+    move/from16 v6, p5
+
+    move/from16 v7, p6
+
+    move/from16 v8, p7
+
+    move/from16 v9, p8
+
+    move/from16 v10, p9
+
+    invoke-virtual/range {v0 .. v10}, Lcom/veil/rear/Panel;->lambda$openCarWidgetControls$151$com-veil-rear-Panel(Landroid/appwidget/AppWidgetHostView;Landroid/view/View;IIIIIIII)V
 
     return-void
 .end method

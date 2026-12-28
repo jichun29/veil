@@ -3,52 +3,36 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/function/Consumer;
 
 
 # instance fields
-.field public final synthetic f$0:Lcom/veil/rear/Panel;
-
-.field public final synthetic f$1:Ljava/lang/String;
-
-.field public final synthetic f$2:Landroid/app/Dialog;
-
-.field public final synthetic f$3:Landroid/widget/TextView;
+.field public final synthetic f$0:J
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/String;Landroid/app/Dialog;Landroid/widget/TextView;)V
+.method public synthetic constructor <init>(J)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$0:Lcom/veil/rear/Panel;
-
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$1:Ljava/lang/String;
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$2:Landroid/app/Dialog;
-
-    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$3:Landroid/widget/TextView;
+    iput-wide p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$0:J
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 4
+.method public final accept(Ljava/lang/Object;)V
+    .locals 2
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$0:Lcom/veil/rear/Panel;
+    iget-wide v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$0:J
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$1:Ljava/lang/String;
+    check-cast p1, Ljava/lang/Boolean;
 
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$2:Landroid/app/Dialog;
-
-    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda35;->f$3:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1, v2, v3}, Lcom/veil/rear/Panel;->lambda$showMakerCar$162$com-veil-rear-Panel(Ljava/lang/String;Landroid/app/Dialog;Landroid/widget/TextView;)V
+    invoke-static {v0, v1, p1}, Lcom/veil/rear/Panel;->lambda$handleDebugCommand$241(JLjava/lang/Boolean;)V
 
     return-void
 .end method

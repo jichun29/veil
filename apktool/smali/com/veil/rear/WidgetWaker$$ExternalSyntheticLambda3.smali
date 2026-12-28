@@ -22,7 +22,7 @@
     .locals 0
 
     .line 0
-    invoke-static {p1}, Lcom/veil/rear/WidgetWaker;->lambda$open$10(Landroid/media/ImageReader;)V
+    invoke-static {p1}, Lcom/veil/rear/WidgetWaker;->lambda$open$15(Landroid/media/ImageReader;)V
 
     return-void
 .end method

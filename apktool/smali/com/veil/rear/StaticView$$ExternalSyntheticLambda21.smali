@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/Consumer;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final accept(Ljava/lang/Object;)V
+.method public final onClick(Landroid/view/View;)V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda21;->f$0:Lcom/veil/rear/StaticView;
 
-    check-cast p1, Landroid/view/MotionEvent;
-
-    invoke-static {v0, p1}, Lcom/veil/rear/StaticView;->$r8$lambda$HW6lwZ8lGlqFxLB7XQkgk7vV_dw(Lcom/veil/rear/StaticView;Landroid/view/MotionEvent;)V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/StaticView;->lambda$new$5$com-veil-rear-StaticView(Landroid/view/View;)V
 
     return-void
 .end method

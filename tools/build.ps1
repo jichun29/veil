@@ -5,7 +5,7 @@ param(
     [string]$Signer = "C:\apkwork\uber-apk-signer.jar",
     [string]$Keystore = "$Root\veil.jks",
     [string]$KsAlias = "veil",
-    [string]$KsPass = $env:VEIL_KS_PASS
+    [string]$KsPass = "veil123456"
 )
 
 $ErrorActionPreference = "Stop"

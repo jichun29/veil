@@ -3,19 +3,23 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLongClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Lcom/veil/rear/PresetStore$Preset;
+.field public final synthetic f$1:Lcom/veil/rear/ShellDisplay;
 
-.field public final synthetic f$2:Landroid/app/Dialog;
+.field public final synthetic f$2:Ljava/lang/String;
+
+.field public final synthetic f$3:I
+
+.field public final synthetic f$4:Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/PresetStore$Preset;Landroid/app/Dialog;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/ShellDisplay;Ljava/lang/String;ILjava/lang/String;)V
     .locals 0
 
     .line 0
@@ -23,28 +27,34 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$1:Lcom/veil/rear/PresetStore$Preset;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$1:Lcom/veil/rear/ShellDisplay;
 
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$2:Landroid/app/Dialog;
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$2:Ljava/lang/String;
+
+    iput p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$3:I
+
+    iput-object p5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$4:Ljava/lang/String;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onLongClick(Landroid/view/View;)Z
-    .locals 3
+.method public final run()V
+    .locals 5
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$1:Lcom/veil/rear/PresetStore$Preset;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$1:Lcom/veil/rear/ShellDisplay;
 
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$2:Landroid/app/Dialog;
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$2:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, v2, p1}, Lcom/veil/rear/Panel;->lambda$showPresets$86$com-veil-rear-Panel(Lcom/veil/rear/PresetStore$Preset;Landroid/app/Dialog;Landroid/view/View;)Z
+    iget v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$3:I
 
-    move-result p1
+    iget-object v4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda89;->f$4:Ljava/lang/String;
 
-    return p1
+    invoke-virtual {v0, v1, v2, v3, v4}, Lcom/veil/rear/Panel;->lambda$keepInCast$179$com-veil-rear-Panel(Lcom/veil/rear/ShellDisplay;Ljava/lang/String;ILjava/lang/String;)V
+
+    return-void
 .end method

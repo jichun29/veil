@@ -3,34 +3,34 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnDismissListener;
 
 
 # instance fields
-.field public final synthetic f$0:Lcom/veil/rear/Panel;
+.field public final synthetic f$0:Lcom/veil/rear/CarModel;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/CarModel;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda47;->f$0:Lcom/veil/rear/Panel;
+    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda47;->f$0:Lcom/veil/rear/CarModel;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
+.method public final onDismiss(Landroid/content/DialogInterface;)V
     .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda47;->f$0:Lcom/veil/rear/Panel;
+    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda47;->f$0:Lcom/veil/rear/CarModel;
 
-    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$showPresets$87$com-veil-rear-Panel()V
+    invoke-static {v0, p1}, Lcom/veil/rear/Panel;->lambda$showModel$226(Lcom/veil/rear/CarModel;Landroid/content/DialogInterface;)V
 
     return-void
 .end method

@@ -9,19 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/WidgetWaker;
 
-.field public final synthetic f$1:I
+.field public final synthetic f$1:Ljava/lang/String;
 
-.field public final synthetic f$2:Z
-
-.field public final synthetic f$3:[Ljava/lang/String;
-
-.field public final synthetic f$4:Lcom/veil/rear/ShellDisplay$Codes;
-
-.field public final synthetic f$5:Ljava/lang/String;
+.field public final synthetic f$2:I
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/WidgetWaker;IZ[Ljava/lang/String;Lcom/veil/rear/ShellDisplay$Codes;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/WidgetWaker;Ljava/lang/String;I)V
     .locals 0
 
     .line 0
@@ -29,15 +23,9 @@
 
     iput-object p1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$0:Lcom/veil/rear/WidgetWaker;
 
-    iput p2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$1:I
+    iput-object p2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$1:Ljava/lang/String;
 
-    iput-boolean p3, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$2:Z
-
-    iput-object p4, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$3:[Ljava/lang/String;
-
-    iput-object p5, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$4:Lcom/veil/rear/ShellDisplay$Codes;
-
-    iput-object p6, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$5:Ljava/lang/String;
+    iput p3, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$2:I
 
     return-void
 .end method
@@ -45,22 +33,16 @@
 
 # virtual methods
 .method public final run()V
-    .locals 6
+    .locals 3
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$0:Lcom/veil/rear/WidgetWaker;
 
-    iget v1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$1:I
+    iget-object v1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$1:Ljava/lang/String;
 
-    iget-boolean v2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$2:Z
+    iget v2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$2:I
 
-    iget-object v3, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$3:[Ljava/lang/String;
-
-    iget-object v4, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$4:Lcom/veil/rear/ShellDisplay$Codes;
-
-    iget-object v5, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda6;->f$5:Ljava/lang/String;
-
-    invoke-virtual/range {v0 .. v5}, Lcom/veil/rear/WidgetWaker;->lambda$wake$2$com-veil-rear-WidgetWaker(IZ[Ljava/lang/String;Lcom/veil/rear/ShellDisplay$Codes;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/WidgetWaker;->lambda$wake$3$com-veil-rear-WidgetWaker(Ljava/lang/String;I)V
 
     return-void
 .end method

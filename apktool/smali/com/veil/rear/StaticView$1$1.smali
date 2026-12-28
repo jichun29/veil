@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 220
+    .line 227
     iput p2, p0, Lcom/veil/rear/StaticView$1$1;->val$target:I
 
     iput-object p1, p0, Lcom/veil/rear/StaticView$1$1;->this$1:Lcom/veil/rear/StaticView$1;
@@ -49,7 +49,7 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .locals 2
 
-    .line 222
+    .line 229
     iget-object p1, p0, Lcom/veil/rear/StaticView$1$1;->this$1:Lcom/veil/rear/StaticView$1;
 
     iget-object p1, p1, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
@@ -72,33 +72,33 @@
 
     invoke-static {p1, v0}, Lcom/veil/rear/StaticView;->-$$Nest$fputdockPage(Lcom/veil/rear/StaticView;I)V
 
-    .line 223
+    .line 230
     iget-object p1, p0, Lcom/veil/rear/StaticView$1$1;->this$1:Lcom/veil/rear/StaticView$1;
 
     const/4 v0, 0x0
 
     iput v0, p1, Lcom/veil/rear/StaticView$1;->offset:F
 
-    .line 224
+    .line 231
     iget-object p1, p0, Lcom/veil/rear/StaticView$1$1;->this$1:Lcom/veil/rear/StaticView$1;
 
     const/4 v0, 0x0
 
     iput-object v0, p1, Lcom/veil/rear/StaticView$1;->neighbor:Landroid/graphics/Bitmap;
 
-    .line 225
+    .line 232
     iget-object p1, p0, Lcom/veil/rear/StaticView$1$1;->this$1:Lcom/veil/rear/StaticView$1;
 
     const/4 v1, -0x1
 
     iput v1, p1, Lcom/veil/rear/StaticView$1;->neighborPage:I
 
-    .line 226
+    .line 233
     iget-object p1, p0, Lcom/veil/rear/StaticView$1$1;->this$1:Lcom/veil/rear/StaticView$1;
 
     iput-object v0, p1, Lcom/veil/rear/StaticView$1;->settling:Landroid/animation/ValueAnimator;
 
-    .line 227
+    .line 234
     iget-object p1, p0, Lcom/veil/rear/StaticView$1$1;->this$1:Lcom/veil/rear/StaticView$1;
 
     iget-object p1, p1, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
@@ -113,6 +113,6 @@
 
     invoke-static {p1, v0}, Lcom/veil/rear/StaticView;->-$$Nest$mbuildDock(Lcom/veil/rear/StaticView;Ljava/util/List;)V
 
-    .line 228
+    .line 235
     return-void
 .end method

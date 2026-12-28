@@ -3,14 +3,25 @@
 .source "RearClock.java"
 
 
+# instance fields
+.field private final background:Landroid/graphics/drawable/GradientDrawable;
+
+
 # direct methods
 .method constructor <init>(Landroid/content/Context;Lcom/veil/rear/Panel;)V
     .locals 3
 
-    .line 15
+    .line 19
     invoke-direct {p0, p1}, Landroid/widget/TextClock;-><init>(Landroid/content/Context;)V
 
     .line 16
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    iput-object v0, p0, Lcom/veil/rear/RearClock;->background:Landroid/graphics/drawable/GradientDrawable;
+
+    .line 20
     invoke-static {p1}, Lcom/veil/rear/Panel;->rearFit(Landroid/content/Context;)Lcom/veil/rear/RearFit;
 
     move-result-object p1
@@ -19,21 +30,18 @@
 
     move-result p1
 
-    .line 17
-    const-string v0, "HH:mm"
+    .line 21
+    const-string v0, "h:mm"
 
     invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->setFormat12Hour(Ljava/lang/CharSequence;)V
 
-    .line 18
+    .line 22
+    const-string v0, "H:mm"
+
     invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->setFormat24Hour(Ljava/lang/CharSequence;)V
 
-    .line 19
-    const/4 v0, -0x1
-
-    invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->setTextColor(I)V
-
-    .line 20
-    const/high16 v0, 0x3f800000    # 1.0f
+    .line 23
+    const v0, 0x3f99999a    # 1.2f
 
     mul-float/2addr v0, p1
 
@@ -41,175 +49,132 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/veil/rear/RearClock;->setTextSize(IF)V
 
-    .line 21
+    .line 24
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->setSingleLine(Z)V
 
-    .line 22
+    .line 25
     const/16 v2, 0x11
 
     invoke-virtual {p0, v2}, Lcom/veil/rear/RearClock;->setGravity(I)V
 
-    .line 23
-    sget-object v2, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
-
-    invoke-virtual {p0, v2, v0}, Lcom/veil/rear/RearClock;->setTypeface(Landroid/graphics/Typeface;I)V
-
-    .line 24
-    invoke-virtual {p0, v1}, Lcom/veil/rear/RearClock;->setIncludeFontPadding(Z)V
-
-    .line 25
-    const v0, 0x3fd9999a    # 1.7f
-
-    mul-float/2addr v0, p1
-
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
-
-    move-result v0
-
-    invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->setMinHeight(I)V
-
     .line 26
-    const v0, 0x3f19999a    # 0.6f
+    const-string v2, "sans-serif-medium"
 
-    mul-float/2addr v0, p1
+    invoke-static {v2, v0}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+    move-result-object v2
 
-    move-result v0
+    invoke-virtual {p0, v2}, Lcom/veil/rear/RearClock;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 27
-    invoke-virtual {p0, v0, v1, v0, v1}, Lcom/veil/rear/RearClock;->setPadding(IIII)V
-
-    .line 28
-    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    invoke-virtual {p0, v1, v1, v1, v1}, Lcom/veil/rear/RearClock;->setPadding(IIII)V
 
     .line 29
-    const/high16 v1, 0x78000000
+    const v1, -0x6b000001
 
-    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {p0, v1}, Lcom/veil/rear/RearClock;->setTextColor(I)V
 
     .line 30
-    const/high16 v1, 0x40000000    # 2.0f
+    iget-object v1, p0, Lcom/veil/rear/RearClock;->background:Landroid/graphics/drawable/GradientDrawable;
 
-    mul-float/2addr v1, p1
-
-    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    invoke-virtual {v1, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     .line 31
-    invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    iget-object p1, p0, Lcom/veil/rear/RearClock;->background:Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-virtual {p0, p1}, Lcom/veil/rear/RearClock;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 32
-    new-instance v0, Lcom/veil/rear/RearClock$$ExternalSyntheticLambda0;
-
-    invoke-direct {v0, p2}, Lcom/veil/rear/RearClock$$ExternalSyntheticLambda0;-><init>(Lcom/veil/rear/Panel;)V
-
-    invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->over(Z)V
 
     .line 33
-    new-instance p2, Lcom/veil/rear/RearClock$$ExternalSyntheticLambda1;
+    new-instance p1, Lcom/veil/rear/RearClock$$ExternalSyntheticLambda0;
 
-    invoke-direct {p2, p0, p1}, Lcom/veil/rear/RearClock$$ExternalSyntheticLambda1;-><init>(Lcom/veil/rear/RearClock;F)V
+    invoke-direct {p1, p2}, Lcom/veil/rear/RearClock$$ExternalSyntheticLambda0;-><init>(Lcom/veil/rear/Panel;)V
 
-    invoke-virtual {p0, p2}, Lcom/veil/rear/RearClock;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
+    invoke-virtual {p0, p1}, Lcom/veil/rear/RearClock;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 41
+    .line 34
     return-void
 .end method
 
 .method static synthetic lambda$new$0(Lcom/veil/rear/Panel;Landroid/view/View;)V
     .locals 0
 
-    .line 32
+    .line 33
     invoke-virtual {p0}, Lcom/veil/rear/Panel;->clockHome()V
 
     return-void
 .end method
 
-
-# virtual methods
-.method synthetic lambda$new$1$com-veil-rear-RearClock(FLandroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-    .locals 4
-
-    .line 34
-    invoke-virtual {p3}, Landroid/view/WindowInsets;->getDisplayCutout()Landroid/view/DisplayCutout;
-
-    move-result-object p2
-
-    .line 35
-    invoke-virtual {p0}, Lcom/veil/rear/RearClock;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
-
-    .line 36
-    const/4 v1, 0x0
-
-    if-nez p2, :cond_0
-
-    move v2, v1
-
-    goto :goto_0
-
-    :cond_0
-    invoke-virtual {p2}, Landroid/view/DisplayCutout;->getSafeInsetTop()I
-
-    move-result v2
-
-    :goto_0
-    const v3, 0x3f19999a    # 0.6f
-
-    mul-float/2addr v3, p1
-
-    invoke-static {v3}, Ljava/lang/Math;->round(F)I
-
-    move-result v3
-
-    add-int/2addr v2, v3
-
-    iput v2, v0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+.method static place(Landroid/content/Context;)Landroid/widget/FrameLayout$LayoutParams;
+    .locals 5
 
     .line 37
-    if-nez p2, :cond_1
+    invoke-static {p0}, Lcom/veil/rear/Panel;->rearFit(Landroid/content/Context;)Lcom/veil/rear/RearFit;
 
-    goto :goto_1
+    move-result-object p0
 
-    :cond_1
-    invoke-virtual {p2}, Landroid/view/DisplayCutout;->getSafeInsetRight()I
+    invoke-virtual {p0}, Lcom/veil/rear/RearFit;->rem()F
+
+    move-result p0
+
+    .line 38
+    new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    const v1, 0x40933333    # 4.6f
+
+    mul-float/2addr v1, p0
+
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
 
     move-result v1
 
-    :goto_1
-    const p2, 0x3fe66666    # 1.8f
+    const/high16 v2, 0x40000000    # 2.0f
 
-    mul-float/2addr p1, p2
+    mul-float/2addr v2, p0
 
-    invoke-static {p1}, Ljava/lang/Math;->round(F)I
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
 
-    move-result p1
+    move-result v3
 
-    add-int/2addr v1, p1
+    const v4, 0x800035
 
-    iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
-
-    .line 38
-    invoke-virtual {p0, v0}, Lcom/veil/rear/RearClock;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v0, v1, v3, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
     .line 39
-    return-object p3
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    .line 40
+    const v1, 0x40066666    # 2.1f
+
+    mul-float/2addr p0, v1
+
+    invoke-static {p0}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    iput p0, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+
+    .line 41
+    return-object v0
 .end method
 
+
+# virtual methods
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .locals 2
 
-    .line 44
+    .line 48
     invoke-super {p0, p1}, Landroid/widget/TextClock;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 45
+    .line 49
     invoke-virtual {p0}, Lcom/veil/rear/RearClock;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
@@ -238,6 +203,27 @@
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 46
+    .line 50
+    return-void
+.end method
+
+.method over(Z)V
+    .locals 1
+
+    .line 45
+    iget-object v0, p0, Lcom/veil/rear/RearClock;->background:Landroid/graphics/drawable/GradientDrawable;
+
+    if-eqz p1, :cond_0
+
+    const p1, -0x40b8b4ae
+
+    goto :goto_0
+
+    :cond_0
+    const p1, 0x29ffffff
+
+    :goto_0
+    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
     return-void
 .end method

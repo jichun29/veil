@@ -77,7 +77,7 @@
 
     sput-object v0, Lcom/veil/rear/CarWidgetReadings;->RANGES:[Ljava/lang/String;
 
-    .line 65
+    .line 74
     const-string v0, "\u7eaf\u7535\u7eed\u822a"
 
     const-string v1, "battery"
@@ -130,7 +130,7 @@
 
     sput-object v0, Lcom/veil/rear/CarWidgetReadings;->FACTS:[[Ljava/lang/String;
 
-    .line 86
+    .line 119
     const-string v0, "([0-9]+(?:[.,][0-9]+)?)\\s*(\\S+)"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -166,7 +166,7 @@
         }
     .end annotation
 
-    .line 88
+    .line 121
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
@@ -189,7 +189,7 @@
 
     if-gt v0, v1, :cond_0
 
-    .line 89
+    .line 122
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -214,7 +214,7 @@
 
     invoke-interface {p0, p1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 90
+    .line 123
     :cond_0
     return-void
 .end method
@@ -741,29 +741,29 @@
 .end method
 
 .method static page(Ljava/lang/String;)Lorg/json/JSONObject;
-    .locals 11
+    .locals 12
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Lorg/json/JSONException;
         }
     .end annotation
 
-    .line 69
+    .line 78
     invoke-static {p0}, Lcom/veil/rear/CarWidgetReadings;->values(Ljava/lang/String;)Ljava/util/Map;
 
     move-result-object p0
 
-    .line 70
+    .line 79
     invoke-static {p0}, Lcom/veil/rear/CarWidgetReadings;->gauge(Ljava/util/Map;)[Ljava/lang/String;
 
     move-result-object v0
 
-    .line 71
+    .line 80
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 72
+    .line 81
     sget-object v2, Lcom/veil/rear/CarWidgetReadings;->FACTS:[[Ljava/lang/String;
 
     array-length v3, v2
@@ -773,177 +773,252 @@
     move v5, v4
 
     :goto_0
-    const/4 v6, 0x1
+    const-string v6, "text"
+
+    const-string v7, "name"
+
+    const/4 v8, 0x1
 
     if-ge v5, v3, :cond_2
 
-    aget-object v7, v2, v5
+    aget-object v9, v2, v5
 
-    aget-object v8, v7, v4
+    aget-object v10, v9, v4
 
-    invoke-interface {p0, v8}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+    invoke-interface {p0, v10}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
-    move-result v8
+    move-result v10
 
-    if-eqz v8, :cond_1
+    if-eqz v10, :cond_1
 
     if-eqz v0, :cond_0
 
-    aget-object v8, v0, v6
+    aget-object v10, v0, v8
 
-    aget-object v9, v7, v4
+    aget-object v11, v9, v4
 
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v8
+    move-result v10
 
-    if-nez v8, :cond_1
+    if-nez v10, :cond_1
 
-    .line 73
+    .line 82
     :cond_0
-    new-instance v8, Lorg/json/JSONObject;
+    new-instance v10, Lorg/json/JSONObject;
 
-    invoke-direct {v8}, Lorg/json/JSONObject;-><init>()V
+    invoke-direct {v10}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v9, "name"
+    aget-object v11, v9, v4
 
-    aget-object v10, v7, v4
+    invoke-virtual {v10, v7, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    invoke-virtual {v8, v9, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    move-result-object v7
 
-    move-result-object v8
+    aget-object v10, v9, v4
 
-    aget-object v9, v7, v4
+    invoke-interface {p0, v10}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-interface {p0, v9}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v10
 
-    move-result-object v9
+    invoke-virtual {v7, v6, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    const-string v10, "text"
+    move-result-object v6
 
-    invoke-virtual {v8, v10, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    const-string v7, "icon"
 
-    move-result-object v8
+    aget-object v8, v9, v8
 
-    const-string v9, "icon"
-
-    aget-object v6, v7, v6
-
-    invoke-virtual {v8, v9, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v6, v7, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     move-result-object v6
 
     invoke-virtual {v1, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 72
+    .line 81
     :cond_1
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_0
 
-    .line 74
+    .line 83
     :cond_2
-    sget-object v2, Lcom/veil/rear/CarWidgetReadings;->TOTAL:Ljava/util/regex/Pattern;
+    const-string v2, "\u603b\u7eed\u822a"
 
-    const-string v3, "\u603b\u7eed\u822a"
+    const-string v3, ""
 
-    const-string v5, ""
-
-    invoke-interface {p0, v3, v5}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Ljava/lang/CharSequence;
-
-    invoke-virtual {v2, v3}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    invoke-interface {p0, v2, v3}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 75
-    invoke-virtual {v2}, Ljava/util/regex/Matcher;->matches()Z
+    check-cast v2, Ljava/lang/String;
 
-    move-result v3
+    .line 84
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
-    .line 76
-    if-nez v3, :cond_3
+    move-result v5
 
-    if-nez v0, :cond_3
+    if-eqz v5, :cond_4
+
+    .line 85
+    invoke-static {p0}, Lcom/veil/rear/CarWidgetReadings;->whole(Ljava/util/Map;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 87
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_4
 
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
-    move-result v7
+    move-result v5
 
-    if-nez v7, :cond_3
+    if-lez v5, :cond_4
+
+    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
+
+    move-result v5
+
+    sub-int/2addr v5, v8
+
+    :goto_1
+    if-ltz v5, :cond_4
+
+    .line 88
+    invoke-virtual {v1, v5}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v9
+
+    invoke-virtual {v9, v7}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    const-string v10, "\u7eed\u822a"
+
+    invoke-virtual {v9, v10}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_3
+
+    invoke-virtual {v1, v5}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v9
+
+    invoke-virtual {v9, v6}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v9, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_3
+
+    invoke-virtual {v1, v5}, Lorg/json/JSONArray;->remove(I)Ljava/lang/Object;
+
+    .line 87
+    :cond_3
+    add-int/lit8 v5, v5, -0x1
+
+    goto :goto_1
+
+    .line 90
+    :cond_4
+    sget-object v5, Lcom/veil/rear/CarWidgetReadings;->TOTAL:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v5, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v2
+
+    .line 91
+    invoke-virtual {v2}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result v5
+
+    .line 92
+    if-nez v5, :cond_5
+
+    if-nez v0, :cond_5
+
+    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
+
+    move-result v6
+
+    if-nez v6, :cond_5
 
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 77
-    :cond_3
-    new-instance v7, Lorg/json/JSONObject;
-
-    invoke-direct {v7}, Lorg/json/JSONObject;-><init>()V
-
-    .line 78
-    if-eqz v3, :cond_4
-
-    invoke-virtual {v2, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v8
-
-    goto :goto_1
-
-    :cond_4
-    if-eqz v0, :cond_5
-
-    aget-object v8, v0, v4
-
-    goto :goto_1
-
+    .line 93
     :cond_5
-    move-object v8, v5
+    new-instance v6, Lorg/json/JSONObject;
 
-    :goto_1
-    const-string v9, "range"
+    invoke-direct {v6}, Lorg/json/JSONObject;-><init>()V
 
-    invoke-virtual {v7, v9, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    .line 94
+    if-eqz v5, :cond_6
 
-    .line 79
-    if-eqz v3, :cond_6
+    invoke-virtual {v2, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
-    const/4 v3, 0x2
-
-    invoke-virtual {v2, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    const-string v3, "(?i)^km$"
-
-    const-string v6, "km"
-
-    invoke-virtual {v2, v3, v6}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
+    move-result-object v7
 
     goto :goto_2
 
     :cond_6
     if-eqz v0, :cond_7
 
-    aget-object v2, v0, v6
+    aget-object v7, v0, v4
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    goto :goto_2
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    :cond_7
+    move-object v7, v3
 
-    const-string v6, "% "
+    :goto_2
+    const-string v9, "range"
 
-    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v9, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    move-result-object v3
+    .line 95
+    if-eqz v5, :cond_8
 
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/4 v5, 0x2
+
+    invoke-virtual {v2, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v5, "(?i)^km$"
+
+    const-string v7, "km"
+
+    invoke-virtual {v2, v5, v7}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    goto :goto_3
+
+    :cond_8
+    if-eqz v0, :cond_9
+
+    aget-object v2, v0, v8
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v7, "% "
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -951,50 +1026,50 @@
 
     move-result-object v2
 
-    goto :goto_2
+    goto :goto_3
 
-    :cond_7
-    move-object v2, v5
+    :cond_9
+    move-object v2, v3
 
-    :goto_2
-    const-string v3, "unit"
+    :goto_3
+    const-string v5, "unit"
 
-    invoke-virtual {v7, v3, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v6, v5, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 80
-    if-eqz v0, :cond_8
+    .line 96
+    if-eqz v0, :cond_a
 
     aget-object v0, v0, v4
 
     invoke-static {v0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
-    move-result-wide v2
+    move-result-wide v4
 
     const-string v0, "gauge"
 
-    invoke-virtual {v7, v0, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;D)Lorg/json/JSONObject;
+    invoke-virtual {v6, v0, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;D)Lorg/json/JSONObject;
 
-    .line 81
-    :cond_8
+    .line 97
+    :cond_a
     const-string v0, "\u5361\u7247\u65f6\u95f4"
 
-    invoke-interface {p0, v0, v5}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {p0, v0, v3}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
     check-cast p0, Ljava/lang/String;
 
-    .line 82
+    .line 98
     const-string v0, "readings"
 
-    invoke-virtual {v7, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v6, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 83
+    .line 100
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_a
+    if-nez v0, :cond_c
 
     const-string v0, "\u66f4\u65b0"
 
@@ -1002,11 +1077,19 @@
 
     move-result v0
 
-    if-eqz v0, :cond_9
+    if-nez v0, :cond_c
 
-    goto :goto_3
+    const-string v0, ".*(\\d|\u521a|\u6628|\u524d).*"
 
-    :cond_9
+    invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_b
+
+    goto :goto_4
+
+    :cond_b
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1025,14 +1108,14 @@
 
     move-result-object p0
 
-    :cond_a
-    :goto_3
+    :cond_c
+    :goto_4
     const-string v0, "updated"
 
-    invoke-virtual {v7, v0, p0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v6, v0, p0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 84
-    return-object v7
+    .line 101
+    return-object v6
 .end method
 
 .method static percent(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1138,6 +1221,86 @@
     return-object p0
 .end method
 
+.method static says(Lorg/json/JSONObject;)Z
+    .locals 6
+
+    .line 67
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    .line 68
+    :cond_0
+    const-string v1, "range"
+
+    invoke-virtual {p0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, ".*\\d.*"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v1
+
+    const/4 v3, 0x1
+
+    if-eqz v1, :cond_1
+
+    return v3
+
+    .line 69
+    :cond_1
+    const-string v1, "readings"
+
+    invoke-virtual {p0, v1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object p0
+
+    .line 70
+    move v1, v0
+
+    :goto_0
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Lorg/json/JSONArray;->length()I
+
+    move-result v4
+
+    if-ge v1, v4, :cond_3
+
+    .line 71
+    invoke-virtual {p0, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v4
+
+    const-string v5, "text"
+
+    invoke-virtual {v4, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2
+
+    return v3
+
+    .line 70
+    :cond_2
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    .line 72
+    :cond_3
+    return v0
+.end method
+
 .method static values(Ljava/lang/String;)Ljava/util/Map;
     .locals 7
     .annotation system Ldalvik/annotation/Signature;
@@ -1210,4 +1373,208 @@
     .line 63
     :cond_1
     return-object v0
+.end method
+
+.method private static whole(Ljava/util/Map;)Ljava/lang/String;
+    .locals 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;)",
+            "Ljava/lang/String;"
+        }
+    .end annotation
+
+    .line 108
+    nop
+
+    .line 109
+    const-string v0, "\u71c3\u6cb9\u7eed\u822a"
+
+    const-string v1, "\u526f\u6cb9\u7bb1\u7eed\u822a"
+
+    const-string v2, "\u7eaf\u7535\u7eed\u822a"
+
+    filled-new-array {v2, v0, v1}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const-wide/16 v1, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    move v5, v4
+
+    :goto_0
+    const-string v6, ""
+
+    const/4 v7, 0x3
+
+    if-ge v4, v7, :cond_3
+
+    aget-object v7, v0, v4
+
+    .line 110
+    invoke-interface {p0, v7, v6}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Ljava/lang/String;
+
+    .line 111
+    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_0
+
+    goto :goto_1
+
+    .line 112
+    :cond_0
+    sget-object v8, Lcom/veil/rear/CarWidgetReadings;->TOTAL:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v8, v7}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v7
+
+    .line 113
+    invoke-virtual {v7}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_2
+
+    const/4 v8, 0x2
+
+    if-eqz v3, :cond_1
+
+    invoke-virtual {v7, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v3, v9}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_1
+
+    goto :goto_2
+
+    .line 114
+    :cond_1
+    invoke-virtual {v7, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v7, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    const-string v9, ".*[.,].*"
+
+    invoke-virtual {v8, v9}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v8
+
+    or-int/2addr v5, v8
+
+    .line 115
+    invoke-virtual {v7, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v6
+
+    const/16 v7, 0x2c
+
+    const/16 v8, 0x2e
+
+    invoke-virtual {v6, v7, v8}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v6}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
+
+    move-result-wide v6
+
+    add-double/2addr v1, v6
+
+    .line 109
+    :goto_1
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_0
+
+    .line 113
+    :cond_2
+    :goto_2
+    return-object v6
+
+    .line 117
+    :cond_3
+    if-nez v3, :cond_4
+
+    goto :goto_4
+
+    :cond_4
+    if-eqz v5, :cond_5
+
+    sget-object p0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-static {v1, v2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v0
+
+    filled-new-array {v0}, [Ljava/lang/Object;
+
+    move-result-object v0
+
+    const-string v1, "%.1f"
+
+    invoke-static {p0, v1, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_3
+
+    :cond_5
+    invoke-static {v1, v2}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
+
+    move-result-object p0
+
+    :goto_3
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v0, " "
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    :goto_4
+    return-object v6
 .end method

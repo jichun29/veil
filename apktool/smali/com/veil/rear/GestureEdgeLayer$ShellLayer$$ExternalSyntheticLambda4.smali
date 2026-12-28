@@ -7,21 +7,25 @@
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/view/SurfaceControl;
+.field public final synthetic f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
-.field public final synthetic f$1:I
+.field public final synthetic f$1:Ljava/lang/Class;
+
+.field public final synthetic f$2:Ljava/lang/Object;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/view/SurfaceControl;I)V
+.method public synthetic constructor <init>(Lcom/veil/rear/GestureEdgeLayer$ShellLayer;Ljava/lang/Class;Ljava/lang/Object;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$0:Landroid/view/SurfaceControl;
+    iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
-    iput p2, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$1:I
+    iput-object p2, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$1:Ljava/lang/Class;
+
+    iput-object p3, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$2:Ljava/lang/Object;
 
     return-void
 .end method
@@ -29,14 +33,16 @@
 
 # virtual methods
 .method public final run(Ljava/lang/Object;)V
-    .locals 2
+    .locals 3
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$0:Landroid/view/SurfaceControl;
+    iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
-    iget v1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$1:I
+    iget-object v1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$1:Ljava/lang/Class;
 
-    invoke-static {v0, v1, p1}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer;->lambda$createContainerSurface$0(Landroid/view/SurfaceControl;ILjava/lang/Object;)V
+    iget-object v2, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda4;->f$2:Ljava/lang/Object;
+
+    invoke-virtual {v0, v1, v2, p1}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer;->lambda$bindChannelWindow$2$com-veil-rear-GestureEdgeLayer$ShellLayer(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/Object;)V
 
     return-void
 .end method

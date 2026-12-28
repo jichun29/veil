@@ -7,17 +7,21 @@
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/widget/TextView;
+.field public final synthetic f$0:Lcom/veil/rear/Panel;
+
+.field public final synthetic f$1:Ljava/io/File;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/widget/TextView;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/io/File;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda70;->f$0:Landroid/widget/TextView;
+    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda70;->f$0:Lcom/veil/rear/Panel;
+
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda70;->f$1:Ljava/io/File;
 
     return-void
 .end method
@@ -25,12 +29,14 @@
 
 # virtual methods
 .method public final run()V
-    .locals 1
+    .locals 2
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda70;->f$0:Landroid/widget/TextView;
+    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda70;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-static {v0}, Lcom/veil/rear/Panel;->lambda$openCarWidgetControls$122(Landroid/widget/TextView;)V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda70;->f$1:Ljava/io/File;
+
+    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$unpackUfo$13$com-veil-rear-Panel(Ljava/io/File;)V
 
     return-void
 .end method

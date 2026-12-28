@@ -3,25 +3,15 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/function/Consumer;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Landroid/graphics/Bitmap;
-
-.field public final synthetic f$2:Ljava/lang/String;
-
-.field public final synthetic f$3:Ljava/util/List;
-
-.field public final synthetic f$4:Landroid/widget/LinearLayout;
-
-.field public final synthetic f$5:Ljava/lang/String;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/graphics/Bitmap;Ljava/lang/String;Ljava/util/List;Landroid/widget/LinearLayout;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -29,38 +19,20 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$1:Landroid/graphics/Bitmap;
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$2:Ljava/lang/String;
-
-    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$3:Ljava/util/List;
-
-    iput-object p5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$4:Landroid/widget/LinearLayout;
-
-    iput-object p6, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$5:Ljava/lang/String;
-
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 6
+.method public final accept(Ljava/lang/Object;)V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$1:Landroid/graphics/Bitmap;
+    check-cast p1, Ljava/lang/Boolean;
 
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$2:Ljava/lang/String;
-
-    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$3:Ljava/util/List;
-
-    iget-object v4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$4:Landroid/widget/LinearLayout;
-
-    iget-object v5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda87;->f$5:Ljava/lang/String;
-
-    invoke-virtual/range {v0 .. v5}, Lcom/veil/rear/Panel;->lambda$fillUnlock$31$com-veil-rear-Panel(Landroid/graphics/Bitmap;Ljava/lang/String;Ljava/util/List;Landroid/widget/LinearLayout;Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildBackgrounds$119$com-veil-rear-Panel(Ljava/lang/Boolean;)V
 
     return-void
 .end method

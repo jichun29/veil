@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 66
+    .line 76
     iput-object p1, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,14 +46,14 @@
 .method public onDisplayAdded(I)V
     .locals 0
 
-    .line 67
+    .line 77
     return-void
 .end method
 
 .method public onDisplayChanged(I)V
     .locals 7
 
-    .line 70
+    .line 80
     const/4 v0, 0x1
 
     if-eqz p1, :cond_0
@@ -62,7 +62,7 @@
 
     return-void
 
-    .line 71
+    .line 81
     :cond_0
     iget-object v1, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
 
@@ -72,7 +72,7 @@
 
     aget v1, v1, p1
 
-    .line 72
+    .line 82
     iget-object v2, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
 
     invoke-static {v2}, Lcom/veil/rear/Panel;->-$$Nest$fgetcastDisplayStates(Lcom/veil/rear/Panel;)[I
@@ -87,7 +87,7 @@
 
     aput v3, v2, p1
 
-    .line 73
+    .line 83
     const/4 v2, 0x2
 
     if-eq v1, v3, :cond_4
@@ -161,7 +161,7 @@
 
     invoke-static {v5, v4}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 74
+    .line 84
     :cond_4
     if-ne p1, v0, :cond_5
 
@@ -171,72 +171,89 @@
 
     invoke-static {v4}, Lcom/veil/rear/Panel;->-$$Nest$mlockRear(Lcom/veil/rear/Panel;)V
 
-    .line 75
+    .line 85
     :cond_5
     if-ne p1, v0, :cond_9
 
-    iget-object p1, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-static {p1}, Lcom/veil/rear/Panel;->-$$Nest$fgetsaver(Lcom/veil/rear/Panel;)Lcom/veil/rear/CastSaver;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_9
-
-    const/4 p1, 0x0
-
-    if-ne v1, v2, :cond_6
-
-    move v4, v0
-
-    goto :goto_2
-
-    :cond_6
-    move v4, p1
-
-    :goto_2
-    if-ne v3, v2, :cond_7
-
-    move v5, v0
-
-    goto :goto_3
-
-    :cond_7
-    move v5, p1
-
-    :goto_3
-    if-eq v4, v5, :cond_9
-
-    .line 76
     iget-object v4, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
 
     invoke-static {v4}, Lcom/veil/rear/Panel;->-$$Nest$fgetsaver(Lcom/veil/rear/Panel;)Lcom/veil/rear/CastSaver;
 
     move-result-object v4
 
+    if-eqz v4, :cond_9
+
+    const/4 v4, 0x0
+
+    if-ne v1, v2, :cond_6
+
+    move v5, v0
+
+    goto :goto_2
+
+    :cond_6
+    move v5, v4
+
+    :goto_2
+    if-ne v3, v2, :cond_7
+
+    move v6, v0
+
+    goto :goto_3
+
+    :cond_7
+    move v6, v4
+
+    :goto_3
+    if-eq v5, v6, :cond_9
+
+    .line 86
+    iget-object v5, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-static {v5}, Lcom/veil/rear/Panel;->-$$Nest$fgetsaver(Lcom/veil/rear/Panel;)Lcom/veil/rear/CastSaver;
+
+    move-result-object v5
+
     if-ne v3, v2, :cond_8
 
-    goto :goto_4
+    move v4, v0
 
     :cond_8
-    move v0, p1
+    invoke-virtual {v5, v4}, Lcom/veil/rear/CastSaver;->rearChanged(Z)V
 
-    :goto_4
-    invoke-virtual {v4, v0}, Lcom/veil/rear/CastSaver;->rearChanged(Z)V
-
-    .line 77
+    .line 88
     :cond_9
-    if-eqz v1, :cond_a
+    if-ne p1, v0, :cond_a
 
-    if-eq v1, v2, :cond_a
+    if-eq v1, v3, :cond_a
 
     if-ne v3, v2, :cond_a
 
     iget-object p1, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
 
+    invoke-virtual {p1}, Lcom/veil/rear/Panel;->castDraws()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_a
+
+    iget-object p1, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-virtual {p1}, Lcom/veil/rear/Panel;->watchPrompts()V
+
+    .line 89
+    :cond_a
+    if-eqz v1, :cond_b
+
+    if-eq v1, v2, :cond_b
+
+    if-ne v3, v2, :cond_b
+
+    iget-object p1, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
+
     const-class v0, Landroid/app/KeyguardManager;
 
-    .line 78
+    .line 90
     invoke-virtual {p1, v0}, Lcom/veil/rear/Panel;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object p1
@@ -247,21 +264,21 @@
 
     move-result p1
 
-    if-nez p1, :cond_a
+    if-nez p1, :cond_b
 
-    .line 79
+    .line 91
     iget-object p1, p0, Lcom/veil/rear/Panel$1;->this$0:Lcom/veil/rear/Panel;
 
     invoke-static {p1}, Lcom/veil/rear/Panel;->-$$Nest$mrestoreAfterHome(Lcom/veil/rear/Panel;)V
 
-    .line 81
-    :cond_a
+    .line 93
+    :cond_b
     return-void
 .end method
 
 .method public onDisplayRemoved(I)V
     .locals 0
 
-    .line 68
+    .line 78
     return-void
 .end method

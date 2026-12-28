@@ -15,6 +15,8 @@
 # static fields
 .field private static final AXIS_SLOP:F = 14.0f
 
+.field static final BOTTOM:I = 0x0
+
 .field private static final CALLBACK_DESCRIPTOR:Ljava/lang/String; = "com.veil.rear.IGestureCallback"
 
 .field private static final CALLBACK_EVENT:I = 0x1
@@ -31,6 +33,8 @@
 
 .field private static final INPUT_FLAGS:I = 0x28
 
+.field static final NOTHING:I = 0x2
+
 .field private static final SERVICE_DESCRIPTOR:Ljava/lang/String; = "moe.shizuku.server.IShizukuService"
 
 .field private static final TAG:Ljava/lang/String; = "LynkGesture"
@@ -42,6 +46,8 @@
 .field private static final TRANSACTION_ADD_USER_SERVICE:I = 0xc
 
 .field private static final TRANSACTION_REMOVE_USER_SERVICE:I = 0xd
+
+.field static final WHOLE:I = 0x1
 
 .field private static final WINDOW_TYPE_OVERLAY:I = 0x7f6
 
@@ -58,6 +64,8 @@
 .field private volatile closed:Z
 
 .field private final connection:Landroid/os/Binder;
+
+.field private volatile covered:I
 
 .field private final displayId:I
 
@@ -186,7 +194,7 @@
         }
     .end annotation
 
-    .line 95
+    .line 98
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 68
@@ -214,28 +222,33 @@
 
     iput-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->callback:Landroid/os/Binder;
 
-    .line 96
-    iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->applicationContext:Landroid/content/Context;
+    .line 278
+    const/4 v0, 0x0
 
-    .line 97
-    iput p2, p0, Lcom/veil/rear/GestureEdgeLayer;->displayId:I
-
-    .line 98
-    iput p3, p0, Lcom/veil/rear/GestureEdgeLayer;->width:I
+    iput v0, p0, Lcom/veil/rear/GestureEdgeLayer;->covered:I
 
     .line 99
-    iput p4, p0, Lcom/veil/rear/GestureEdgeLayer;->height:I
+    iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->applicationContext:Landroid/content/Context;
 
     .line 100
-    iput-object p5, p0, Lcom/veil/rear/GestureEdgeLayer;->onBack:Ljava/lang/Runnable;
+    iput p2, p0, Lcom/veil/rear/GestureEdgeLayer;->displayId:I
 
     .line 101
-    iput-object p6, p0, Lcom/veil/rear/GestureEdgeLayer;->onHome:Ljava/lang/Runnable;
+    iput p3, p0, Lcom/veil/rear/GestureEdgeLayer;->width:I
 
     .line 102
-    iput-object p7, p0, Lcom/veil/rear/GestureEdgeLayer;->onTouch:Ljava/util/function/Consumer;
+    iput p4, p0, Lcom/veil/rear/GestureEdgeLayer;->height:I
 
     .line 103
+    iput-object p5, p0, Lcom/veil/rear/GestureEdgeLayer;->onBack:Ljava/lang/Runnable;
+
+    .line 104
+    iput-object p6, p0, Lcom/veil/rear/GestureEdgeLayer;->onHome:Ljava/lang/Runnable;
+
+    .line 105
+    iput-object p7, p0, Lcom/veil/rear/GestureEdgeLayer;->onTouch:Ljava/util/function/Consumer;
+
+    .line 106
     iget-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     const-string p2, "moe.shizuku.server.IShizukuServiceConnection"
@@ -244,14 +257,14 @@
 
     invoke-virtual {p1, p3, p2}, Landroid/os/Binder;->attachInterface(Landroid/os/IInterface;Ljava/lang/String;)V
 
-    .line 104
+    .line 107
     iget-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->callback:Landroid/os/Binder;
 
     const-string p2, "com.veil.rear.IGestureCallback"
 
     invoke-virtual {p1, p3, p2}, Landroid/os/Binder;->attachInterface(Landroid/os/IInterface;Ljava/lang/String;)V
 
-    .line 105
+    .line 108
     return-void
 .end method
 
@@ -263,7 +276,7 @@
         }
     .end annotation
 
-    .line 772
+    .line 780
     const-string v0, "close"
 
     const-string v1, "android.view.SurfaceControl$Transaction"
@@ -272,7 +285,7 @@
 
     move-result-object v1
 
-    .line 773
+    .line 781
     const/4 v2, 0x0
 
     new-array v3, v2, [Ljava/lang/Class;
@@ -287,11 +300,11 @@
 
     move-result-object v3
 
-    .line 775
+    .line 783
     :try_start_0
     invoke-interface {p0, v3}, Lcom/veil/rear/GestureEdgeLayer$TransactionAction;->run(Ljava/lang/Object;)V
 
-    .line 776
+    .line 784
     const-string p0, "apply"
 
     new-array v4, v2, [Ljava/lang/Class;
@@ -306,7 +319,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 778
+    .line 786
     :try_start_1
     new-array p0, v2, [Ljava/lang/Class;
 
@@ -325,14 +338,14 @@
     :catchall_0
     move-exception p0
 
-    .line 779
+    .line 787
     nop
 
-    .line 780
+    .line 788
     :goto_0
     return-void
 
-    .line 778
+    .line 786
     :catchall_1
     move-exception p0
 
@@ -354,7 +367,7 @@
     :catchall_2
     move-exception v0
 
-    .line 779
+    .line 787
     :goto_1
     throw p0
 .end method
@@ -367,33 +380,33 @@
         }
     .end annotation
 
-    .line 204
+    .line 207
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v0
 
-    .line 205
+    .line 208
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v1
 
-    .line 207
+    .line 210
     :try_start_0
     const-string v2, "moe.shizuku.server.IShizukuService"
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 208
+    .line 211
     iget-object v2, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 209
+    .line 212
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 210
+    .line 213
     const/4 v2, 0x0
 
     invoke-direct {p0, v2}, Lcom/veil/rear/GestureEdgeLayer;->serviceArgs(Z)Landroid/os/Bundle;
@@ -402,41 +415,41 @@
 
     invoke-virtual {v3, v0, v2}, Landroid/os/Bundle;->writeToParcel(Landroid/os/Parcel;I)V
 
-    .line 211
+    .line 214
     const/16 v3, 0xc
 
     invoke-interface {p1, v3, v0, v1, v2}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
 
-    .line 212
+    .line 215
     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
 
-    .line 213
+    .line 216
     invoke-virtual {v1}, Landroid/os/Parcel;->readInt()I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 215
+    .line 218
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
 
-    .line 216
+    .line 219
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 217
+    .line 220
     nop
 
-    .line 218
+    .line 221
     return-void
 
-    .line 215
+    .line 218
     :catchall_0
     move-exception p1
 
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
 
-    .line 216
+    .line 219
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 217
+    .line 220
     throw p1
 .end method
 
@@ -448,7 +461,7 @@
         }
     .end annotation
 
-    .line 132
+    .line 135
     const-string v0, "display"
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -457,22 +470,22 @@
 
     check-cast v0, Landroid/hardware/display/DisplayManager;
 
-    .line 134
+    .line 137
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/hardware/display/DisplayManager;->getDisplay(I)Landroid/view/Display;
 
     move-result-object v0
 
-    .line 135
+    .line 138
     if-eqz v0, :cond_0
 
-    .line 137
+    .line 140
     invoke-virtual {p1, v0}, Landroid/content/Context;->createDisplayContext(Landroid/view/Display;)Landroid/content/Context;
 
     move-result-object p1
 
-    .line 138
+    .line 141
     const/16 v0, 0x7f6
 
     const/4 v1, 0x0
@@ -483,7 +496,7 @@
 
     iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->hostContext:Landroid/content/Context;
 
-    .line 139
+    .line 142
     iget-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->hostContext:Landroid/content/Context;
 
     const-string v0, "window"
@@ -496,7 +509,7 @@
 
     iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->hostWindowManager:Landroid/view/WindowManager;
 
-    .line 140
+    .line 143
     new-instance p1, Landroid/view/View;
 
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->hostContext:Landroid/content/Context;
@@ -505,14 +518,14 @@
 
     iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->hostView:Landroid/view/View;
 
-    .line 141
+    .line 144
     iget-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->hostView:Landroid/view/View;
 
     const/4 v0, 0x4
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setImportantForAccessibility(I)V
 
-    .line 143
+    .line 146
     new-instance p1, Landroid/view/WindowManager$LayoutParams;
 
     const/16 v5, 0x118
@@ -529,32 +542,32 @@
 
     invoke-direct/range {v1 .. v6}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
 
-    .line 145
+    .line 148
     const/16 v0, 0x33
 
     iput v0, p1, Landroid/view/WindowManager$LayoutParams;->gravity:I
 
-    .line 146
+    .line 149
     const/4 v0, 0x0
 
     iput v0, p1, Landroid/view/WindowManager$LayoutParams;->alpha:F
 
-    .line 147
+    .line 150
     const-string v0, "VeilRear input host"
 
     invoke-virtual {p1, v0}, Landroid/view/WindowManager$LayoutParams;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 148
+    .line 151
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->hostWindowManager:Landroid/view/WindowManager;
 
     iget-object v1, p0, Lcom/veil/rear/GestureEdgeLayer;->hostView:Landroid/view/View;
 
     invoke-interface {v0, v1, p1}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 149
+    .line 152
     return-void
 
-    .line 135
+    .line 138
     :cond_0
     new-instance p1, Ljava/lang/IllegalStateException;
 
@@ -573,14 +586,14 @@
         }
     .end annotation
 
-    .line 760
+    .line 768
     const-string v0, "android.hardware.display.DisplayManagerGlobal"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 761
+    .line 769
     const/4 v1, 0x0
 
     new-array v2, v1, [Ljava/lang/Class;
@@ -599,7 +612,7 @@
 
     move-result-object v0
 
-    .line 762
+    .line 770
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -616,7 +629,7 @@
 
     move-result-object v1
 
-    .line 763
+    .line 771
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p0
@@ -629,7 +642,7 @@
 
     move-result-object p0
 
-    .line 764
+    .line 772
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -650,7 +663,7 @@
 .method static edgeThickness(I)I
     .locals 1
 
-    .line 756
+    .line 764
     int-to-float p0, p0
 
     const v0, 0x3e19999a    # 0.15f
@@ -690,12 +703,12 @@
         }
     .end annotation
 
-    .line 793
+    .line 801
     invoke-virtual {p0, p2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object p0
 
-    .line 794
+    .line 802
     invoke-virtual {p0, p1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -706,7 +719,7 @@
 .method private handleCallback(ILandroid/os/Parcel;)Z
     .locals 3
 
-    .line 328
+    .line 335
     const v0, 0x5f4e5446
 
     const/4 v1, 0x0
@@ -715,20 +728,20 @@
 
     return v1
 
-    .line 329
+    .line 336
     :cond_0
     const-string v0, "com.veil.rear.IGestureCallback"
 
     invoke-virtual {p2, v0}, Landroid/os/Parcel;->enforceInterface(Ljava/lang/String;)V
 
-    .line 330
+    .line 337
     const/4 v0, 0x2
 
     const/4 v2, 0x1
 
     if-ne p1, v0, :cond_1
 
-    .line 331
+    .line 338
     sget-object p1, Landroid/view/MotionEvent;->CREATOR:Landroid/os/Parcelable$Creator;
 
     invoke-interface {p1, p2}, Landroid/os/Parcelable$Creator;->createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
@@ -737,7 +750,7 @@
 
     check-cast p1, Landroid/view/MotionEvent;
 
-    .line 332
+    .line 339
     iget-object p2, p0, Lcom/veil/rear/GestureEdgeLayer;->mainHandler:Landroid/os/Handler;
 
     new-instance v0, Lcom/veil/rear/GestureEdgeLayer$$ExternalSyntheticLambda2;
@@ -746,22 +759,22 @@
 
     invoke-virtual {p2, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 339
+    .line 346
     return v2
 
-    .line 341
+    .line 348
     :cond_1
     if-eq p1, v2, :cond_2
 
     return v1
 
-    .line 342
+    .line 349
     :cond_2
     invoke-virtual {p2}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 343
+    .line 350
     const-string p2, "back"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -778,7 +791,7 @@
 
     goto :goto_0
 
-    .line 344
+    .line 351
     :cond_3
     const-string p2, "home"
 
@@ -794,7 +807,7 @@
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 345
+    .line 352
     :cond_4
     :goto_0
     return v2
@@ -803,7 +816,7 @@
 .method private handleConnection(ILandroid/os/Parcel;)Z
     .locals 2
 
-    .line 306
+    .line 313
     const v0, 0x5f4e5446
 
     const/4 v1, 0x0
@@ -812,43 +825,43 @@
 
     return v1
 
-    .line 307
+    .line 314
     :cond_0
     const-string v0, "moe.shizuku.server.IShizukuServiceConnection"
 
     invoke-virtual {p2, v0}, Landroid/os/Parcel;->enforceInterface(Ljava/lang/String;)V
 
-    .line 308
+    .line 315
     const/4 v0, 0x1
 
     if-ne p1, v0, :cond_1
 
-    .line 309
+    .line 316
     invoke-virtual {p2}, Landroid/os/Parcel;->readStrongBinder()Landroid/os/IBinder;
 
     move-result-object p1
 
-    .line 310
+    .line 317
     iget-object p2, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     monitor-enter p2
 
-    .line 311
+    .line 318
     :try_start_0
     iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->backend:Landroid/os/IBinder;
 
-    .line 312
+    .line 319
     iget-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     invoke-virtual {p1}, Ljava/lang/Object;->notifyAll()V
 
-    .line 313
+    .line 320
     monitor-exit p2
 
-    .line 314
+    .line 321
     return v0
 
-    .line 313
+    .line 320
     :catchall_0
     move-exception p1
 
@@ -858,34 +871,34 @@
 
     throw p1
 
-    .line 316
+    .line 323
     :cond_1
     const/4 p2, 0x2
 
     if-ne p1, p2, :cond_3
 
-    .line 317
+    .line 324
     iget-object p1, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     monitor-enter p1
 
-    .line 318
+    .line 325
     const/4 p2, 0x0
 
     :try_start_1
     iput-object p2, p0, Lcom/veil/rear/GestureEdgeLayer;->backend:Landroid/os/IBinder;
 
-    .line 319
+    .line 326
     iget-object p2, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     invoke-virtual {p2}, Ljava/lang/Object;->notifyAll()V
 
-    .line 320
+    .line 327
     monitor-exit p1
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 321
+    .line 328
     iget-boolean p1, p0, Lcom/veil/rear/GestureEdgeLayer;->closed:Z
 
     if-nez p1, :cond_2
@@ -896,11 +909,11 @@
 
     invoke-static {p1, p2}, Lcom/veil/rear/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 322
+    .line 329
     :cond_2
     return v0
 
-    .line 320
+    .line 327
     :catchall_1
     move-exception p2
 
@@ -911,7 +924,7 @@
 
     throw p2
 
-    .line 324
+    .line 331
     :cond_3
     return v1
 .end method
@@ -924,7 +937,7 @@
         }
     .end annotation
 
-    .line 365
+    .line 372
     const-class v0, Landroid/view/View;
 
     const/4 v1, 0x0
@@ -945,14 +958,14 @@
 
     move-result-object v0
 
-    .line 366
+    .line 373
     const/4 v2, 0x0
 
     if-nez v0, :cond_0
 
     return-object v2
 
-    .line 367
+    .line 374
     :cond_0
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -972,7 +985,7 @@
 
     move-result-object v0
 
-    .line 368
+    .line 375
     instance-of v1, v0, Landroid/os/Parcelable;
 
     if-eqz v1, :cond_1
@@ -1008,7 +1021,7 @@
         }
     .end annotation
 
-    .line 784
+    .line 792
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1027,7 +1040,7 @@
 
     invoke-virtual {p1, p0, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 785
+    .line 793
     return-void
 .end method
 
@@ -1051,7 +1064,7 @@
         }
     .end annotation
 
-    .line 789
+    .line 797
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1070,14 +1083,14 @@
 
     invoke-virtual {p1, p0, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 790
+    .line 798
     return-void
 .end method
 
 .method static prepareHiddenApi()V
     .locals 5
 
-    .line 123
+    .line 126
     :try_start_0
     const-string v0, "Landroid/view/"
 
@@ -1097,21 +1110,21 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 128
+    .line 131
     goto :goto_0
 
-    .line 126
+    .line 129
     :catchall_0
     move-exception v0
 
-    .line 127
+    .line 130
     const-string v1, "LynkGesture"
 
     const-string v2, "hiddenapi bypass"
 
     invoke-static {v1, v2, v0}, Lcom/veil/rear/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 129
+    .line 132
     :goto_0
     return-void
 .end method
@@ -1119,7 +1132,7 @@
 .method static recognize(IFFFF)Ljava/lang/String;
     .locals 1
 
-    .line 749
+    .line 757
     const/4 v0, 0x4
 
     if-ne p0, v0, :cond_0
@@ -1152,12 +1165,12 @@
 
     if-gez p0, :cond_0
 
-    .line 750
+    .line 758
     const-string p0, "home"
 
     return-object p0
 
-    .line 752
+    .line 760
     :cond_0
     const/4 p0, 0x0
 
@@ -1167,12 +1180,12 @@
 .method private serviceArgs(Z)Landroid/os/Bundle;
     .locals 4
 
-    .line 187
+    .line 190
     new-instance v0, Landroid/os/Bundle;
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    .line 188
+    .line 191
     new-instance v1, Landroid/content/ComponentName;
 
     iget-object v2, p0, Lcom/veil/rear/GestureEdgeLayer;->applicationContext:Landroid/content/Context;
@@ -1185,27 +1198,27 @@
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
 
-    .line 190
+    .line 193
     const-string v1, "shizuku:user-service-arg-tag"
 
     const-string v2, "lynk_gesture"
 
     invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 191
+    .line 194
     if-eqz p1, :cond_0
 
-    .line 192
+    .line 195
     const-string p1, "shizuku:user-service-remove"
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, p1, v1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 193
+    .line 196
     return-object v0
 
-    .line 195
+    .line 198
     :cond_0
     const-string p1, "shizuku:user-service-arg-debuggable"
 
@@ -1213,31 +1226,31 @@
 
     invoke-virtual {v0, p1, v1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 196
+    .line 199
     const-string p1, "shizuku:user-service-arg-version-code"
 
     const/16 v2, 0x63
 
     invoke-virtual {v0, p1, v2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 197
+    .line 200
     const-string p1, "shizuku:user-service-arg-daemon"
 
     invoke-virtual {v0, p1, v1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 198
+    .line 201
     const-string p1, "shizuku:user-service-arg-use-32-bit-app-process"
 
     invoke-virtual {v0, p1, v1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 199
+    .line 202
     const-string p1, "shizuku:user-service-arg-process-name"
 
     const-string v1, "gesture_bridge"
 
     invoke-virtual {v0, p1, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 200
+    .line 203
     return-object v0
 .end method
 
@@ -1261,15 +1274,15 @@
         }
     .end annotation
 
-    .line 799
+    .line 807
     invoke-virtual {p0, p2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object p0
 
-    .line 800
+    .line 808
     invoke-virtual {p0, p1, p3}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 801
+    .line 809
     return-void
 .end method
 
@@ -1295,20 +1308,20 @@
         }
     .end annotation
 
-    .line 109
+    .line 112
     if-eqz p1, :cond_1
 
-    .line 110
+    .line 113
     invoke-static {}, Lcom/veil/rear/Shizuku;->granted()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    .line 112
+    .line 115
     new-instance v0, Lcom/veil/rear/GestureEdgeLayer;
 
-    .line 113
+    .line 116
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p0
@@ -1333,12 +1346,12 @@
 
     invoke-direct/range {v1 .. v8}, Lcom/veil/rear/GestureEdgeLayer;-><init>(Landroid/content/Context;IIILjava/lang/Runnable;Ljava/lang/Runnable;Ljava/util/function/Consumer;)V
 
-    .line 114
+    .line 117
     iget-object p0, v0, Lcom/veil/rear/GestureEdgeLayer;->applicationContext:Landroid/content/Context;
 
     invoke-direct {v0, p0}, Lcom/veil/rear/GestureEdgeLayer;->createInputHost(Landroid/content/Context;)V
 
-    .line 115
+    .line 118
     new-instance p0, Ljava/lang/Thread;
 
     invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1353,22 +1366,22 @@
 
     iput-object p0, v0, Lcom/veil/rear/GestureEdgeLayer;->startThread:Ljava/lang/Thread;
 
-    .line 116
+    .line 119
     iget-object p0, v0, Lcom/veil/rear/GestureEdgeLayer;->startThread:Ljava/lang/Thread;
 
     const/4 p1, 0x1
 
     invoke-virtual {p0, p1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 117
+    .line 120
     iget-object p0, v0, Lcom/veil/rear/GestureEdgeLayer;->startThread:Ljava/lang/Thread;
 
     invoke-virtual {p0}, Ljava/lang/Thread;->start()V
 
-    .line 118
+    .line 121
     return-object v0
 
-    .line 110
+    .line 113
     :cond_0
     new-instance p0, Ljava/lang/IllegalStateException;
 
@@ -1378,7 +1391,7 @@
 
     throw p0
 
-    .line 109
+    .line 112
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
@@ -1392,7 +1405,7 @@
 .method private startBackend()V
     .locals 6
 
-    .line 153
+    .line 156
     const-string v0, "LynkGesture"
 
     :try_start_0
@@ -1402,42 +1415,42 @@
 
     if-eqz v1, :cond_2
 
-    .line 154
+    .line 157
     invoke-static {}, Lcom/veil/rear/GestureEdgeLayer;->windowSession()Landroid/os/IBinder;
 
     move-result-object v1
 
-    .line 155
+    .line 158
     invoke-direct {p0}, Lcom/veil/rear/GestureEdgeLayer;->hostInputToken()Landroid/os/Parcelable;
 
     move-result-object v2
 
-    .line 156
+    .line 159
     if-eqz v2, :cond_1
 
-    .line 159
+    .line 162
     invoke-static {}, Lcom/veil/rear/Shizuku;->shellBinder()Landroid/os/IBinder;
 
     move-result-object v3
 
-    .line 160
+    .line 163
     if-eqz v3, :cond_0
 
-    .line 161
+    .line 164
     iget-object v4, p0, Lcom/veil/rear/GestureEdgeLayer;->applicationContext:Landroid/content/Context;
 
     invoke-static {v4}, Lcom/veil/rear/GestureEdgeLayer;->sweep(Landroid/content/Context;)V
 
-    .line 162
+    .line 165
     invoke-direct {p0, v3}, Lcom/veil/rear/GestureEdgeLayer;->bindBackend(Landroid/os/IBinder;)V
 
-    .line 163
+    .line 166
     invoke-direct {p0}, Lcom/veil/rear/GestureEdgeLayer;->waitForBackend()V
 
-    .line 164
+    .line 167
     invoke-direct {p0, v1, v2}, Lcom/veil/rear/GestureEdgeLayer;->startLayer(Landroid/os/IBinder;Landroid/os/Parcelable;)V
 
-    .line 165
+    .line 168
     iget v1, p0, Lcom/veil/rear/GestureEdgeLayer;->displayId:I
 
     iget v2, p0, Lcom/veil/rear/GestureEdgeLayer;->width:I
@@ -1484,10 +1497,10 @@
 
     invoke-static {v0, v1}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 170
+    .line 173
     goto :goto_0
 
-    .line 160
+    .line 163
     :cond_0
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -1497,7 +1510,7 @@
 
     throw v1
 
-    .line 157
+    .line 160
     :cond_1
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -1507,7 +1520,7 @@
 
     throw v1
 
-    .line 153
+    .line 156
     :cond_2
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -1519,11 +1532,11 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 167
+    .line 170
     :catchall_0
     move-exception v1
 
-    .line 168
+    .line 171
     iget-boolean v2, p0, Lcom/veil/rear/GestureEdgeLayer;->closed:Z
 
     if-nez v2, :cond_3
@@ -1532,11 +1545,11 @@
 
     invoke-static {v0, v2, v1}, Lcom/veil/rear/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 169
+    .line 172
     :cond_3
     invoke-virtual {p0}, Lcom/veil/rear/GestureEdgeLayer;->close()V
 
-    .line 171
+    .line 174
     :goto_0
     return-void
 .end method
@@ -1549,94 +1562,104 @@
         }
     .end annotation
 
-    .line 251
+    .line 254
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v0
 
-    .line 252
+    .line 255
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v1
 
-    .line 254
+    .line 257
     :try_start_0
     const-string v2, "com.veil.rear.IGestureBackend"
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 255
+    .line 258
     iget v2, p0, Lcom/veil/rear/GestureEdgeLayer;->displayId:I
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 256
+    .line 259
     iget v2, p0, Lcom/veil/rear/GestureEdgeLayer;->width:I
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 257
+    .line 260
     iget v2, p0, Lcom/veil/rear/GestureEdgeLayer;->height:I
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 258
+    .line 261
     invoke-virtual {v0, p1}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 259
+    .line 262
     const/4 p1, 0x0
 
     invoke-virtual {v0, p2, p1}, Landroid/os/Parcel;->writeParcelable(Landroid/os/Parcelable;I)V
 
-    .line 260
+    .line 263
     iget-object p2, p0, Lcom/veil/rear/GestureEdgeLayer;->callback:Landroid/os/Binder;
 
     invoke-virtual {v0, p2}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 261
+    .line 264
     iget-object p2, p0, Lcom/veil/rear/GestureEdgeLayer;->backend:Landroid/os/IBinder;
 
     const/4 v2, 0x1
 
     invoke-interface {p2, v2, v0, v1, p1}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
 
-    .line 262
+    .line 265
     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 264
+    .line 267
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
 
-    .line 265
+    .line 268
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 266
+    .line 269
     nop
 
-    .line 267
+    .line 270
+    iget p1, p0, Lcom/veil/rear/GestureEdgeLayer;->covered:I
+
+    if-eqz p1, :cond_0
+
+    iget p1, p0, Lcom/veil/rear/GestureEdgeLayer;->covered:I
+
+    invoke-virtual {p0, p1}, Lcom/veil/rear/GestureEdgeLayer;->cover(I)V
+
+    .line 271
+    :cond_0
     return-void
 
-    .line 264
+    .line 267
     :catchall_0
     move-exception p1
 
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
 
-    .line 265
+    .line 268
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 266
+    .line 269
     throw p1
 .end method
 
 .method private stopLayer()V
     .locals 5
 
-    .line 289
+    .line 296
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->backend:Landroid/os/IBinder;
 
-    .line 290
+    .line 297
     if-eqz v0, :cond_1
 
     invoke-interface {v0}, Landroid/os/IBinder;->pingBinder()Z
@@ -1647,50 +1670,50 @@
 
     goto :goto_2
 
-    .line 291
+    .line 298
     :cond_0
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v1
 
-    .line 292
+    .line 299
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v2
 
-    .line 294
+    .line 301
     :try_start_0
     const-string v3, "com.veil.rear.IGestureBackend"
 
     invoke-virtual {v1, v3}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 295
+    .line 302
     const/4 v3, 0x2
 
     const/4 v4, 0x0
 
     invoke-interface {v0, v3, v1, v2, v4}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
 
-    .line 296
+    .line 303
     invoke-virtual {v2}, Landroid/os/Parcel;->readException()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 300
+    .line 307
     :goto_0
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 301
+    .line 308
     invoke-virtual {v2}, Landroid/os/Parcel;->recycle()V
 
-    .line 302
+    .line 309
     goto :goto_1
 
-    .line 297
+    .line 304
     :catchall_0
     move-exception v0
 
-    .line 298
+    .line 305
     :try_start_1
     const-string v3, "LynkGesture"
 
@@ -1702,23 +1725,23 @@
 
     goto :goto_0
 
-    .line 303
+    .line 310
     :goto_1
     return-void
 
-    .line 300
+    .line 307
     :catchall_1
     move-exception v0
 
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 301
+    .line 308
     invoke-virtual {v2}, Landroid/os/Parcel;->recycle()V
 
-    .line 302
+    .line 309
     throw v0
 
-    .line 290
+    .line 297
     :cond_1
     :goto_2
     return-void
@@ -1731,7 +1754,7 @@
 
     monitor-enter v0
 
-    .line 177
+    .line 180
     :try_start_0
     sget-boolean v1, Lcom/veil/rear/GestureEdgeLayer;->swept:Z
     :try_end_0
@@ -1743,7 +1766,7 @@
 
     return-void
 
-    .line 178
+    .line 181
     :cond_0
     const/4 v1, 0x1
 
@@ -1752,7 +1775,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 180
+    .line 183
     :try_start_2
     const-string v1, "pkill"
 
@@ -1795,14 +1818,14 @@
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 183
+    .line 186
     goto :goto_0
 
-    .line 181
+    .line 184
     :catch_0
     move-exception p0
 
-    .line 182
+    .line 185
     :try_start_3
     const-string v1, "LynkGesture"
 
@@ -1812,13 +1835,13 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 184
+    .line 187
     :goto_0
     monitor-exit v0
 
     return-void
 
-    .line 176
+    .line 179
     :catchall_0
     move-exception p0
 
@@ -1830,12 +1853,12 @@
 .method private unbindBackend()V
     .locals 5
 
-    .line 221
+    .line 224
     invoke-static {}, Lcom/veil/rear/Shizuku;->shellBinder()Landroid/os/IBinder;
 
     move-result-object v0
 
-    .line 222
+    .line 225
     if-eqz v0, :cond_1
 
     invoke-interface {v0}, Landroid/os/IBinder;->pingBinder()Z
@@ -1846,34 +1869,34 @@
 
     goto :goto_1
 
-    .line 223
+    .line 226
     :cond_0
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v1
 
-    .line 224
+    .line 227
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v2
 
-    .line 226
+    .line 229
     :try_start_0
     const-string v3, "moe.shizuku.server.IShizukuService"
 
     invoke-virtual {v1, v3}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 227
+    .line 230
     const/4 v3, 0x0
 
     invoke-virtual {v1, v3}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 228
+    .line 231
     const/4 v3, 0x1
 
     invoke-virtual {v1, v3}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 229
+    .line 232
     invoke-direct {p0, v3}, Lcom/veil/rear/GestureEdgeLayer;->serviceArgs(Z)Landroid/os/Bundle;
 
     move-result-object v3
@@ -1882,26 +1905,26 @@
 
     invoke-virtual {v3, v1, v4}, Landroid/os/Bundle;->writeToParcel(Landroid/os/Parcel;I)V
 
-    .line 230
+    .line 233
     const/16 v3, 0xd
 
     invoke-interface {v0, v3, v1, v2, v4}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
 
-    .line 231
+    .line 234
     invoke-virtual {v2}, Landroid/os/Parcel;->readException()V
 
-    .line 232
+    .line 235
     invoke-virtual {v2}, Landroid/os/Parcel;->readInt()I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_0
 
-    .line 233
+    .line 236
     :catchall_0
     move-exception v0
 
-    .line 234
+    .line 237
     :try_start_1
     const-string v3, "LynkGesture"
 
@@ -1911,32 +1934,32 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 236
+    .line 239
     :goto_0
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 237
+    .line 240
     invoke-virtual {v2}, Landroid/os/Parcel;->recycle()V
 
-    .line 238
+    .line 241
     nop
 
-    .line 239
+    .line 242
     return-void
 
-    .line 236
+    .line 239
     :catchall_1
     move-exception v0
 
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 237
+    .line 240
     invoke-virtual {v2}, Landroid/os/Parcel;->recycle()V
 
-    .line 238
+    .line 241
     throw v0
 
-    .line 222
+    .line 225
     :cond_1
     :goto_1
     return-void
@@ -1950,12 +1973,12 @@
         }
     .end annotation
 
-    .line 242
+    .line 245
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     monitor-enter v0
 
-    .line 243
+    .line 246
     const/4 v1, 0x0
 
     :goto_0
@@ -1972,33 +1995,33 @@
 
     if-nez v2, :cond_0
 
-    .line 244
+    .line 247
     iget-object v2, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     const-wide/16 v3, 0x32
 
     invoke-virtual {v2, v3, v4}, Ljava/lang/Object;->wait(J)V
 
-    .line 243
+    .line 246
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 246
+    .line 249
     :cond_0
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 247
+    .line 250
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->backend:Landroid/os/IBinder;
 
     if-eqz v0, :cond_1
 
-    .line 248
+    .line 251
     return-void
 
-    .line 247
+    .line 250
     :cond_1
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -2008,7 +2031,7 @@
 
     throw v0
 
-    .line 246
+    .line 249
     :catchall_0
     move-exception v1
 
@@ -2028,7 +2051,7 @@
         }
     .end annotation
 
-    .line 349
+    .line 356
     const/4 v0, 0x0
 
     move v1, v0
@@ -2042,7 +2065,7 @@
 
     if-nez v2, :cond_1
 
-    .line 350
+    .line 357
     iget-object v2, p0, Lcom/veil/rear/GestureEdgeLayer;->hostView:Landroid/view/View;
 
     invoke-virtual {v2}, Landroid/view/View;->isAttachedToWindow()Z
@@ -2061,7 +2084,7 @@
 
     iget-object v2, p0, Lcom/veil/rear/GestureEdgeLayer;->hostView:Landroid/view/View;
 
-    .line 351
+    .line 358
     invoke-virtual {v2}, Landroid/view/View;->getHeight()I
 
     move-result v2
@@ -2072,18 +2095,18 @@
 
     return v0
 
-    .line 352
+    .line 359
     :cond_0
     const-wide/16 v2, 0x14
 
     invoke-static {v2, v3}, Ljava/lang/Thread;->sleep(J)V
 
-    .line 349
+    .line 356
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 354
+    .line 361
     :cond_1
     return v0
 .end method
@@ -2096,7 +2119,7 @@
         }
     .end annotation
 
-    .line 358
+    .line 365
     const-string v0, "android.view.WindowManagerGlobal"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -2107,7 +2130,7 @@
 
     new-array v2, v1, [Ljava/lang/Class;
 
-    .line 359
+    .line 366
     const-string v3, "getWindowSession"
 
     invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
@@ -2122,12 +2145,12 @@
 
     move-result-object v0
 
-    .line 360
+    .line 367
     instance-of v1, v0, Landroid/os/IInterface;
 
     if-eqz v1, :cond_0
 
-    .line 361
+    .line 368
     check-cast v0, Landroid/os/IInterface;
 
     invoke-interface {v0}, Landroid/os/IInterface;->asBinder()Landroid/os/IBinder;
@@ -2136,7 +2159,7 @@
 
     return-object v0
 
-    .line 360
+    .line 367
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -2152,36 +2175,36 @@
 .method close()V
     .locals 2
 
-    .line 372
+    .line 379
     iget-boolean v0, p0, Lcom/veil/rear/GestureEdgeLayer;->closed:Z
 
     if-eqz v0, :cond_0
 
     return-void
 
-    .line 373
+    .line 380
     :cond_0
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/veil/rear/GestureEdgeLayer;->closed:Z
 
-    .line 374
+    .line 381
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     monitor-enter v0
 
-    .line 375
+    .line 382
     :try_start_0
     iget-object v1, p0, Lcom/veil/rear/GestureEdgeLayer;->connection:Landroid/os/Binder;
 
     invoke-virtual {v1}, Ljava/lang/Object;->notifyAll()V
 
-    .line 376
+    .line 383
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 377
+    .line 384
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->startThread:Ljava/lang/Thread;
 
     if-eqz v0, :cond_1
@@ -2190,19 +2213,19 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
 
-    .line 378
+    .line 385
     :cond_1
     invoke-direct {p0}, Lcom/veil/rear/GestureEdgeLayer;->stopLayer()V
 
-    .line 379
+    .line 386
     invoke-direct {p0}, Lcom/veil/rear/GestureEdgeLayer;->unbindBackend()V
 
-    .line 380
+    .line 387
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->backend:Landroid/os/IBinder;
 
-    .line 381
+    .line 388
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->mainHandler:Landroid/os/Handler;
 
     new-instance v1, Lcom/veil/rear/GestureEdgeLayer$$ExternalSyntheticLambda0;
@@ -2211,10 +2234,10 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 389
+    .line 396
     return-void
 
-    .line 376
+    .line 383
     :catchall_0
     move-exception v1
 
@@ -2226,71 +2249,69 @@
     throw v1
 .end method
 
-.method cover(Z)V
+.method cover(I)V
     .locals 4
 
-    .line 274
+    .line 280
+    iput p1, p0, Lcom/veil/rear/GestureEdgeLayer;->covered:I
+
+    .line 281
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->backend:Landroid/os/IBinder;
 
-    .line 275
+    .line 282
     iget-boolean v1, p0, Lcom/veil/rear/GestureEdgeLayer;->closed:Z
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_1
 
     if-nez v0, :cond_0
 
     goto :goto_3
 
-    .line 276
+    .line 283
     :cond_0
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v1
 
-    .line 278
+    .line 285
     :try_start_0
     const-string v2, "com.veil.rear.IGestureBackend"
 
     invoke-virtual {v1, v2}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 279
-    const/4 v2, 0x1
-
-    if-eqz p1, :cond_1
-
-    move p1, v2
-
-    goto :goto_0
-
-    :cond_1
-    const/4 p1, 0x0
-
-    :goto_0
+    .line 286
     invoke-virtual {v1, p1}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 280
-    const/4 p1, 0x3
+    .line 287
+    const/4 p1, 0x0
 
-    const/4 v3, 0x0
+    const/4 v2, 0x1
 
-    invoke-interface {v0, p1, v1, v3, v2}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+    const/4 v3, 0x3
+
+    invoke-interface {v0, v3, v1, p1, v2}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
     :try_end_0
     .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
+    .line 291
+    :goto_0
+    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
+
+    .line 292
     goto :goto_1
 
-    .line 284
+    .line 291
     :catchall_0
     move-exception p1
 
     goto :goto_2
 
-    .line 281
+    .line 288
     :catch_0
     move-exception p1
 
-    .line 282
+    .line 289
     :try_start_1
     const-string v0, "LynkGesture"
 
@@ -2300,33 +2321,38 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 284
+    goto :goto_0
+
+    .line 293
     :goto_1
-    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
-
-    .line 285
-    nop
-
-    .line 286
     return-void
 
-    .line 284
+    .line 291
     :goto_2
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 285
+    .line 292
     throw p1
 
-    .line 275
-    :cond_2
+    .line 282
+    :cond_1
     :goto_3
     return-void
+.end method
+
+.method dead()Z
+    .locals 1
+
+    .line 93
+    iget-boolean v0, p0, Lcom/veil/rear/GestureEdgeLayer;->closed:Z
+
+    return v0
 .end method
 
 .method synthetic lambda$close$1$com-veil-rear-GestureEdgeLayer()V
     .locals 2
 
-    .line 382
+    .line 389
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->hostView:Landroid/view/View;
 
     if-eqz v0, :cond_0
@@ -2335,7 +2361,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 383
+    .line 390
     :try_start_0
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->hostWindowManager:Landroid/view/WindowManager;
 
@@ -2350,27 +2376,27 @@
     :catchall_0
     move-exception v0
 
-    .line 385
+    .line 392
     :cond_0
     :goto_0
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->hostView:Landroid/view/View;
 
-    .line 386
+    .line 393
     iput-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->hostWindowManager:Landroid/view/WindowManager;
 
-    .line 387
+    .line 394
     iput-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->hostContext:Landroid/content/Context;
 
-    .line 388
+    .line 395
     return-void
 .end method
 
 .method synthetic lambda$handleCallback$0$com-veil-rear-GestureEdgeLayer(Landroid/view/MotionEvent;)V
     .locals 1
 
-    .line 334
+    .line 341
     :try_start_0
     iget-boolean v0, p0, Lcom/veil/rear/GestureEdgeLayer;->closed:Z
 
@@ -2382,22 +2408,45 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 336
+    .line 343
     :cond_0
     invoke-virtual {p1}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 337
+    .line 344
     nop
 
-    .line 338
+    .line 345
     return-void
 
-    .line 336
+    .line 343
     :catchall_0
     move-exception v0
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 337
+    .line 344
     throw v0
+.end method
+
+.method up()Z
+    .locals 1
+
+    .line 95
+    iget-boolean v0, p0, Lcom/veil/rear/GestureEdgeLayer;->closed:Z
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer;->backend:Landroid/os/IBinder;
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return v0
 .end method

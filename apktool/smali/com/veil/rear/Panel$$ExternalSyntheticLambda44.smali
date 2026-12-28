@@ -9,9 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:Lcom/veil/rear/CarModel;
+
+.field public final synthetic f$2:[F
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/CarModel;[F)V
     .locals 0
 
     .line 0
@@ -19,18 +23,26 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda44;->f$0:Lcom/veil/rear/Panel;
 
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda44;->f$1:Lcom/veil/rear/CarModel;
+
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda44;->f$2:[F
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 1
+    .locals 3
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda44;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$onPrimaryAction$70$com-veil-rear-Panel()V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda44;->f$1:Lcom/veil/rear/CarModel;
+
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda44;->f$2:[F
+
+    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/Panel;->lambda$showModel$223$com-veil-rear-Panel(Lcom/veil/rear/CarModel;[F)V
 
     return-void
 .end method

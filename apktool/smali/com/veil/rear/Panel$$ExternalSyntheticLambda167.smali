@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnTouchListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+.method public final onClick(Landroid/view/View;)V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda167;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0, p1, p2}, Lcom/veil/rear/Panel;->touch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildSetup$35$com-veil-rear-Panel(Landroid/view/View;)V
 
-    move-result p1
-
-    return p1
+    return-void
 .end method

@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 2698
+    .line 3405
     iput-object p1, p0, Lcom/veil/rear/Panel$10;->this$0:Lcom/veil/rear/Panel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,20 +46,20 @@
 .method public run()V
     .locals 3
 
-    .line 2700
+    .line 3407
     iget-object v0, p0, Lcom/veil/rear/Panel$10;->this$0:Lcom/veil/rear/Panel;
 
     invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$fgetstaticWidget(Lcom/veil/rear/Panel;)Landroid/appwidget/AppWidgetHostView;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3
 
     iget-object v0, p0, Lcom/veil/rear/Panel$10;->this$0:Lcom/veil/rear/Panel;
 
     iget-boolean v0, v0, Lcom/veil/rear/Panel;->running:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3
 
     iget-object v0, p0, Lcom/veil/rear/Panel$10;->this$0:Lcom/veil/rear/Panel;
 
@@ -71,13 +71,31 @@
 
     goto :goto_0
 
-    .line 2701
+    .line 3408
     :cond_0
+    iget-object v0, p0, Lcom/veil/rear/Panel$10;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->atHome()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lcom/veil/rear/Panel$10;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->cardMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    :cond_1
     iget-object v0, p0, Lcom/veil/rear/Panel$10;->this$0:Lcom/veil/rear/Panel;
 
     invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$mpublishStaticState(Lcom/veil/rear/Panel;)V
 
-    .line 2702
+    .line 3409
+    :cond_2
     iget-object v0, p0, Lcom/veil/rear/Panel$10;->this$0:Lcom/veil/rear/Panel;
 
     iget-object v0, v0, Lcom/veil/rear/Panel;->handler:Landroid/os/Handler;
@@ -86,11 +104,11 @@
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 2703
+    .line 3410
     return-void
 
-    .line 2700
-    :cond_1
+    .line 3407
+    :cond_3
     :goto_0
     return-void
 .end method

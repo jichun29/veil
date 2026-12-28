@@ -207,6 +207,112 @@
     return v1
 .end method
 
+.method private static caption(Landroid/view/View;)Ljava/lang/String;
+    .locals 5
+
+    .line 172
+    invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
+
+    move-result v0
+
+    const-string v1, ""
+
+    if-eqz v0, :cond_0
+
+    return-object v1
+
+    .line 173
+    :cond_0
+    instance-of v0, p0, Landroid/widget/TextView;
+
+    if-eqz v0, :cond_1
+
+    check-cast p0, Landroid/widget/TextView;
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 174
+    :cond_1
+    nop
+
+    .line 175
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_5
+
+    const/4 v0, 0x0
+
+    move-object v2, v1
+
+    :goto_0
+    move-object v3, p0
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v4
+
+    if-ge v0, v4, :cond_4
+
+    .line 176
+    invoke-virtual {v3, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/veil/rear/CarWidgetButtons;->caption(Landroid/view/View;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 177
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2
+
+    goto :goto_1
+
+    .line 178
+    :cond_2
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    return-object v1
+
+    .line 179
+    :cond_3
+    move-object v2, v3
+
+    .line 175
+    :goto_1
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    move-object v1, v2
+
+    .line 181
+    :cond_5
+    return-object v1
+.end method
+
 .method private static clickable(Landroid/view/View;Landroid/view/View;)Z
     .locals 2
 
@@ -365,7 +471,7 @@
         }
     .end annotation
 
-    .line 217
+    .line 231
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
 
     move-result v0
@@ -399,7 +505,7 @@
 
     goto :goto_1
 
-    .line 218
+    .line 232
     :cond_1
     invoke-virtual {p0}, Landroid/view/View;->getId()I
 
@@ -409,16 +515,16 @@
 
     invoke-interface {p4, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 219
+    .line 233
     :cond_2
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_3
 
-    .line 220
+    .line 234
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 221
+    .line 235
     const/4 v0, 0x0
 
     :goto_0
@@ -440,11 +546,11 @@
 
     goto :goto_0
 
-    .line 223
+    .line 237
     :cond_3
     return-void
 
-    .line 217
+    .line 231
     :cond_4
     :goto_1
     return-void
@@ -453,7 +559,7 @@
 .method private static draw(Landroid/graphics/drawable/Drawable;FFF)Landroid/graphics/Bitmap;
     .locals 3
 
-    .line 184
+    .line 198
     const/16 v0, 0x80
 
     sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
@@ -462,36 +568,36 @@
 
     move-result-object v0
 
-    .line 185
+    .line 199
     new-instance v1, Landroid/graphics/Canvas;
 
     invoke-direct {v1, v0}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
 
-    .line 186
+    .line 200
     const/high16 v2, 0x42800000    # 64.0f
 
     invoke-virtual {v1, v2, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 187
+    .line 201
     invoke-virtual {v1, p1, p1}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 188
+    .line 202
     neg-float p1, p2
 
     neg-float p2, p3
 
     invoke-virtual {v1, p1, p2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 189
+    .line 203
     :try_start_0
     invoke-virtual {p0, v1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
     :try_end_0
     .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 190
+    .line 204
     return-object v0
 
-    .line 189
+    .line 203
     :catch_0
     move-exception p0
 
@@ -503,7 +609,7 @@
 .method private static draw(Landroid/widget/ImageView;)Landroid/graphics/Bitmap;
     .locals 4
 
-    .line 176
+    .line 190
     invoke-virtual {p0}, Landroid/widget/ImageView;->isShown()Z
 
     move-result v0
@@ -521,7 +627,7 @@
     :cond_0
     move-object p0, v1
 
-    .line 177
+    .line 191
     :goto_0
     if-eqz p0, :cond_2
 
@@ -537,13 +643,13 @@
 
     goto :goto_1
 
-    .line 178
+    .line 192
     :cond_1
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->copyBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 179
+    .line 193
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result v1
@@ -566,7 +672,7 @@
 
     move-result v1
 
-    .line 181
+    .line 195
     invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterX()F
 
     move-result v2
@@ -581,7 +687,7 @@
 
     return-object p0
 
-    .line 177
+    .line 191
     :cond_2
     :goto_1
     return-object v1
@@ -700,7 +806,7 @@
 .method private static id(Landroid/content/res/Resources;Ljava/lang/String;Ljava/lang/String;)I
     .locals 1
 
-    .line 207
+    .line 221
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
@@ -725,7 +831,7 @@
 .method private static name(Landroid/view/View;Landroid/view/View;)Ljava/lang/String;
     .locals 2
 
-    .line 171
+    .line 184
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
@@ -745,13 +851,13 @@
 
     move-result-object p0
 
-    .line 172
+    .line 185
     :goto_0
-    const-string p1, ""
+    const-string v0, ""
 
     if-nez p0, :cond_1
 
-    move-object p0, p1
+    move-object p0, v0
 
     goto :goto_1
 
@@ -764,29 +870,41 @@
 
     move-result-object p0
 
-    .line 173
+    .line 186
     :goto_1
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    invoke-static {p1}, Lcom/veil/rear/CarWidgetButtons;->caption(Landroid/view/View;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 187
+    :cond_2
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    move-result v0
+    move-result p1
 
     const/16 v1, 0xc
 
-    if-le v0, v1, :cond_2
+    if-le p1, v1, :cond_3
 
     goto :goto_2
 
-    :cond_2
-    move-object p1, p0
+    :cond_3
+    move-object v0, p0
 
     :goto_2
-    return-object p1
+    return-object v0
 .end method
 
 .method private static one(Landroid/view/View;I)Landroid/view/View;
     .locals 3
 
-    .line 210
+    .line 224
     const/4 v0, 0x0
 
     if-eqz p1, :cond_2
@@ -795,7 +913,7 @@
 
     goto :goto_0
 
-    .line 211
+    .line 225
     :cond_0
     new-instance v1, Ljava/util/ArrayList;
 
@@ -803,12 +921,12 @@
 
     invoke-direct {v1, v2}, Ljava/util/ArrayList;-><init>(I)V
 
-    .line 212
+    .line 226
     const/4 v2, 0x0
 
     invoke-static {p0, p0, p1, v2, v1}, Lcom/veil/rear/CarWidgetButtons;->collect(Landroid/view/View;Landroid/view/View;IILjava/util/List;)V
 
-    .line 213
+    .line 227
     invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result p0
@@ -828,7 +946,7 @@
     :cond_1
     return-object v0
 
-    .line 210
+    .line 224
     :cond_2
     :goto_0
     return-object v0
@@ -876,7 +994,7 @@
 .method static plain(Landroid/graphics/Bitmap;)Z
     .locals 10
 
-    .line 195
+    .line 209
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v6
@@ -885,12 +1003,12 @@
 
     move-result v7
 
-    .line 196
+    .line 210
     mul-int v8, v6, v7
 
     new-array v9, v8, [I
 
-    .line 197
+    .line 211
     const/4 v4, 0x0
 
     const/4 v5, 0x0
@@ -905,7 +1023,7 @@
 
     invoke-virtual/range {v0 .. v7}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
-    .line 198
+    .line 212
     const/4 p0, 0x0
 
     move v0, p0
@@ -917,7 +1035,7 @@
 
     aget v2, v9, v0
 
-    .line 199
+    .line 213
     ushr-int/lit8 v3, v2, 0x18
 
     const/16 v4, 0x80
@@ -926,11 +1044,11 @@
 
     goto :goto_1
 
-    .line 200
+    .line 214
     :cond_0
     add-int/lit8 v1, v1, 0x1
 
-    .line 201
+    .line 215
     invoke-static {v2}, Landroid/graphics/Color;->red(I)I
 
     move-result v3
@@ -943,7 +1061,7 @@
 
     move-result v2
 
-    .line 202
+    .line 216
     invoke-static {v4, v2}, Ljava/lang/Math;->max(II)I
 
     move-result v5
@@ -968,14 +1086,14 @@
 
     return p0
 
-    .line 198
+    .line 212
     :cond_1
     :goto_1
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 204
+    .line 218
     :cond_2
     int-to-float v0, v1
 

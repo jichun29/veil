@@ -3,34 +3,76 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/veil/rear/Ui$Toggle$Listener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:Ljava/util/function/Consumer;
+.field public final synthetic f$0:Lcom/veil/rear/Panel;
+
+.field public final synthetic f$1:Landroid/app/Dialog;
+
+.field public final synthetic f$2:Landroid/widget/TextView;
+
+.field public final synthetic f$3:I
+
+.field public final synthetic f$4:Ljava/lang/String;
+
+.field public final synthetic f$5:Landroid/widget/TextView;
+
+.field public final synthetic f$6:Landroid/widget/TextView;
+
+.field public final synthetic f$7:Landroid/widget/TextView;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/util/function/Consumer;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/app/Dialog;Landroid/widget/TextView;ILjava/lang/String;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$0:Ljava/util/function/Consumer;
+    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$0:Lcom/veil/rear/Panel;
+
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$1:Landroid/app/Dialog;
+
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$2:Landroid/widget/TextView;
+
+    iput p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$3:I
+
+    iput-object p5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$4:Ljava/lang/String;
+
+    iput-object p6, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$5:Landroid/widget/TextView;
+
+    iput-object p7, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$6:Landroid/widget/TextView;
+
+    iput-object p8, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$7:Landroid/widget/TextView;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final changed(Lcom/veil/rear/Ui$Toggle;Z)V
-    .locals 1
+.method public final run()V
+    .locals 8
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$0:Ljava/util/function/Consumer;
+    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-static {v0, p1, p2}, Lcom/veil/rear/Panel;->lambda$backgroundToggle$44(Ljava/util/function/Consumer;Lcom/veil/rear/Ui$Toggle;Z)V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$1:Landroid/app/Dialog;
+
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$2:Landroid/widget/TextView;
+
+    iget v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$3:I
+
+    iget-object v4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$4:Ljava/lang/String;
+
+    iget-object v5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$5:Landroid/widget/TextView;
+
+    iget-object v6, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$6:Landroid/widget/TextView;
+
+    iget-object v7, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda138;->f$7:Landroid/widget/TextView;
+
+    invoke-virtual/range {v0 .. v7}, Lcom/veil/rear/Panel;->lambda$twinSteps$196$com-veil-rear-Panel(Landroid/app/Dialog;Landroid/widget/TextView;ILjava/lang/String;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)V
 
     return-void
 .end method

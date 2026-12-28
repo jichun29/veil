@@ -9,11 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Ljava/lang/Exception;
+.field public final synthetic f$1:Landroid/app/Dialog;
+
+.field public final synthetic f$2:Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/Exception;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/app/Dialog;Ljava/lang/String;)V
     .locals 0
 
     .line 0
@@ -21,7 +23,9 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda123;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda123;->f$1:Ljava/lang/Exception;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda123;->f$1:Landroid/app/Dialog;
+
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda123;->f$2:Ljava/lang/String;
 
     return-void
 .end method
@@ -29,14 +33,16 @@
 
 # virtual methods
 .method public final run()V
-    .locals 2
+    .locals 3
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda123;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda123;->f$1:Ljava/lang/Exception;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda123;->f$1:Landroid/app/Dialog;
 
-    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$openSurface$137$com-veil-rear-Panel(Ljava/lang/Exception;)V
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda123;->f$2:Ljava/lang/String;
+
+    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/Panel;->lambda$twinSteps$195$com-veil-rear-Panel(Landroid/app/Dialog;Ljava/lang/String;)V
 
     return-void
 .end method

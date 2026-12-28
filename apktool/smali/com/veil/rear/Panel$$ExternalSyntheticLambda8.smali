@@ -9,19 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Lcom/veil/rear/StaticView;
-
-.field public final synthetic f$2:Ljava/lang/String;
-
-.field public final synthetic f$3:Ljava/util/function/BiConsumer;
-
-.field public final synthetic f$4:Ljava/lang/String;
-
-.field public final synthetic f$5:Landroid/graphics/Bitmap;
+.field public final synthetic f$1:Landroid/app/Dialog;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/StaticView;Ljava/lang/String;Ljava/util/function/BiConsumer;Ljava/lang/String;Landroid/graphics/Bitmap;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/app/Dialog;)V
     .locals 0
 
     .line 0
@@ -29,15 +21,7 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$1:Lcom/veil/rear/StaticView;
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$2:Ljava/lang/String;
-
-    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$3:Ljava/util/function/BiConsumer;
-
-    iput-object p5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$4:Ljava/lang/String;
-
-    iput-object p6, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$5:Landroid/graphics/Bitmap;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$1:Landroid/app/Dialog;
 
     return-void
 .end method
@@ -45,26 +29,16 @@
 
 # virtual methods
 .method public final accept(Ljava/lang/Object;)V
-    .locals 7
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$1:Lcom/veil/rear/StaticView;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$1:Landroid/app/Dialog;
 
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$2:Ljava/lang/String;
+    check-cast p1, Lcom/veil/rear/PresetStore$Preset;
 
-    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$3:Ljava/util/function/BiConsumer;
-
-    iget-object v4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$4:Ljava/lang/String;
-
-    iget-object v5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda8;->f$5:Landroid/graphics/Bitmap;
-
-    move-object v6, p1
-
-    check-cast v6, Ljava/lang/Boolean;
-
-    invoke-virtual/range {v0 .. v6}, Lcom/veil/rear/Panel;->lambda$pressWidget$132$com-veil-rear-Panel(Lcom/veil/rear/StaticView;Ljava/lang/String;Ljava/util/function/BiConsumer;Ljava/lang/String;Landroid/graphics/Bitmap;Ljava/lang/Boolean;)V
+    invoke-virtual {v0, v1, p1}, Lcom/veil/rear/Panel;->lambda$fillApps$99$com-veil-rear-Panel(Landroid/app/Dialog;Lcom/veil/rear/PresetStore$Preset;)V
 
     return-void
 .end method

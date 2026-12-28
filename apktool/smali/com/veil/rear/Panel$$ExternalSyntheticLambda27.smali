@@ -3,15 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:Landroid/widget/SeekBar;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/widget/SeekBar;)V
     .locals 0
 
     .line 0
@@ -19,18 +21,22 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda27;->f$0:Lcom/veil/rear/Panel;
 
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda27;->f$1:Landroid/widget/SeekBar;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 1
+.method public final onClick(Landroid/view/View;)V
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda27;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-static {v0}, Lcom/veil/rear/Panel;->$r8$lambda$PBr0TWX9lYB9qmszLji6TpHoeqc(Lcom/veil/rear/Panel;)V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda27;->f$1:Landroid/widget/SeekBar;
+
+    invoke-virtual {v0, v1, p1}, Lcom/veil/rear/Panel;->lambda$buildStaticBox$212$com-veil-rear-Panel(Landroid/widget/SeekBar;Landroid/view/View;)V
 
     return-void
 .end method

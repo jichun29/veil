@@ -3,34 +3,52 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:Ljava/lang/Runnable;
+.field public final synthetic f$0:Lcom/veil/rear/StaticView;
+
+.field public final synthetic f$1:Lcom/veil/rear/StaticView$Ctl;
+
+.field public final synthetic f$2:J
+
+.field public final synthetic f$3:Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/Runnable;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/StaticView;Lcom/veil/rear/StaticView$Ctl;JLjava/lang/String;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$0:Ljava/lang/Runnable;
+    iput-object p1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$0:Lcom/veil/rear/StaticView;
+
+    iput-object p2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$1:Lcom/veil/rear/StaticView$Ctl;
+
+    iput-wide p3, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$2:J
+
+    iput-object p5, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$3:Ljava/lang/String;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
-    .locals 1
+.method public final run()V
+    .locals 5
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$0:Ljava/lang/Runnable;
+    iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$0:Lcom/veil/rear/StaticView;
 
-    invoke-static {v0, p1}, Lcom/veil/rear/StaticView;->lambda$popupButton$12(Ljava/lang/Runnable;Landroid/view/View;)V
+    iget-object v1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$1:Lcom/veil/rear/StaticView$Ctl;
+
+    iget-wide v2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$2:J
+
+    iget-object v4, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda0;->f$3:Ljava/lang/String;
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Lcom/veil/rear/StaticView;->lambda$press$16$com-veil-rear-StaticView(Lcom/veil/rear/StaticView$Ctl;JLjava/lang/String;)V
 
     return-void
 .end method

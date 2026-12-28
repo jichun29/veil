@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
+.implements Landroid/view/View$OnApplyWindowInsetsListener;
 
 
 # instance fields
@@ -24,33 +24,15 @@
 
 
 # virtual methods
-.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .locals 10
+.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+    .locals 1
 
     .line 0
-    move-object v0, p0
+    iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda13;->f$0:Lcom/veil/rear/StaticView;
 
-    iget-object v0, v0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda13;->f$0:Lcom/veil/rear/StaticView;
+    invoke-virtual {v0, p1, p2}, Lcom/veil/rear/StaticView;->lambda$new$7$com-veil-rear-StaticView(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
 
-    move-object v1, p1
+    move-result-object p1
 
-    move v2, p2
-
-    move v3, p3
-
-    move v4, p4
-
-    move v5, p5
-
-    move/from16 v6, p6
-
-    move/from16 v7, p7
-
-    move/from16 v8, p8
-
-    move/from16 v9, p9
-
-    invoke-virtual/range {v0 .. v9}, Lcom/veil/rear/StaticView;->lambda$new$0$com-veil-rear-StaticView(Landroid/view/View;IIIIIIII)V
-
-    return-void
+    return-object p1
 .end method

@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda105;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildPin$37$com-veil-rear-Panel(Landroid/view/View;)V
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$start$145$com-veil-rear-Panel()V
 
     return-void
 .end method

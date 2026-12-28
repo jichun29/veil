@@ -28,15 +28,15 @@
 .method public constructor <init>(Landroid/content/Context;I)V
     .registers 4
 
-    .line 650
+    .line 652
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 645
+    .line 647
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/veil/rear/HomeTabs$IconView;->on:Z
 
-    .line 646
+    .line 648
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 v0, 0x1
@@ -45,38 +45,38 @@
 
     iput-object p1, p0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
-    .line 647
+    .line 649
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
     iput-object p1, p0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
-    .line 651
+    .line 653
     iput p2, p0, Lcom/veil/rear/HomeTabs$IconView;->kind:I
 
-    .line 652
+    .line 654
     iget-object p1, p0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 653
+    .line 655
     iget-object p1, p0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 654
+    .line 656
     iget-object p1, p0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 655
+    .line 657
     return-void
 .end method
 
@@ -85,14 +85,14 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 19
 
-    .line 663
+    .line 665
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
 
     invoke-super/range {p0 .. p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
-    .line 664
+    .line 666
     invoke-virtual {v0}, Lcom/veil/rear/HomeTabs$IconView;->getWidth()I
 
     move-result v2
@@ -105,7 +105,7 @@
 
     int-to-float v2, v2
 
-    .line 665
+    .line 667
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     const v4, 0x3dae147b    # 0.085f
@@ -120,7 +120,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 666
+    .line 668
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     iget-boolean v4, v0, Lcom/veil/rear/HomeTabs$IconView;->on:Z
@@ -137,12 +137,12 @@
     :goto_2d
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 667
+    .line 669
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v3}, Landroid/graphics/Path;->reset()V
 
-    .line 668
+    .line 670
     const v3, 0x3e0f5c29    # 0.14f
 
     move v4, v2
@@ -159,7 +159,7 @@
 
     mul-float v10, v6, v5
 
-    .line 669
+    .line 671
     iget v3, v0, Lcom/veil/rear/HomeTabs$IconView;->kind:I
 
     const v5, 0x3f0a3d71    # 0.54f
@@ -170,7 +170,7 @@
 
     if-nez v3, :cond_bd
 
-    .line 671
+    .line 673
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v8, 0x3f333333    # 0.7f
@@ -179,7 +179,7 @@
 
     invoke-virtual {v3, v2, v8}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 672
+    .line 674
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v10, 0x3f051eb8    # 0.52f
@@ -188,7 +188,7 @@
 
     invoke-virtual {v3, v2, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 673
+    .line 675
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     add-float v10, v2, v2
@@ -197,7 +197,7 @@
 
     invoke-virtual {v3, v10, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 674
+    .line 676
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v10, 0x3e8f5c29    # 0.28f
@@ -214,7 +214,7 @@
 
     invoke-virtual {v3, v10, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 675
+    .line 677
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     mul-float/2addr v11, v7
@@ -223,7 +223,7 @@
 
     invoke-virtual {v3, v10, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 676
+    .line 678
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v9, 0x3d75c28f    # 0.06f
@@ -234,26 +234,26 @@
 
     invoke-virtual {v3, v9, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 677
+    .line 679
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     mul-float/2addr v5, v6
 
     invoke-virtual {v3, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 678
+    .line 680
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v3, v4, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 679
+    .line 681
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     iget-object v5, v0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v3, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 680
+    .line 682
     const v3, 0x3e851eb8    # 0.26f
 
     mul-float/2addr v3, v7
@@ -272,7 +272,7 @@
 
     invoke-virtual {v1, v2, v3, v5, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 681
+    .line 683
     const v2, 0x3e75c28f    # 0.24f
 
     mul-float/2addr v7, v2
@@ -285,7 +285,7 @@
 
     goto/16 :goto_16d
 
-    .line 682
+    .line 684
     :cond_bd
     iget v3, v0, Lcom/veil/rear/HomeTabs$IconView;->kind:I
 
@@ -293,14 +293,14 @@
 
     if-ne v3, v13, :cond_10f
 
-    .line 684
+    .line 686
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     mul-float/2addr v7, v12
 
     invoke-virtual {v3, v7, v9}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 685
+    .line 687
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v5, 0x3ecccccd    # 0.4f
@@ -309,7 +309,7 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 686
+    .line 688
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v8, 0x3f23d70a    # 0.64f
@@ -318,29 +318,29 @@
 
     invoke-virtual {v3, v7, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 687
+    .line 689
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v3, v2, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 688
+    .line 690
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v3}, Landroid/graphics/Path;->close()V
 
-    .line 689
+    .line 691
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     iget-object v5, v0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v3, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 690
+    .line 692
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v3}, Landroid/graphics/Path;->reset()V
 
-    .line 691
+    .line 693
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v5, 0x3f0f5c29    # 0.56f
@@ -349,7 +349,7 @@
 
     invoke-virtual {v3, v2, v5}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 692
+    .line 694
     iget-object v2, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x3f4ccccd    # 0.8f
@@ -358,12 +358,12 @@
 
     invoke-virtual {v2, v7, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 693
+    .line 695
     iget-object v2, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 694
+    .line 696
     iget-object v2, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     iget-object v0, v0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
@@ -372,7 +372,7 @@
 
     goto :goto_16d
 
-    .line 695
+    .line 697
     :cond_10f
     iget v3, v0, Lcom/veil/rear/HomeTabs$IconView;->kind:I
 
@@ -380,7 +380,7 @@
 
     if-ne v3, v14, :cond_141
 
-    .line 697
+    .line 699
     const/4 v3, 0x0
 
     move v14, v3
@@ -390,7 +390,7 @@
 
     if-ge v14, v3, :cond_16d
 
-    .line 698
+    .line 700
     add-float v3, v9, v9
 
     int-to-float v5, v14
@@ -405,14 +405,14 @@
 
     add-float/2addr v3, v5
 
-    .line 699
+    .line 701
     iget-object v6, v0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     move v5, v3
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 700
+    .line 702
     if-nez v14, :cond_130
 
     mul-float v5, v7, v11
@@ -433,18 +433,18 @@
 
     sub-float v5, v4, v5
 
-    .line 701
+    .line 703
     :goto_139
     iget-object v6, v0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v5, v3, v8, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 697
+    .line 699
     add-int/lit8 v14, v14, 0x1
 
     goto :goto_116
 
-    .line 705
+    .line 707
     :cond_141
     mul-float/2addr v12, v7
 
@@ -460,7 +460,7 @@
 
     invoke-virtual {v1, v12, v9, v3, v8}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 706
+    .line 708
     iget-object v3, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     const v8, 0x3d23d70a    # 0.04f
@@ -471,7 +471,7 @@
 
     invoke-virtual {v3, v11, v10}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 707
+    .line 709
     move/from16 v16, v10
 
     iget-object v10, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
@@ -486,14 +486,14 @@
 
     invoke-virtual/range {v10 .. v16}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 708
+    .line 710
     iget-object v2, v0, Lcom/veil/rear/HomeTabs$IconView;->path:Landroid/graphics/Path;
 
     iget-object v0, v0, Lcom/veil/rear/HomeTabs$IconView;->pt:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 710
+    .line 712
     :cond_16d
     :goto_16d
     return-void
@@ -502,12 +502,12 @@
 .method public setOn(Z)V
     .registers 2
 
-    .line 658
+    .line 660
     iput-boolean p1, p0, Lcom/veil/rear/HomeTabs$IconView;->on:Z
 
-    .line 659
+    .line 661
     invoke-virtual {p0}, Lcom/veil/rear/HomeTabs$IconView;->invalidate()V
 
-    .line 660
+    .line 662
     return-void
 .end method

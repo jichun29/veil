@@ -3,26 +3,34 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic f$0:Lcom/veil/rear/StaticView;
 
 
 # direct methods
-.method public synthetic constructor <init>()V
+.method public synthetic constructor <init>(Lcom/veil/rear/StaticView;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda16;->f$0:Lcom/veil/rear/StaticView;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
-    .locals 0
+.method public final run()V
+    .locals 1
 
     .line 0
-    invoke-static {p1}, Lcom/veil/rear/StaticView;->lambda$new$4(Landroid/view/View;)V
+    iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda16;->f$0:Lcom/veil/rear/StaticView;
+
+    invoke-static {v0}, Lcom/veil/rear/StaticView;->$r8$lambda$LfsHQi6Ez5cjH3Q9rF0yVaTp06w(Lcom/veil/rear/StaticView;)V
 
     return-void
 .end method

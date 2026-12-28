@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final run()V
+.method public final onClick(Landroid/content/DialogInterface;I)V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda98;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$syncStaticWidget$130$com-veil-rear-Panel()V
+    invoke-virtual {v0, p1, p2}, Lcom/veil/rear/Panel;->lambda$openCarWidgetControls$149$com-veil-rear-Panel(Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnApplyWindowInsetsListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda9;->f$0:Lcom/veil/rear/StaticView;
 
-    invoke-virtual {v0, p1, p2}, Lcom/veil/rear/StaticView;->lambda$new$7$com-veil-rear-StaticView(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+    invoke-virtual {v0}, Lcom/veil/rear/StaticView;->placePicture()V
 
-    move-result-object p1
-
-    return-object p1
+    return-void
 .end method

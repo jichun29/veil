@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 638
+    .line 646
     iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$1;->this$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
     invoke-direct {p0, p2, p3}, Landroid/view/InputEventReceiver;-><init>(Landroid/view/InputChannel;Landroid/os/Looper;)V
@@ -47,7 +47,7 @@
 .method public onInputEvent(Landroid/view/InputEvent;)V
     .locals 3
 
-    .line 641
+    .line 649
     const/4 v0, 0x1
 
     :try_start_0
@@ -63,7 +63,7 @@
 
     if-eqz v1, :cond_0
 
-    .line 642
+    .line 650
     iget-object v1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$1;->this$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
     move-object v2, p1
@@ -74,22 +74,22 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 645
+    .line 653
     :cond_0
     invoke-virtual {p0, p1, v0}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$1;->finishInputEvent(Landroid/view/InputEvent;Z)V
 
-    .line 646
+    .line 654
     nop
 
-    .line 647
+    .line 655
     return-void
 
-    .line 645
+    .line 653
     :catchall_0
     move-exception v1
 
     invoke-virtual {p0, p1, v0}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$1;->finishInputEvent(Landroid/view/InputEvent;Z)V
 
-    .line 646
+    .line 654
     throw v1
 .end method

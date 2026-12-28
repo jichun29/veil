@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/Consumer;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final accept(Ljava/lang/Object;)V
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda114;->f$0:Lcom/veil/rear/Panel;
 
-    check-cast p1, Lcom/veil/rear/PresetStore$Preset;
-
-    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildSetup$15$com-veil-rear-Panel(Lcom/veil/rear/PresetStore$Preset;)V
+    invoke-static {v0}, Lcom/veil/rear/Panel;->$r8$lambda$NtruB-TjWz9WHBnDSpn4mrCKUWY(Lcom/veil/rear/Panel;)V
 
     return-void
 .end method

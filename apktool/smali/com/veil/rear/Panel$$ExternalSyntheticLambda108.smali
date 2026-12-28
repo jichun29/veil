@@ -9,13 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Lcom/veil/rear/ShellDisplay;
-
-.field public final synthetic f$2:Ljava/lang/String;
+.field public final synthetic f$1:Landroid/app/Dialog;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/ShellDisplay;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/app/Dialog;)V
     .locals 0
 
     .line 0
@@ -23,9 +21,7 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda108;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda108;->f$1:Lcom/veil/rear/ShellDisplay;
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda108;->f$2:Ljava/lang/String;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda108;->f$1:Landroid/app/Dialog;
 
     return-void
 .end method
@@ -33,16 +29,14 @@
 
 # virtual methods
 .method public final run()V
-    .locals 3
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda108;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda108;->f$1:Lcom/veil/rear/ShellDisplay;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda108;->f$1:Landroid/app/Dialog;
 
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda108;->f$2:Ljava/lang/String;
-
-    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/Panel;->lambda$showCarPage$141$com-veil-rear-Panel(Lcom/veil/rear/ShellDisplay;Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$tellRefusal$4$com-veil-rear-Panel(Landroid/app/Dialog;)V
 
     return-void
 .end method

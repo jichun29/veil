@@ -3,19 +3,15 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lcom/veil/rear/Shizuku$Listener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Ljava/lang/String;
-
-.field public final synthetic f$2:I
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/String;I)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -23,26 +19,18 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda96;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda96;->f$1:Ljava/lang/String;
-
-    iput p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda96;->f$2:I
-
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 3
+.method public final onShizukuChanged()V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda96;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda96;->f$1:Ljava/lang/String;
-
-    iget v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda96;->f$2:I
-
-    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/Panel;->lambda$onActivityResult$167$com-veil-rear-Panel(Ljava/lang/String;I)V
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$onCreate$15$com-veil-rear-Panel()V
 
     return-void
 .end method

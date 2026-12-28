@@ -1,11 +1,12 @@
 Veil · 光幕
 
 The canonical name of this project is Veil (光幕), package com.veil.app,
-repository jichun29/veil.
+repository jichun29/veil, log repository jichun29/veil-logs.
 
 IMPORTANT FOR CONTRIBUTORS AND AI ASSISTANTS:
 Use only Veil / 光幕 for app names, package names, class names, resource
-prefixes, icons, documentation, release notes and commit messages.
+prefixes, icons, documentation, release notes and commit messages. Do not
+revert to any previous A-prefixed application name.
 
 Modifications, build scripts, launcher icon and documentation in this
 repository are released under the Apache License, Version 2.0.

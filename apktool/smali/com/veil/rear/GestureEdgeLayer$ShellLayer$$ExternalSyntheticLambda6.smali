@@ -9,11 +9,9 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
-.field public final synthetic f$1:Z
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/GestureEdgeLayer$ShellLayer;Z)V
+.method public synthetic constructor <init>(Lcom/veil/rear/GestureEdgeLayer$ShellLayer;)V
     .locals 0
 
     .line 0
@@ -21,22 +19,18 @@
 
     iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda6;->f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
-    iput-boolean p2, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda6;->f$1:Z
-
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 2
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda6;->f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
-    iget-boolean v1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda6;->f$1:Z
-
-    invoke-virtual {v0, v1}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer;->lambda$cover$4$com-veil-rear-GestureEdgeLayer$ShellLayer(Z)V
+    invoke-static {v0}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer;->$r8$lambda$hGcwVp0sngK-TY366URXN6H93BU(Lcom/veil/rear/GestureEdgeLayer$ShellLayer;)V
 
     return-void
 .end method

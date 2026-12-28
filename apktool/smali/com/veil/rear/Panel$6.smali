@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 1226
+    .line 1774
     iput-object p2, p0, Lcom/veil/rear/Panel$6;->val$v:Landroid/view/View;
 
     iput-object p3, p0, Lcom/veil/rear/Panel$6;->val$step:Ljava/lang/Runnable;
@@ -64,7 +64,7 @@
 .method public run()V
     .locals 3
 
-    .line 1227
+    .line 1775
     iget-object v0, p0, Lcom/veil/rear/Panel$6;->val$v:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->isPressed()Z
@@ -83,23 +83,23 @@
 
     goto :goto_0
 
-    .line 1228
+    .line 1776
     :cond_0
     iget-object v0, p0, Lcom/veil/rear/Panel$6;->val$step:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    .line 1229
+    .line 1777
     iget-object v0, p0, Lcom/veil/rear/Panel$6;->val$v:Landroid/view/View;
 
     const-wide/16 v1, 0x5a
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1230
+    .line 1778
     return-void
 
-    .line 1227
+    .line 1775
     :cond_1
     :goto_0
     return-void

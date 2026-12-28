@@ -9,7 +9,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 40
+    .locals 25
 
     .line 4
     const-string v0, "com.lynkco.customer"
@@ -68,202 +68,147 @@
 
     const-string v1, "middle_widget_image_placeholder"
 
-    const-string v8, "middle_widget_no_image_placeholder|ll_middle_widget_vehicle_g25|middle_widget_nologin_layout"
+    const-string v9, "middle_widget_no_image_placeholder|ll_middle_widget_vehicle_g25|middle_widget_nologin_layout"
 
-    filled-new-array {v0, v1, v8, v2}, [Ljava/lang/String;
+    filled-new-array {v0, v1, v9, v2}, [Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v8
 
-    const-string v9, "com.xiaopeng.mycarinfo"
+    const-string v0, "com.saicmotor.tocapp"
 
-    const-string v1, "img_widget_car"
-
-    const-string v8, "login_hasnocar_wide_v2|user_logout_wide_v2"
-
-    filled-new-array {v9, v1, v8, v2}, [Ljava/lang/String;
+    filled-new-array {v0, v1, v9, v2}, [Ljava/lang/String;
 
     move-result-object v9
 
-    const-string v1, "rl_start_container"
+    const-string v0, "rl_start_container"
 
-    const-string v8, "com.immotors.lapp"
+    const-string v1, "com.immotors.lapp"
 
-    const-string v10, "iv_car"
+    const-string v15, "iv_car"
 
-    filled-new-array {v8, v10, v1, v2}, [Ljava/lang/String;
+    filled-new-array {v1, v15, v0, v2}, [Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v10
 
-    const-string v8, "iv_car_4_2|iv_car"
+    const-string v0, "iv_car_4_2|iv_car"
 
-    const-string v11, "iv_visitor"
+    const-string v1, "iv_visitor"
 
-    const-string v12, "com.sunao.qm.qm_android"
+    const-string v11, "com.sunao.qm.qm_android"
 
-    filled-new-array {v12, v8, v11, v2}, [Ljava/lang/String;
+    filled-new-array {v11, v0, v1, v2}, [Ljava/lang/String;
 
     move-result-object v11
 
-    const-string v8, "car_image"
+    const-string v0, "com.nio.alps"
 
-    const-string v12, "none_vehicle_view"
+    const-string v1, "car_image"
 
-    const-string v13, "com.nio.alps"
+    const-string v14, "none_vehicle_view"
 
-    filled-new-array {v13, v8, v12, v2}, [Ljava/lang/String;
+    filled-new-array {v0, v1, v14, v2}, [Ljava/lang/String;
 
     move-result-object v12
 
-    const-string v8, "com.chery.icar"
+    const-string v0, "ivWidgetCarPic"
 
-    const-string v13, "ll_nocar"
+    const-string v13, "flNotLoginView"
 
-    filled-new-array {v8, v10, v13, v2}, [Ljava/lang/String;
+    move-object/from16 v22, v3
 
-    move-result-object v14
+    const-string v3, "deepal.com.cn.app"
 
-    const-string v8, "pic"
+    filled-new-array {v3, v0, v13, v2}, [Ljava/lang/String;
 
-    const-string v15, "llMiddleDefault"
+    move-result-object v13
 
-    move-object/from16 v16, v14
+    const-string v0, "cn.com.weilaihui3"
 
-    const-string v14, "com.dfmc.dfpv.sapp"
-
-    filled-new-array {v14, v8, v15, v2}, [Ljava/lang/String;
+    filled-new-array {v0, v1, v14, v2}, [Ljava/lang/String;
 
     move-result-object v14
 
-    const-string v8, "iv_car_cover"
+    const-string v0, "com.chery.icar"
 
-    const-string v15, "rl_initial"
+    const-string v1, "ll_nocar"
 
-    move-object/from16 v17, v14
+    filled-new-array {v0, v15, v1, v2}, [Ljava/lang/String;
 
-    const-string v14, "com.bjev.arcfox"
+    move-result-object v0
 
-    filled-new-array {v14, v8, v15, v2}, [Ljava/lang/String;
+    move-object v3, v15
 
-    move-result-object v15
+    move-object v15, v0
 
-    const-string v8, "com.gacne.www"
+    const-string v0, "pic"
 
-    const-string v14, "tv_start_hyper"
+    move-object/from16 v23, v4
 
-    filled-new-array {v8, v10, v14, v2}, [Ljava/lang/String;
+    const-string v4, "llMiddleDefault"
 
-    move-result-object v18
+    move-object/from16 v24, v5
 
-    const-string v8, "com.chery.exeed"
+    const-string v5, "com.dfmc.dfpv.sapp"
 
-    filled-new-array {v8, v10, v13, v2}, [Ljava/lang/String;
+    filled-new-array {v5, v0, v4, v2}, [Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v16
 
-    move-object v8, v0
+    const-string v0, "iv_car_cover"
 
-    move-object v10, v1
+    const-string v4, "rl_initial"
 
-    move-object/from16 v13, v16
+    const-string v5, "com.bjev.arcfox"
 
-    move-object/from16 v14, v17
+    filled-new-array {v5, v0, v4, v2}, [Ljava/lang/String;
 
-    move-object/from16 v16, v18
+    move-result-object v17
 
-    move-object/from16 v17, v2
+    const-string v0, "com.gacne.www"
 
-    const-string v19, "com.lingkong.app"
+    const-string v4, "tv_start_hyper"
 
-    const-string v20, "imgWCar"
-
-    const-string v21, ""
-
-    const-string v22, ""
-
-    filled-new-array/range {v19 .. v22}, [Ljava/lang/String;
+    filled-new-array {v0, v3, v4, v2}, [Ljava/lang/String;
 
     move-result-object v18
 
-    const-string v20, "cn.ninebot.ninebot"
+    const-string v0, "com.chery.exeed"
 
-    const-string v21, "deviceImg"
-
-    const-string v22, "rlEmpty"
-
-    const-string v23, ""
-
-    filled-new-array/range {v20 .. v23}, [Ljava/lang/String;
+    filled-new-array {v0, v3, v1, v2}, [Ljava/lang/String;
 
     move-result-object v19
 
-    const-string v21, "com.tailg.run.intelligence"
+    const-string v0, "img_widget_car"
 
-    const-string v22, ""
+    const-string v1, "user_logout_wide_v2|login_hasnocar_wide_v2|img_reload"
 
-    const-string v23, ""
+    const-string v3, "com.xiaopeng.mycarinfo"
 
-    const-string v24, ""
-
-    filled-new-array/range {v21 .. v24}, [Ljava/lang/String;
+    filled-new-array {v3, v0, v1, v2}, [Ljava/lang/String;
 
     move-result-object v20
 
-    const-string v21, "com.xiaopeng.mycarinfo"
+    const-string v0, "img_car"
 
-    const-string v22, "img_widget_car"
+    const-string v1, "tv_no_login|tv_no_card"
 
-    const-string v23, "user_logout_wide_v2|login_hasnocar_wide_v2|img_reload"
+    const-string v3, "com.byd.aeri.caranywhere"
 
-    const-string v24, ""
-
-    filled-new-array/range {v21 .. v24}, [Ljava/lang/String;
+    filled-new-array {v3, v0, v1, v2}, [Ljava/lang/String;
 
     move-result-object v21
 
-    const-string v22, "cn.com.weilaihui3"
+    move-object/from16 v3, v22
 
-    const-string v23, "car_image"
+    move-object/from16 v4, v23
 
-    const-string v24, "none_vehicle_view"
+    move-object/from16 v5, v24
 
-    const-string v25, ""
+    filled-new-array/range {v3 .. v21}, [[Ljava/lang/String;
 
-    filled-new-array/range {v22 .. v25}, [Ljava/lang/String;
-
-    move-result-object v22
-
-    filled-new-array/range {v3 .. v17}, [[Ljava/lang/String;
     move-result-object v0
 
-    const/16 v1, 0x14
-
-    new-array v1, v1, [[Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    const/16 v3, 0xf
-
-    invoke-static {v0, v2, v1, v2, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    aput-object v18, v1, v3
-
-    const/16 v3, 0x10
-
-    aput-object v19, v1, v3
-
-    const/16 v3, 0x11
-
-    aput-object v20, v1, v3
-
-    const/16 v3, 0x12
-
-    aput-object v21, v1, v3
-
-    const/16 v3, 0x13
-
-    aput-object v22, v1, v3
-
-    sput-object v1, Lcom/veil/rear/CarWidgetPhotoData;->ROWS:[[Ljava/lang/String;
+    sput-object v0, Lcom/veil/rear/CarWidgetPhotoData;->ROWS:[[Ljava/lang/String;
 
     return-void
 .end method
@@ -271,7 +216,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 21
+    .line 25
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

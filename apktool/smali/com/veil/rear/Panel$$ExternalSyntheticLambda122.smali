@@ -9,15 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Ljava/util/Map;
-
-.field public final synthetic f$2:I
-
-.field public final synthetic f$3:I
+.field public final synthetic f$1:Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/util/Map;II)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/String;)V
     .locals 0
 
     .line 0
@@ -25,11 +21,7 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$1:Ljava/util/Map;
-
-    iput p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$2:I
-
-    iput p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$3:I
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$1:Ljava/lang/String;
 
     return-void
 .end method
@@ -37,18 +29,14 @@
 
 # virtual methods
 .method public final run()V
-    .locals 4
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$1:Ljava/util/Map;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$1:Ljava/lang/String;
 
-    iget v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$2:I
-
-    iget v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda122;->f$3:I
-
-    invoke-virtual {v0, v1, v2, v3}, Lcom/veil/rear/Panel;->lambda$fillBackgrounds$100$com-veil-rear-Panel(Ljava/util/Map;II)V
+    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$twinSteps$194$com-veil-rear-Panel(Ljava/lang/String;)V
 
     return-void
 .end method

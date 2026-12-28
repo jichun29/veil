@@ -361,39 +361,29 @@
     :cond_3
     const/4 v0, 0x3
 
-    if-ne p1, v0, :cond_6
+    if-ne p1, v0, :cond_5
 
     .line 50
     iget-object p1, p0, Lcom/veil/rear/GestureBackend;->layer:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
     .line 51
-    if-eqz p1, :cond_5
+    if-eqz p1, :cond_4
 
     invoke-virtual {p2}, Landroid/os/Parcel;->readInt()I
 
     move-result p2
 
-    if-eqz p2, :cond_4
-
-    move p2, v2
-
-    goto :goto_1
-
-    :cond_4
-    const/4 p2, 0x0
-
-    :goto_1
-    invoke-virtual {p1, p2}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer;->cover(Z)V
+    invoke-virtual {p1, p2}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer;->cover(I)V
 
     .line 52
-    :cond_5
+    :cond_4
     return v2
 
     .line 54
-    :cond_6
+    :cond_5
     const/4 v0, 0x2
 
-    if-ne p1, v0, :cond_7
+    if-ne p1, v0, :cond_6
 
     .line 55
     invoke-direct {p0}, Lcom/veil/rear/GestureBackend;->close()V
@@ -405,7 +395,7 @@
     return v2
 
     .line 59
-    :cond_7
+    :cond_6
     invoke-super {p0, p1, p2, p3, p4}, Landroid/os/Binder;->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
 
     move-result p1

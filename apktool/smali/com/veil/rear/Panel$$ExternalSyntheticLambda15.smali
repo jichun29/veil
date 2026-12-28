@@ -3,15 +3,21 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnDismissListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:I
+
+.field public final synthetic f$2:Ljava/util/ArrayList;
+
+.field public final synthetic f$3:Landroid/content/pm/PackageManager;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;ILjava/util/ArrayList;Landroid/content/pm/PackageManager;)V
     .locals 0
 
     .line 0
@@ -19,18 +25,30 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda15;->f$0:Lcom/veil/rear/Panel;
 
+    iput p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda15;->f$1:I
+
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda15;->f$2:Ljava/util/ArrayList;
+
+    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda15;->f$3:Landroid/content/pm/PackageManager;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final onDismiss(Landroid/content/DialogInterface;)V
-    .locals 1
+.method public final run()V
+    .locals 4
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda15;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$editPin$40$com-veil-rear-Panel(Landroid/content/DialogInterface;)V
+    iget v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda15;->f$1:I
+
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda15;->f$2:Ljava/util/ArrayList;
+
+    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda15;->f$3:Landroid/content/pm/PackageManager;
+
+    invoke-virtual {v0, v1, v2, v3}, Lcom/veil/rear/Panel;->lambda$pickCastApp$105$com-veil-rear-Panel(ILjava/util/ArrayList;Landroid/content/pm/PackageManager;)V
 
     return-void
 .end method

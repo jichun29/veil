@@ -39,11 +39,11 @@
 
 .field private final manager:Landroid/os/IBinder;
 
-.field private final token:Landroid/os/Binder;
+.field private final token:Landroid/os/IBinder;
 
 
 # direct methods
-.method private constructor <init>(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Landroid/os/Binder;I)V
+.method private constructor <init>(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Landroid/os/IBinder;I)V
     .locals 0
 
     .line 41
@@ -54,7 +54,7 @@
 
     iput-object p2, p0, Lcom/veil/rear/ShellDisplay;->codes:Lcom/veil/rear/ShellDisplay$Codes;
 
-    iput-object p3, p0, Lcom/veil/rear/ShellDisplay;->token:Landroid/os/Binder;
+    iput-object p3, p0, Lcom/veil/rear/ShellDisplay;->token:Landroid/os/IBinder;
 
     iput p4, p0, Lcom/veil/rear/ShellDisplay;->id:I
 
@@ -97,7 +97,7 @@
 .end method
 
 .method static create(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Ljava/lang/String;IIILandroid/view/Surface;IZ)Lcom/veil/rear/ShellDisplay;
-    .locals 4
+    .locals 10
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -105,6 +105,44 @@
     .end annotation
 
     .line 51
+    new-instance v9, Landroid/os/Binder;
+
+    invoke-direct {v9}, Landroid/os/Binder;-><init>()V
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move v3, p3
+
+    move v4, p4
+
+    move v5, p5
+
+    move-object/from16 v6, p6
+
+    move/from16 v7, p7
+
+    move/from16 v8, p8
+
+    invoke-static/range {v0 .. v9}, Lcom/veil/rear/ShellDisplay;->create(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Ljava/lang/String;IIILandroid/view/Surface;IZLandroid/os/IBinder;)Lcom/veil/rear/ShellDisplay;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static create(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Ljava/lang/String;IIILandroid/view/Surface;IZLandroid/os/IBinder;)Lcom/veil/rear/ShellDisplay;
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 56
     const-string v0, "android.os.ServiceManager"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -137,25 +175,20 @@
 
     check-cast v0, Landroid/os/IBinder;
 
-    .line 52
+    .line 57
     new-instance v1, Lcom/veil/rear/ShellDisplay$Wrapper;
 
     invoke-direct {v1, p0, v0}, Lcom/veil/rear/ShellDisplay$Wrapper;-><init>(Landroid/os/IBinder;Landroid/os/IBinder;)V
 
-    .line 53
-    new-instance p0, Landroid/os/Binder;
-
-    invoke-direct {p0}, Landroid/os/Binder;-><init>()V
-
-    .line 54
+    .line 58
     nop
 
-    .line 55
-    const/4 v0, 0x0
+    .line 59
+    const/4 p0, 0x0
 
     if-eqz p8, :cond_0
 
-    move p8, v0
+    move p8, p0
 
     goto :goto_0
 
@@ -169,22 +202,22 @@
 
     or-int/lit16 p8, p8, 0x1000
 
-    .line 56
-    new-instance v3, Landroid/hardware/display/VirtualDisplayConfig$Builder;
+    .line 60
+    new-instance v0, Landroid/hardware/display/VirtualDisplayConfig$Builder;
 
-    invoke-direct {v3, p2, p3, p4, p5}, Landroid/hardware/display/VirtualDisplayConfig$Builder;-><init>(Ljava/lang/String;III)V
+    invoke-direct {v0, p2, p3, p4, p5}, Landroid/hardware/display/VirtualDisplayConfig$Builder;-><init>(Ljava/lang/String;III)V
 
-    .line 57
-    invoke-virtual {v3, p8}, Landroid/hardware/display/VirtualDisplayConfig$Builder;->setFlags(I)Landroid/hardware/display/VirtualDisplayConfig$Builder;
+    .line 61
+    invoke-virtual {v0, p8}, Landroid/hardware/display/VirtualDisplayConfig$Builder;->setFlags(I)Landroid/hardware/display/VirtualDisplayConfig$Builder;
 
     move-result-object p2
 
-    .line 58
+    .line 62
     invoke-virtual {p2, p6}, Landroid/hardware/display/VirtualDisplayConfig$Builder;->setSurface(Landroid/view/Surface;)Landroid/hardware/display/VirtualDisplayConfig$Builder;
 
     move-result-object p2
 
-    .line 59
+    .line 63
     if-lez p7, :cond_1
 
     sget p3, Landroid/os/Build$VERSION;->SDK_INT:I
@@ -197,13 +230,13 @@
 
     invoke-virtual {p2, p3}, Landroid/hardware/display/VirtualDisplayConfig$Builder;->setRequestedRefreshRate(F)Landroid/hardware/display/VirtualDisplayConfig$Builder;
 
-    .line 60
+    .line 64
     :cond_1
     invoke-virtual {p2}, Landroid/hardware/display/VirtualDisplayConfig$Builder;->build()Landroid/hardware/display/VirtualDisplayConfig;
 
     move-result-object p2
 
-    .line 61
+    .line 65
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object p3
@@ -212,87 +245,87 @@
 
     move-result-object p4
 
-    .line 63
+    .line 67
     :try_start_0
     const-string p5, "android.hardware.display.IDisplayManager"
 
     invoke-virtual {p3, p5}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 64
-    invoke-virtual {p3, p2, v0}, Landroid/os/Parcel;->writeTypedObject(Landroid/os/Parcelable;I)V
+    .line 68
+    invoke-virtual {p3, p2, p0}, Landroid/os/Parcel;->writeTypedObject(Landroid/os/Parcelable;I)V
 
-    .line 65
-    invoke-virtual {p3, p0}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
+    .line 69
+    invoke-virtual {p3, p9}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 66
+    .line 70
     invoke-virtual {p3, v2}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 67
+    .line 71
     const-string p2, "com.android.shell"
 
     invoke-virtual {p3, p2}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 68
+    .line 72
     iget p2, p1, Lcom/veil/rear/ShellDisplay$Codes;->create:I
 
-    invoke-interface {v1, p2, p3, p4, v0}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+    invoke-interface {v1, p2, p3, p4, p0}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
 
-    .line 69
+    .line 73
     invoke-virtual {p4}, Landroid/os/Parcel;->readException()V
 
-    .line 70
+    .line 74
     invoke-virtual {p4}, Landroid/os/Parcel;->readInt()I
 
-    move-result p2
+    move-result p0
 
-    .line 71
-    if-ltz p2, :cond_2
+    .line 75
+    if-ltz p0, :cond_2
 
-    .line 72
-    new-instance p5, Lcom/veil/rear/ShellDisplay;
+    .line 76
+    new-instance p2, Lcom/veil/rear/ShellDisplay;
 
-    invoke-direct {p5, v1, p1, p0, p2}, Lcom/veil/rear/ShellDisplay;-><init>(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Landroid/os/Binder;I)V
+    invoke-direct {p2, v1, p1, p9, p0}, Lcom/veil/rear/ShellDisplay;-><init>(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Landroid/os/IBinder;I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 73
+    .line 77
     invoke-virtual {p3}, Landroid/os/Parcel;->recycle()V
 
     invoke-virtual {p4}, Landroid/os/Parcel;->recycle()V
 
-    .line 72
-    return-object p5
+    .line 76
+    return-object p2
 
-    .line 71
+    .line 75
     :cond_2
     :try_start_1
-    new-instance p0, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    new-instance p2, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string p5, "\u865a\u62df\u5c4f\u521b\u5efa\u5931\u8d25 "
 
-    invoke-virtual {p1, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    move-result-object p2
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    throw p0
+    throw p1
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 73
+    .line 77
     :catchall_0
     move-exception p0
 
@@ -303,6 +336,59 @@
     throw p0
 .end method
 
+.method static existing(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Landroid/os/IBinder;I)Lcom/veil/rear/ShellDisplay;
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 82
+    const-string v0, "android.os.ServiceManager"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-class v1, Ljava/lang/String;
+
+    filled-new-array {v1}, [Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "getService"
+
+    invoke-virtual {v0, v2, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    const-string v1, "display"
+
+    filled-new-array {v1}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/os/IBinder;
+
+    .line 83
+    new-instance v1, Lcom/veil/rear/ShellDisplay;
+
+    new-instance v2, Lcom/veil/rear/ShellDisplay$Wrapper;
+
+    invoke-direct {v2, p0, v0}, Lcom/veil/rear/ShellDisplay$Wrapper;-><init>(Landroid/os/IBinder;Landroid/os/IBinder;)V
+
+    invoke-direct {v1, v2, p1, p2, p3}, Lcom/veil/rear/ShellDisplay;-><init>(Landroid/os/IBinder;Lcom/veil/rear/ShellDisplay$Codes;Landroid/os/IBinder;I)V
+
+    return-object v1
+.end method
+
 .method static send(Landroid/os/IBinder;Landroid/content/IntentSender;Landroid/content/Intent;I)V
     .locals 6
     .annotation system Ldalvik/annotation/Throws;
@@ -311,7 +397,7 @@
         }
     .end annotation
 
-    .line 104
+    .line 114
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v0
@@ -320,32 +406,32 @@
 
     move-result-object v1
 
-    .line 106
+    .line 116
     const/4 v2, 0x0
 
     :try_start_0
     invoke-virtual {p1, v0, v2}, Landroid/content/IntentSender;->writeToParcel(Landroid/os/Parcel;I)V
 
-    .line 107
+    .line 117
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->setDataPosition(I)V
 
-    .line 108
+    .line 118
     invoke-virtual {v0}, Landroid/os/Parcel;->readStrongBinder()Landroid/os/IBinder;
 
     move-result-object p1
 
-    .line 109
+    .line 119
     invoke-static {}, Landroid/app/ActivityOptions;->makeBasic()Landroid/app/ActivityOptions;
 
     move-result-object v3
 
-    .line 110
+    .line 120
     invoke-virtual {v3, p3}, Landroid/app/ActivityOptions;->setLaunchDisplayId(I)Landroid/app/ActivityOptions;
 
-    .line 112
+    .line 122
     sget p3, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    .line 113
+    .line 123
     const/16 v4, 0x22
 
     const/4 v5, 0x1
@@ -360,48 +446,48 @@
 
     goto :goto_0
 
-    .line 114
+    .line 124
     :cond_0
     move p3, v5
 
-    .line 113
+    .line 123
     :goto_0
     invoke-virtual {v3, p3}, Landroid/app/ActivityOptions;->setPendingIntentBackgroundActivityStartMode(I)Landroid/app/ActivityOptions;
 
-    .line 115
+    .line 125
     :cond_1
     const-string p3, "android.content.IIntentSender"
 
     invoke-virtual {v1, p3}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 116
+    .line 126
     invoke-virtual {v1, v2}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 117
+    .line 127
     invoke-virtual {v1, p2, v2}, Landroid/os/Parcel;->writeTypedObject(Landroid/os/Parcelable;I)V
 
-    .line 118
+    .line 128
     const/4 p2, 0x0
 
     invoke-virtual {v1, p2}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 119
+    .line 129
     invoke-virtual {v1, p2}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 120
+    .line 130
     invoke-virtual {v1, p2}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 121
+    .line 131
     invoke-virtual {v1, p2}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 122
+    .line 132
     invoke-virtual {v3}, Landroid/app/ActivityOptions;->toBundle()Landroid/os/Bundle;
 
     move-result-object p3
 
     invoke-virtual {v1, p3, v2}, Landroid/os/Parcel;->writeTypedObject(Landroid/os/Parcelable;I)V
 
-    .line 123
+    .line 133
     new-instance p3, Lcom/veil/rear/ShellDisplay$Wrapper;
 
     invoke-direct {p3, p0, p1}, Lcom/veil/rear/ShellDisplay$Wrapper;-><init>(Landroid/os/IBinder;Landroid/os/IBinder;)V
@@ -410,15 +496,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 124
+    .line 134
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
 
     invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
 
-    .line 125
+    .line 135
     return-void
 
-    .line 124
+    .line 134
     :catchall_0
     move-exception p0
 
@@ -434,7 +520,7 @@
 .method release()V
     .locals 6
 
-    .line 89
+    .line 99
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v0
@@ -443,18 +529,18 @@
 
     move-result-object v1
 
-    .line 91
+    .line 101
     :try_start_0
     const-string v2, "android.hardware.display.IDisplayManager"
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 92
-    iget-object v2, p0, Lcom/veil/rear/ShellDisplay;->token:Landroid/os/Binder;
+    .line 102
+    iget-object v2, p0, Lcom/veil/rear/ShellDisplay;->token:Landroid/os/IBinder;
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 93
+    .line 103
     iget-object v2, p0, Lcom/veil/rear/ShellDisplay;->manager:Landroid/os/IBinder;
 
     iget-object v3, p0, Lcom/veil/rear/ShellDisplay;->codes:Lcom/veil/rear/ShellDisplay$Codes;
@@ -465,12 +551,12 @@
 
     invoke-interface {v2, v3, v0, v1, v4}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
 
-    .line 94
+    .line 104
     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 96
+    .line 106
     :goto_0
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
 
@@ -478,7 +564,7 @@
 
     goto :goto_1
 
-    .line 95
+    .line 105
     :catchall_0
     move-exception v2
 
@@ -513,11 +599,11 @@
 
     goto :goto_0
 
-    .line 97
+    .line 107
     :goto_1
     return-void
 
-    .line 96
+    .line 106
     :catchall_1
     move-exception v2
 
@@ -531,7 +617,7 @@
 .method setSurface(Landroid/view/Surface;)V
     .locals 5
 
-    .line 77
+    .line 87
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v0
@@ -540,23 +626,23 @@
 
     move-result-object v1
 
-    .line 79
+    .line 89
     :try_start_0
     const-string v2, "android.hardware.display.IDisplayManager"
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 80
-    iget-object v2, p0, Lcom/veil/rear/ShellDisplay;->token:Landroid/os/Binder;
+    .line 90
+    iget-object v2, p0, Lcom/veil/rear/ShellDisplay;->token:Landroid/os/IBinder;
 
     invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 81
+    .line 91
     const/4 v2, 0x0
 
     invoke-virtual {v0, p1, v2}, Landroid/os/Parcel;->writeTypedObject(Landroid/os/Parcelable;I)V
 
-    .line 82
+    .line 92
     iget-object p1, p0, Lcom/veil/rear/ShellDisplay;->manager:Landroid/os/IBinder;
 
     iget-object v3, p0, Lcom/veil/rear/ShellDisplay;->codes:Lcom/veil/rear/ShellDisplay$Codes;
@@ -565,12 +651,12 @@
 
     invoke-interface {p1, v3, v0, v1, v2}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
 
-    .line 83
+    .line 93
     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 85
+    .line 95
     :goto_0
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
 
@@ -578,7 +664,7 @@
 
     goto :goto_1
 
-    .line 84
+    .line 94
     :catchall_0
     move-exception p1
 
@@ -613,11 +699,11 @@
 
     goto :goto_0
 
-    .line 86
+    .line 96
     :goto_1
     return-void
 
-    .line 85
+    .line 95
     :catchall_1
     move-exception p1
 

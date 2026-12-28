@@ -9,13 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/StaticView;
 
-.field public final synthetic f$1:Ljava/lang/String;
+.field public final synthetic f$1:[Z
 
-.field public final synthetic f$2:Z
+.field public final synthetic f$2:Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/StaticView;Ljava/lang/String;Z)V
+.method public synthetic constructor <init>(Lcom/veil/rear/StaticView;[ZLjava/lang/String;)V
     .locals 0
 
     .line 0
@@ -23,9 +23,9 @@
 
     iput-object p1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$0:Lcom/veil/rear/StaticView;
 
-    iput-object p2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$1:Ljava/lang/String;
+    iput-object p2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$1:[Z
 
-    iput-boolean p3, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$2:Z
+    iput-object p3, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$2:Ljava/lang/String;
 
     return-void
 .end method
@@ -38,11 +38,11 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$0:Lcom/veil/rear/StaticView;
 
-    iget-object v1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$1:Ljava/lang/String;
+    iget-object v1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$1:[Z
 
-    iget-boolean v2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$2:Z
+    iget-object v2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda5;->f$2:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/StaticView;->lambda$showPrompt$11$com-veil-rear-StaticView(Ljava/lang/String;Z)V
+    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/StaticView;->lambda$press$18$com-veil-rear-StaticView([ZLjava/lang/String;)V
 
     return-void
 .end method

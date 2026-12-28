@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 58
+    .line 55
     iput-object p1, p0, Lcom/veil/rear/CastSaver$2;->this$0:Lcom/veil/rear/CastSaver;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
@@ -43,7 +43,7 @@
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .locals 0
 
-    .line 59
+    .line 56
     iget-object p1, p0, Lcom/veil/rear/CastSaver$2;->this$0:Lcom/veil/rear/CastSaver;
 
     invoke-static {p1, p2}, Lcom/veil/rear/CastSaver;->-$$Nest$mbattery(Lcom/veil/rear/CastSaver;Landroid/content/Intent;)V

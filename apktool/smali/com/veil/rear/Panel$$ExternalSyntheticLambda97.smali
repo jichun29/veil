@@ -9,11 +9,9 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Ljava/lang/String;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -21,22 +19,18 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda97;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda97;->f$1:Ljava/lang/String;
-
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 2
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda97;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda97;->f$1:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$syncStaticWidget$129$com-veil-rear-Panel(Ljava/lang/String;)V
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$onCreate$16$com-veil-rear-Panel()V
 
     return-void
 .end method

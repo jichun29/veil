@@ -3,17 +3,15 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/function/Consumer;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:I
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;I)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -21,22 +19,20 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda23;->f$0:Lcom/veil/rear/Panel;
 
-    iput p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda23;->f$1:I
-
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 2
+.method public final accept(Ljava/lang/Object;)V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda23;->f$0:Lcom/veil/rear/Panel;
 
-    iget v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda23;->f$1:I
+    check-cast p1, Ljava/lang/Boolean;
 
-    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$awaitFraming$169$com-veil-rear-Panel(I)V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildStaticBox$208$com-veil-rear-Panel(Ljava/lang/Boolean;)V
 
     return-void
 .end method

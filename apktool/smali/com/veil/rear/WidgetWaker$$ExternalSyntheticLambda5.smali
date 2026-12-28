@@ -9,13 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/WidgetWaker;
 
-.field public final synthetic f$1:Ljava/lang/String;
+.field public final synthetic f$1:I
 
-.field public final synthetic f$2:I
+.field public final synthetic f$2:Lcom/veil/rear/Shizuku$Result;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/WidgetWaker;Ljava/lang/String;I)V
+.method public synthetic constructor <init>(Lcom/veil/rear/WidgetWaker;ILcom/veil/rear/Shizuku$Result;)V
     .locals 0
 
     .line 0
@@ -23,9 +23,9 @@
 
     iput-object p1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$0:Lcom/veil/rear/WidgetWaker;
 
-    iput-object p2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$1:Ljava/lang/String;
+    iput p2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$1:I
 
-    iput p3, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$2:I
+    iput-object p3, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$2:Lcom/veil/rear/Shizuku$Result;
 
     return-void
 .end method
@@ -38,11 +38,11 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$0:Lcom/veil/rear/WidgetWaker;
 
-    iget-object v1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$1:Ljava/lang/String;
+    iget v1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$1:I
 
-    iget v2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$2:I
+    iget-object v2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda5;->f$2:Lcom/veil/rear/Shizuku$Result;
 
-    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/WidgetWaker;->lambda$wake$3$com-veil-rear-WidgetWaker(Ljava/lang/String;I)V
+    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/WidgetWaker;->lambda$wake$0$com-veil-rear-WidgetWaker(ILcom/veil/rear/Shizuku$Result;)V
 
     return-void
 .end method

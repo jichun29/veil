@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 517
+    .line 939
     iput-object p1, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -44,7 +44,7 @@
 .method static synthetic lambda$run$0(Lcom/veil/rear/Panel;)V
     .locals 0
 
-    .line 523
+    .line 945
     invoke-static {p0}, Lcom/veil/rear/Panel;->-$$Nest$mstartRearGuard(Lcom/veil/rear/Panel;)V
 
     return-void
@@ -55,7 +55,7 @@
 .method public run()V
     .locals 3
 
-    .line 519
+    .line 941
     iget-object v0, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
 
     iget-boolean v0, v0, Lcom/veil/rear/Panel;->shown:Z
@@ -66,7 +66,7 @@
 
     invoke-virtual {v0}, Lcom/veil/rear/Panel;->updateHome()V
 
-    .line 520
+    .line 942
     :cond_0
     iget-object v0, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
 
@@ -82,7 +82,7 @@
 
     invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$mwatchLicense(Lcom/veil/rear/Panel;)V
 
-    .line 522
+    .line 944
     :cond_1
     iget-object v0, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
 
@@ -112,7 +112,9 @@
 
     iget-object v0, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
 
-    iget-object v0, v0, Lcom/veil/rear/Panel;->rear:Lcom/veil/rear/Screen;
+    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$mrearUp(Lcom/veil/rear/Panel;)Z
+
+    move-result v0
 
     if-eqz v0, :cond_2
 
@@ -136,7 +138,7 @@
 
     if-nez v0, :cond_2
 
-    .line 523
+    .line 945
     iget-object v0, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
 
     iget-object v0, v0, Lcom/veil/rear/Panel;->worker:Ljava/util/concurrent/ExecutorService;
@@ -149,8 +151,24 @@
 
     invoke-interface {v0, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 524
+    .line 946
     :cond_2
+    iget-object v0, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$fgethomePolls(Lcom/veil/rear/Panel;)I
+
+    move-result v0
+
+    rem-int/lit8 v0, v0, 0x64
+
+    if-nez v0, :cond_3
+
+    iget-object v0, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$mwatchCast(Lcom/veil/rear/Panel;)V
+
+    .line 947
+    :cond_3
     iget-object v0, p0, Lcom/veil/rear/Panel$4;->this$0:Lcom/veil/rear/Panel;
 
     iget-object v0, v0, Lcom/veil/rear/Panel;->handler:Landroid/os/Handler;
@@ -159,6 +177,6 @@
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 525
+    .line 948
     return-void
 .end method

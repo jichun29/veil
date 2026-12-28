@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda158;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildHome$5$com-veil-rear-Panel(Landroid/view/View;)V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildPin$57$com-veil-rear-Panel(Landroid/view/View;)V
 
     return-void
 .end method

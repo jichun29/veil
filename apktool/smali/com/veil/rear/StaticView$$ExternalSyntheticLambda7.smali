@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda7;->f$0:Lcom/veil/rear/StaticView;
 
-    invoke-static {v0}, Lcom/veil/rear/StaticView;->$r8$lambda$v26oDf2k8dzQAmxIBSD9-F-c9t0(Lcom/veil/rear/StaticView;)V
+    invoke-virtual {v0}, Lcom/veil/rear/StaticView;->syncModel()V
 
     return-void
 .end method

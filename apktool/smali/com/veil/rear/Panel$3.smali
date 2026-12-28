@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 415
+    .line 836
     iput-object p1, p0, Lcom/veil/rear/Panel$3;->this$0:Lcom/veil/rear/Panel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,12 +46,12 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .locals 3
 
-    .line 420
+    .line 841
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 421
+    .line 842
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
@@ -80,7 +80,7 @@
 
     invoke-static {v1, v0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 422
+    .line 843
     :cond_0
     iget-object v0, p0, Lcom/veil/rear/Panel$3;->this$0:Lcom/veil/rear/Panel;
 
@@ -94,7 +94,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 423
+    .line 844
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
@@ -130,7 +130,7 @@
     :goto_0
     const/4 v0, 0x1
 
-    .line 424
+    .line 845
     :goto_1
     const-string v2, "(?s).*(\u5931\u8d25|\u65e0\u6cd5|\u8bf7|\u672a|\u6ca1\u6709|\u9519\u8bef).*"
 
@@ -138,7 +138,7 @@
 
     move-result p1
 
-    .line 425
+    .line 846
     iget-object v2, p0, Lcom/veil/rear/Panel$3;->this$0:Lcom/veil/rear/Panel;
 
     iget-object v2, v2, Lcom/veil/rear/Panel;->status:Landroid/widget/TextView;
@@ -153,7 +153,7 @@
     :cond_4
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 426
+    .line 847
     if-nez v0, :cond_5
 
     if-nez p1, :cond_5
@@ -172,7 +172,7 @@
 
     invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 429
+    .line 850
     :cond_5
     return-void
 .end method
@@ -180,13 +180,13 @@
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 416
+    .line 837
     return-void
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 417
+    .line 838
     return-void
 .end method

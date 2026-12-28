@@ -10,13 +10,13 @@
 
 .field private static final RETRY_MS:J = 0xea60L
 
-.field private static final STOP:Ljava/lang/String; = "stop"
-
 .field private static final TAG:Ljava/lang/String; = "VeilKeep"
 
 .field private static final UNFROZEN:Ljava/lang/String; = "MILLET_NO_RESTRICT_APP"
 
 .field private static final WANTED:Ljava/lang/String; = "castWanted"
+
+.field static volatile quiet:Z
 
 .field private static resuming:Z
 
@@ -25,7 +25,7 @@
 .method public constructor <init>()V
     .locals 0
 
-    .line 21
+    .line 16
     invoke-direct {p0}, Landroid/app/Service;-><init>()V
 
     return-void
@@ -34,19 +34,19 @@
 .method private static allow(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 8
 
-    .line 100
+    .line 105
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
 
-    .line 101
+    .line 106
     const-string v1, ""
 
     invoke-interface {v0, p3, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 102
+    .line 107
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
@@ -73,7 +73,7 @@
 
     move-result-object v1
 
-    .line 103
+    .line 108
     invoke-static {p0, v1}, Lcom/veil/rear/Shizuku;->helper(Landroid/content/Context;[Ljava/lang/String;)Lcom/veil/rear/Shizuku$Result;
 
     move-result-object v1
@@ -92,7 +92,7 @@
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 104
+    .line 109
     :cond_0
     const-string v1, "appops"
 
@@ -120,7 +120,7 @@
 
     return-void
 
-    .line 105
+    .line 110
     :cond_1
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -132,7 +132,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 106
+    .line 111
     const-string v3, "set"
 
     const-string v6, "allow"
@@ -189,14 +189,14 @@
 
     invoke-static {p1, p0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 107
+    .line 112
     return-void
 .end method
 
 .method static allow(Landroid/content/Context;Z)V
     .locals 6
 
-    .line 42
+    .line 47
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v0
@@ -210,7 +210,7 @@
     :cond_0
     const-string v1, "default"
 
-    .line 43
+    .line 48
     :goto_0
     if-eqz p1, :cond_1
 
@@ -221,7 +221,7 @@
     :cond_1
     const-string v2, "-"
 
-    .line 45
+    .line 50
     :goto_1
     if-eqz p1, :cond_2
 
@@ -315,12 +315,12 @@
 
     move-result-object v0
 
-    .line 43
+    .line 48
     invoke-static {p0, v0}, Lcom/veil/rear/Shizuku;->helper(Landroid/content/Context;[Ljava/lang/String;)Lcom/veil/rear/Shizuku$Result;
 
     move-result-object p0
 
-    .line 46
+    .line 51
     iget v0, p0, Lcom/veil/rear/Shizuku$Result;->code:I
 
     iget-object p0, p0, Lcom/veil/rear/Shizuku$Result;->out:Ljava/lang/String;
@@ -365,14 +365,14 @@
 
     invoke-static {p1, p0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 47
+    .line 52
     return-void
 .end method
 
 .method static applyHidden(Landroid/content/Context;)V
     .locals 4
 
-    .line 146
+    .line 152
     const-class v0, Landroid/app/ActivityManager;
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
@@ -402,7 +402,7 @@
 
     check-cast v1, Landroid/app/ActivityManager$AppTask;
 
-    .line 148
+    .line 154
     :try_start_0
     invoke-virtual {v1}, Landroid/app/ActivityManager$AppTask;->getTaskInfo()Landroid/app/ActivityManager$RecentTaskInfo;
 
@@ -410,7 +410,7 @@
 
     iget-object v2, v2, Landroid/app/ActivityManager$RecentTaskInfo;->baseActivity:Landroid/content/ComponentName;
 
-    .line 149
+    .line 155
     if-eqz v2, :cond_0
 
     const-class v3, Lcom/veil/rear/Screen;
@@ -438,7 +438,7 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 150
+    .line 156
     :cond_1
     goto :goto_1
 
@@ -451,11 +451,11 @@
 
     invoke-static {v2, v3, v1}, Lcom/veil/rear/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 151
+    .line 157
     :goto_1
     goto :goto_0
 
-    .line 152
+    .line 158
     :cond_2
     return-void
 .end method
@@ -463,7 +463,7 @@
 .method static enabled(Landroid/content/Context;)Z
     .locals 2
 
-    .line 26
+    .line 21
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -482,7 +482,7 @@
 .method static hidden(Landroid/content/Context;)Z
     .locals 2
 
-    .line 27
+    .line 22
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -498,10 +498,52 @@
     return p0
 .end method
 
-.method static synthetic lambda$resume$0(Landroid/content/Context;)V
+.method static synthetic lambda$quiet$0(Landroid/content/Context;)V
+    .locals 2
+
+    .line 39
+    const-wide/16 v0, 0x4b0
+
+    invoke-static {v0, v1}, Landroid/os/SystemClock;->sleep(J)V
+
+    .line 40
+    invoke-static {}, Lcom/veil/rear/Shizuku;->granted()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "quiet"
+
+    filled-new-array {v1, v0}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/veil/rear/Shizuku;->helper(Landroid/content/Context;[Ljava/lang/String;)Lcom/veil/rear/Shizuku$Result;
+
+    move-result-object p0
+
+    iget-object p0, p0, Lcom/veil/rear/Shizuku$Result;->out:Ljava/lang/String;
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    sput-boolean p0, Lcom/veil/rear/KeepAlive;->quiet:Z
+
+    .line 41
+    :cond_0
+    return-void
+.end method
+
+.method static synthetic lambda$resume$1(Landroid/content/Context;)V
     .locals 13
 
-    .line 163
+    .line 169
     const/4 v0, 0x0
 
     move v1, v0
@@ -511,13 +553,13 @@
 
     if-ge v1, v2, :cond_2
 
-    .line 164
+    .line 170
     const-wide/16 v2, 0x1f4
 
     :try_start_0
     invoke-static {v2, v3}, Ljava/lang/Thread;->sleep(J)V
 
-    .line 165
+    .line 171
     sget-object v2, Lcom/veil/rear/Panel;->active:Lcom/veil/rear/Panel;
     :try_end_0
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
@@ -525,7 +567,7 @@
 
     if-eqz v2, :cond_0
 
-    .line 176
+    .line 182
     const-class v2, Lcom/veil/rear/KeepAlive;
 
     monitor-enter v2
@@ -535,10 +577,10 @@
 
     monitor-exit v2
 
-    .line 165
+    .line 171
     return-void
 
-    .line 176
+    .line 182
     :catchall_0
     move-exception p0
 
@@ -548,7 +590,7 @@
 
     throw p0
 
-    .line 166
+    .line 172
     :cond_0
     const/4 v2, 0x6
 
@@ -569,20 +611,20 @@
 
     goto :goto_1
 
-    .line 163
+    .line 169
     :cond_1
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 168
+    .line 174
     :cond_2
     :goto_1
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
-    .line 169
+    .line 175
     invoke-static {}, Lcom/veil/rear/Shizuku;->granted()Z
 
     move-result v3
@@ -613,7 +655,7 @@
 
     if-ltz v3, :cond_4
 
-    .line 170
+    .line 176
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v3
@@ -628,7 +670,7 @@
 
     goto/16 :goto_2
 
-    .line 171
+    .line 177
     :cond_3
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -646,7 +688,7 @@
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 172
+    .line 178
     const-string v2, "am"
 
     const-string v3, "start"
@@ -661,7 +703,7 @@
 
     const-string v8, "-n"
 
-    .line 173
+    .line 179
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v1
@@ -704,12 +746,12 @@
 
     move-result-object v1
 
-    .line 172
+    .line 178
     invoke-static {p0, v1}, Lcom/veil/rear/Shizuku;->helper(Landroid/content/Context;[Ljava/lang/String;)Lcom/veil/rear/Shizuku$Result;
 
     move-result-object p0
 
-    .line 174
+    .line 180
     const-string v1, "VeilKeep"
 
     iget v2, p0, Lcom/veil/rear/Shizuku$Result;->code:I
@@ -749,7 +791,7 @@
     .catch Ljava/lang/InterruptedException; {:try_start_2 .. :try_end_2} :catch_0
     .catchall {:try_start_2 .. :try_end_2} :catchall_3
 
-    .line 176
+    .line 182
     const-class p0, Lcom/veil/rear/KeepAlive;
 
     monitor-enter p0
@@ -781,10 +823,10 @@
 
     monitor-exit p0
 
-    .line 170
+    .line 176
     return-void
 
-    .line 176
+    .line 182
     :catchall_2
     move-exception v0
 
@@ -820,11 +862,11 @@
 
     throw p0
 
-    .line 175
+    .line 181
     :catch_0
     move-exception p0
 
-    .line 176
+    .line 182
     const-class p0, Lcom/veil/rear/KeepAlive;
 
     monitor-enter p0
@@ -834,11 +876,11 @@
 
     monitor-exit p0
 
-    .line 177
+    .line 183
     :goto_3
     return-void
 
-    .line 176
+    .line 182
     :catchall_5
     move-exception v0
 
@@ -856,7 +898,7 @@
 
     monitor-enter v0
 
-    .line 96
+    .line 101
     :try_start_0
     const-string v1, "10021"
 
@@ -870,7 +912,7 @@
 
     return-void
 
-    .line 96
+    .line 101
     :catchall_0
     move-exception p0
 
@@ -886,23 +928,23 @@
 
     monitor-enter v0
 
-    .line 65
+    .line 70
     :try_start_0
     invoke-static {p0, p1}, Lcom/veil/rear/KeepAlive;->letOpen(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 66
+    .line 71
     const-string v1, "10008"
 
     const-string v2, "autostartApp"
 
     invoke-static {p0, p1, v1, v2}, Lcom/veil/rear/KeepAlive;->allow(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 67
+    .line 72
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v1
 
-    .line 68
+    .line 73
     const-string v2, "onlineApp"
 
     const-string v3, ""
@@ -911,7 +953,7 @@
 
     move-result-object v2
 
-    .line 69
+    .line 74
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -952,7 +994,7 @@
 
     move-result-object v3
 
-    .line 70
+    .line 75
     invoke-static {p0, v3}, Lcom/veil/rear/Shizuku;->helper(Landroid/content/Context;[Ljava/lang/String;)Lcom/veil/rear/Shizuku$Result;
 
     move-result-object v3
@@ -961,7 +1003,7 @@
 
     if-nez v3, :cond_0
 
-    .line 71
+    .line 76
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v2
@@ -974,10 +1016,10 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 72
+    .line 77
     const-string v2, ""
 
-    .line 74
+    .line 79
     :cond_0
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
@@ -991,7 +1033,7 @@
 
     if-nez v2, :cond_1
 
-    .line 75
+    .line 80
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v2
@@ -1004,7 +1046,7 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 76
+    .line 81
     const-string v2, "dumpsys"
 
     const-string v3, "deviceidle"
@@ -1035,7 +1077,7 @@
 
     invoke-static {p0, v2}, Lcom/veil/rear/Shizuku;->helper(Landroid/content/Context;[Ljava/lang/String;)Lcom/veil/rear/Shizuku$Result;
 
-    .line 78
+    .line 83
     :cond_1
     const-string v2, "settings"
 
@@ -1053,7 +1095,7 @@
 
     move-result-object v2
 
-    .line 80
+    .line 85
     iget v3, v2, Lcom/veil/rear/Shizuku$Result;->code:I
 
     if-nez v3, :cond_4
@@ -1076,7 +1118,7 @@
 
     if-nez v3, :cond_4
 
-    .line 81
+    .line 86
     const-string v3, "unfrozenApp"
 
     const-string v4, ""
@@ -1096,11 +1138,11 @@
     const-string v3, ""
 
     :cond_2
-    invoke-static {v4, v3, p1}, Lcom/veil/rear/KeepAlive;->swap(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v3, p1}, Lcom/veil/rear/AppList;->swap(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 82
+    .line 87
     iget-object v4, v2, Lcom/veil/rear/Shizuku$Result;->out:Ljava/lang/String;
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1109,12 +1151,12 @@
 
     if-nez v4, :cond_4
 
-    .line 83
+    .line 88
     iget-object v4, v2, Lcom/veil/rear/Shizuku$Result;->out:Ljava/lang/String;
 
     const-string v5, ""
 
-    invoke-static {v4, v5, p1}, Lcom/veil/rear/KeepAlive;->swap(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v5, p1}, Lcom/veil/rear/AppList;->swap(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -1124,7 +1166,7 @@
 
     move-result v2
 
-    .line 84
+    .line 89
     const-string v4, "settings"
 
     const-string v5, "put"
@@ -1145,7 +1187,7 @@
 
     if-nez v3, :cond_4
 
-    .line 85
+    .line 90
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v3
@@ -1168,7 +1210,7 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 88
+    .line 93
     :cond_4
     const-string v2, "VeilKeep"
 
@@ -1226,12 +1268,12 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 89
+    .line 94
     monitor-exit v0
 
     return-void
 
-    .line 64
+    .line 69
     :catchall_0
     move-exception p0
 
@@ -1243,7 +1285,7 @@
 .method static online(Landroid/content/Context;Ljava/lang/String;)Z
     .locals 1
 
-    .line 51
+    .line 56
     const-class v0, Landroid/os/PowerManager;
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
@@ -1259,10 +1301,134 @@
     return p0
 .end method
 
+.method static overlay(Landroid/content/Context;)V
+    .locals 8
+
+    .line 143
+    invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    .line 144
+    :cond_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 145
+    const-string v5, "SYSTEM_ALERT_WINDOW"
+
+    const-string v6, "allow"
+
+    const-string v1, "cmd"
+
+    const-string v2, "appops"
+
+    const-string v3, "set"
+
+    move-object v4, v0
+
+    filled-new-array/range {v1 .. v6}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {p0, v1}, Lcom/veil/rear/Shizuku;->helper(Landroid/content/Context;[Ljava/lang/String;)Lcom/veil/rear/Shizuku$Result;
+
+    move-result-object v1
+
+    .line 146
+    invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    const-string v6, "SYSTEM_ALERT_WINDOW"
+
+    const-string v7, "allow"
+
+    const-string v1, "cmd"
+
+    const-string v2, "appops"
+
+    const-string v3, "set"
+
+    const-string v4, "--uid"
+
+    move-object v5, v0
+
+    filled-new-array/range {v1 .. v7}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/veil/rear/Shizuku;->helper(Landroid/content/Context;[Ljava/lang/String;)Lcom/veil/rear/Shizuku$Result;
+
+    move-result-object v1
+
+    .line 147
+    :cond_1
+    iget v0, v1, Lcom/veil/rear/Shizuku$Result;->code:I
+
+    iget-object v1, v1, Lcom/veil/rear/Shizuku$Result;->out:Ljava/lang/String;
+
+    invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
+
+    move-result p0
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "overlay "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ", now "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v0, "VeilKeep"
+
+    invoke-static {v0, p0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 148
+    return-void
+.end method
+
 .method static permissions(Landroid/content/Context;)V
     .locals 4
 
-    .line 136
+    .line 133
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -1279,13 +1445,13 @@
 
     return-void
 
-    .line 137
+    .line 134
     :cond_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 138
+    .line 135
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1332,7 +1498,7 @@
 
     move-result-object v0
 
-    .line 140
+    .line 137
     invoke-virtual {v0}, Lcom/veil/rear/Shizuku$Result;->ok()Z
 
     move-result v1
@@ -1355,7 +1521,7 @@
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 141
+    .line 138
     :cond_1
     iget p0, v0, Lcom/veil/rear/Shizuku$Result;->code:I
 
@@ -1393,14 +1559,14 @@
 
     invoke-static {v0, p0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 142
+    .line 139
     return-void
 .end method
 
 .method static prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
     .locals 2
 
-    .line 25
+    .line 20
     const-string v0, "published"
 
     const/4 v1, 0x0
@@ -1412,6 +1578,37 @@
     return-object p0
 .end method
 
+.method static quiet(Landroid/content/Context;)V
+    .locals 2
+
+    .line 36
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/veil/rear/KeepAlive;->quiet:Z
+
+    .line 37
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    .line 38
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lcom/veil/rear/KeepAlive$$ExternalSyntheticLambda1;
+
+    invoke-direct {v1, p0}, Lcom/veil/rear/KeepAlive$$ExternalSyntheticLambda1;-><init>(Landroid/content/Context;)V
+
+    const-string p0, "quiet"
+
+    invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 41
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 42
+    return-void
+.end method
+
 .method static declared-synchronized resume(Landroid/content/Context;)V
     .locals 4
 
@@ -1419,13 +1616,13 @@
 
     monitor-enter v0
 
-    .line 157
+    .line 163
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p0
 
-    .line 158
+    .line 164
     sget-boolean v1, Lcom/veil/rear/KeepAlive;->resuming:Z
 
     if-nez v1, :cond_1
@@ -1456,13 +1653,13 @@
 
     goto :goto_0
 
-    .line 159
+    .line 165
     :cond_0
     const/4 v1, 0x1
 
     sput-boolean v1, Lcom/veil/rear/KeepAlive;->resuming:Z
 
-    .line 160
+    .line 166
     new-instance v1, Ljava/lang/Thread;
 
     new-instance v2, Lcom/veil/rear/KeepAlive$$ExternalSyntheticLambda0;
@@ -1473,24 +1670,24 @@
 
     invoke-direct {v1, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 177
+    .line 183
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 178
+    .line 184
     monitor-exit v0
 
     return-void
 
-    .line 158
+    .line 164
     :cond_1
     :goto_0
     monitor-exit v0
 
     return-void
 
-    .line 156
+    .line 162
     :catchall_0
     move-exception p0
 
@@ -1506,13 +1703,13 @@
 
     monitor-enter v0
 
-    .line 114
+    .line 119
     :try_start_0
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v1
 
-    .line 115
+    .line 120
     const-string v2, "popupApp"
 
     const-string v3, ""
@@ -1521,7 +1718,7 @@
 
     move-result-object v2
 
-    .line 116
+    .line 121
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -1534,7 +1731,7 @@
 
     return-void
 
-    .line 117
+    .line 122
     :cond_0
     :try_start_1
     const-string v4, "cmd"
@@ -1559,7 +1756,7 @@
 
     iget p0, p0, Lcom/veil/rear/Shizuku$Result;->code:I
 
-    .line 118
+    .line 123
     if-nez p0, :cond_1
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1574,7 +1771,7 @@
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 119
+    .line 124
     :cond_1
     const-string v1, "VeilKeep"
 
@@ -1610,12 +1807,12 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 120
+    .line 125
     monitor-exit v0
 
     return-void
 
-    .line 113
+    .line 118
     :catchall_0
     move-exception p0
 
@@ -1627,7 +1824,7 @@
 .method static start(Landroid/content/Context;)V
     .locals 2
 
-    .line 34
+    .line 29
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->enabled(Landroid/content/Context;)Z
 
     move-result v0
@@ -1636,7 +1833,7 @@
 
     return-void
 
-    .line 35
+    .line 30
     :cond_0
     :try_start_0
     new-instance v0, Landroid/content/Intent;
@@ -1645,11 +1842,11 @@
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    invoke-virtual {p0, v0}, Landroid/content/Context;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 36
+    .line 31
     goto :goto_0
 
     :catch_0
@@ -1661,7 +1858,7 @@
 
     invoke-static {v0, v1, p0}, Lcom/veil/rear/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 37
+    .line 32
     :goto_0
     return-void
 .end method
@@ -1669,7 +1866,7 @@
 .method static stop(Landroid/content/Context;)V
     .locals 2
 
-    .line 38
+    .line 43
     new-instance v0, Landroid/content/Intent;
 
     const-class v1, Lcom/veil/rear/KeepAlive;
@@ -1681,78 +1878,10 @@
     return-void
 .end method
 
-.method static swap(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 3
-
-    .line 124
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v2, "\\s*,\\s*"
-
-    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
-
-    move-result-object v1
-
-    invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-
-    .line 125
-    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    invoke-interface {v0, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_0
-
-    const/4 p1, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p1, 0x0
-
-    .line 126
-    :goto_0
-    invoke-interface {v0, p2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_1
-
-    invoke-interface {v0, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    .line 127
-    :cond_1
-    if-eqz p1, :cond_2
-
-    const-string p0, ", "
-
-    invoke-static {p0, v0}, Ljava/lang/String;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
-
-    move-result-object p0
-
-    :cond_2
-    return-object p0
-.end method
-
 .method static wanted(Landroid/content/Context;Z)V
     .locals 1
 
-    .line 29
+    .line 24
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -1775,7 +1904,7 @@
 .method static wanted(Landroid/content/Context;)Z
     .locals 2
 
-    .line 31
+    .line 26
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -1796,7 +1925,7 @@
 .method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
     .locals 0
 
-    .line 207
+    .line 199
     const/4 p1, 0x0
 
     return-object p1
@@ -1805,253 +1934,75 @@
 .method public onDestroy()V
     .locals 2
 
-    .line 181
+    .line 187
     const-string v0, "VeilKeep"
 
     const-string v1, "service ended"
 
     invoke-static {v0, v1}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 182
+    .line 188
     invoke-super {p0}, Landroid/app/Service;->onDestroy()V
 
-    .line 183
+    .line 189
     return-void
 .end method
 
 .method public onStartCommand(Landroid/content/Intent;II)I
-    .locals 9
+    .locals 0
 
-    .line 188
+    .line 194
     if-nez p1, :cond_0
 
-    const-string p2, "restarted by the system"
+    const-string p1, "restarted by the system"
 
     goto :goto_0
 
     :cond_0
-    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
-
-    move-result-object p2
-
-    if-nez p2, :cond_1
-
-    const-string p2, "start"
-
-    goto :goto_0
-
-    :cond_1
-    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
-
-    move-result-object p2
+    const-string p1, "start"
 
     :goto_0
-    new-instance p3, Ljava/lang/StringBuilder;
+    new-instance p2, Ljava/lang/StringBuilder;
 
-    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "service "
+    const-string p3, "service "
 
-    invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p3
-
-    invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p2
 
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p2
-
-    const-string p3, "VeilKeep"
-
-    invoke-static {p3, p2}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 189
-    const-class p2, Landroid/app/NotificationManager;
-
-    invoke-virtual {p0, p2}, Lcom/veil/rear/KeepAlive;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Landroid/app/NotificationManager;
-
-    .line 190
-    new-instance v0, Landroid/app/NotificationChannel;
-
-    const-string v1, "\u80cc\u5c4f\u6295\u5c4f"
-
-    const-string v2, "cast"
-
-    const/4 v3, 0x1
-
-    invoke-direct {v0, v2, v1, v3}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
-
-    invoke-virtual {p2, v0}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
-
-    .line 191
-    new-instance p2, Landroid/content/Intent;
-
-    const-class v0, Lcom/veil/rear/Panel;
-
-    invoke-direct {p2, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    const/4 v0, 0x0
-
-    const/high16 v1, 0x4000000
-
-    invoke-static {p0, v0, p2, v1}, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
-
-    move-result-object p2
-
-    .line 192
-    new-instance v4, Landroid/content/Intent;
-
-    const-class v5, Lcom/veil/rear/KeepAlive;
-
-    invoke-direct {v4, p0, v5}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    const-string v5, "stop"
-
-    invoke-virtual {v4, v5}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
-
-    move-result-object v4
-
-    invoke-static {p0, v3, v4, v1}, Landroid/app/PendingIntent;->getService(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
-
-    move-result-object v1
-
-    .line 193
-    new-instance v4, Landroid/app/Notification$Builder;
-
-    invoke-direct {v4, p0, v2}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
-
-    invoke-virtual {p0}, Lcom/veil/rear/KeepAlive;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    const-string v6, "drawable"
-
-    invoke-virtual {p0}, Lcom/veil/rear/KeepAlive;->getPackageName()Ljava/lang/String;
-
-    move-result-object v7
-
-    const-string v8, "ic_trunk"
-
-    invoke-virtual {v2, v8, v6, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-virtual {v4, v2}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
-
-    move-result-object v2
-
-    .line 194
-    const-string v4, "Veil \u6b63\u5728\u6295\u5c4f"
-
-    invoke-virtual {v2, v4}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
-
-    move-result-object v2
-
-    invoke-virtual {v2, p2}, Landroid/app/Notification$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder;
-
-    move-result-object p2
-
-    invoke-virtual {p2, v3}, Landroid/app/Notification$Builder;->setOngoing(Z)Landroid/app/Notification$Builder;
-
-    move-result-object p2
-
-    new-instance v2, Landroid/app/Notification$Action$Builder;
-
-    const/4 v4, 0x0
-
-    const-string v6, "\u505c\u6b62\u6295\u5c4f"
-
-    invoke-direct {v2, v4, v6, v1}, Landroid/app/Notification$Action$Builder;-><init>(Landroid/graphics/drawable/Icon;Ljava/lang/CharSequence;Landroid/app/PendingIntent;)V
-
-    .line 195
-    invoke-virtual {v2}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
-
-    move-result-object v1
-
-    invoke-virtual {p2, v1}, Landroid/app/Notification$Builder;->addAction(Landroid/app/Notification$Action;)Landroid/app/Notification$Builder;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
-
-    move-result-object p2
-
-    .line 196
-    const/high16 v1, 0x40000000    # 2.0f
-
-    :try_start_0
-    invoke-virtual {p0, v3, p2, v1}, Lcom/veil/rear/KeepAlive;->startForeground(ILandroid/app/Notification;I)V
-    :try_end_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 197
-    goto :goto_1
-
-    :catch_0
-    move-exception p2
-
-    const-string v1, "foreground"
-
-    invoke-static {p3, v1, p2}, Lcom/veil/rear/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
-
-    .line 198
-    :goto_1
-    sget-object p2, Lcom/veil/rear/Panel;->active:Lcom/veil/rear/Panel;
-
-    .line 199
-    if-eqz p1, :cond_3
-
-    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
-    invoke-virtual {v5, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result p1
+    move-result-object p1
 
-    if-eqz p1, :cond_3
+    const-string p2, "VeilKeep"
 
-    .line 200
-    if-eqz p2, :cond_2
+    invoke-static {p2, p1}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {p2}, Lcom/veil/rear/Panel;->userStop()V
+    .line 195
+    sget-object p1, Lcom/veil/rear/Panel;->active:Lcom/veil/rear/Panel;
 
-    goto :goto_2
-
-    .line 201
-    :cond_2
-    invoke-static {p0, v0}, Lcom/veil/rear/KeepAlive;->wanted(Landroid/content/Context;Z)V
-
-    invoke-virtual {p0}, Lcom/veil/rear/KeepAlive;->stopSelf()V
-
-    .line 202
-    :goto_2
-    const/4 p1, 0x2
-
-    return p1
-
-    .line 204
-    :cond_3
-    if-nez p2, :cond_4
+    .line 196
+    if-nez p1, :cond_1
 
     invoke-static {p0}, Lcom/veil/rear/KeepAlive;->resume(Landroid/content/Context;)V
 
-    .line 205
-    :cond_4
-    return v3
+    .line 197
+    :cond_1
+    const/4 p1, 0x1
+
+    return p1
 .end method
 
 .method public onTaskRemoved(Landroid/content/Intent;)V
     .locals 1
 
-    .line 185
+    .line 191
     const-string p1, "VeilKeep"
 
     const-string v0, "task removed from the recents"

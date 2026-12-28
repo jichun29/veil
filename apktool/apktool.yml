@@ -1,25 +1,19 @@
-version: 2.9.3
-apkFileName: base.apk
-isFrameworkApk: false
+version: 2.12.0
+apkFileName: Veil-1.1.2.apk
 usesFramework:
   ids:
   - 1
-  tag: null
 sdkInfo:
   minSdkVersion: 31
   targetSdkVersion: 35
 packageInfo:
   forcedPackageId: 127
-  renameManifestPackage: null
 versionInfo:
-  versionCode: 131
-  versionName: 1.0.11
-resourcesAreCompressed: false
-sharedLibrary: false
-sparseResources: false
+  versionCode: 132
+  versionName: 1.2.0
 doNotCompress:
-- resources.arsc
-- assets/desktop.der
+- arsc
 - mp4
-- webp
 - png
+- webp
+- assets/desktop.der

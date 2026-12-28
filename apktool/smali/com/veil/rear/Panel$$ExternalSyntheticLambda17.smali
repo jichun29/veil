@@ -3,15 +3,23 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/veil/rear/Panel$IntChange;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:Ljava/lang/String;
+
+.field public final synthetic f$2:Landroid/app/Dialog;
+
+.field public final synthetic f$3:Landroid/widget/TextView;
+
+.field public final synthetic f$4:Landroid/widget/TextView;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/String;Landroid/app/Dialog;Landroid/widget/TextView;Landroid/widget/TextView;)V
     .locals 0
 
     .line 0
@@ -19,18 +27,34 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$0:Lcom/veil/rear/Panel;
 
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$1:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$2:Landroid/app/Dialog;
+
+    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$3:Landroid/widget/TextView;
+
+    iput-object p5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$4:Landroid/widget/TextView;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final on(I)V
-    .locals 1
+.method public final run()V
+    .locals 5
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildStaticBox$155$com-veil-rear-Panel(I)V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$1:Ljava/lang/String;
+
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$2:Landroid/app/Dialog;
+
+    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$3:Landroid/widget/TextView;
+
+    iget-object v4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda17;->f$4:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Lcom/veil/rear/Panel;->lambda$showUnlock$45$com-veil-rear-Panel(Ljava/lang/String;Landroid/app/Dialog;Landroid/widget/TextView;Landroid/widget/TextView;)V
 
     return-void
 .end method

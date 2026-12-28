@@ -3,12 +3,12 @@
 .source "Panel.java"
 
 # interfaces
-.implements Landroid/widget/AdapterView$OnItemSelectedListener;
+.implements Lcom/veil/rear/FramePicker$Callback;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/veil/rear/Panel;->buildStaticBox()V
+    value = Lcom/veil/rear/Panel;->frame()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,20 +20,32 @@
 # instance fields
 .field final synthetic this$0:Lcom/veil/rear/Panel;
 
+.field final synthetic val$visible:I
+
 
 # direct methods
-.method constructor <init>(Lcom/veil/rear/Panel;)V
+.method constructor <init>(Lcom/veil/rear/Panel;I)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010
+            0x8010,
+            0x1010
         }
         names = {
+            null,
             null
         }
     .end annotation
 
-    .line 2798
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 5304
+    iput p2, p0, Lcom/veil/rear/Panel$16;->val$visible:I
+
     iput-object p1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,140 +55,237 @@
 
 
 # virtual methods
-.method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/widget/AdapterView<",
-            "*>;",
-            "Landroid/view/View;",
-            "IJ)V"
-        }
-    .end annotation
+.method public cancelled()V
+    .locals 2
 
-    .line 2800
-    iget-object p2, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+    .line 5324
+    iget-object v0, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
 
-    iget-object p2, p2, Lcom/veil/rear/Panel;->paintPicker:Landroid/widget/Spinner;
+    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$mendFraming(Lcom/veil/rear/Panel;)V
 
-    if-ne p1, p2, :cond_2
+    iget-object v0, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
 
-    iget-object p1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+    iget-object v0, v0, Lcom/veil/rear/Panel;->status:Landroid/widget/TextView;
 
-    iget-object p1, p1, Lcom/veil/rear/Panel;->shownModel:Lcom/veil/rear/CarCatalog$Model;
+    const-string v1, "\u5df2\u53d6\u6d88\u60ac\u6d6e\u53d6\u666f"
 
-    if-eqz p1, :cond_2
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object p1, p1, Lcom/veil/rear/Panel;->shownModel:Lcom/veil/rear/CarCatalog$Model;
-
-    iget-object p1, p1, Lcom/veil/rear/CarCatalog$Model;->paints:Ljava/util/List;
-
-    invoke-interface {p1}, Ljava/util/List;->size()I
-
-    move-result p1
-
-    if-lt p3, p1, :cond_0
-
-    goto :goto_0
-
-    .line 2801
-    :cond_0
-    iget-object p1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object p1, p1, Lcom/veil/rear/Panel;->shownModel:Lcom/veil/rear/CarCatalog$Model;
-
-    iget-object p1, p1, Lcom/veil/rear/CarCatalog$Model;->code:Ljava/lang/String;
-
-    iget-object p2, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object p2, p2, Lcom/veil/rear/Panel;->shownModel:Lcom/veil/rear/CarCatalog$Model;
-
-    iget-object p2, p2, Lcom/veil/rear/CarCatalog$Model;->paints:Ljava/util/List;
-
-    invoke-interface {p2, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Lcom/veil/rear/CarCatalog$Paint;
-
-    iget-object p2, p2, Lcom/veil/rear/CarCatalog$Paint;->code:Ljava/lang/String;
-
-    new-instance p3, Ljava/lang/StringBuilder;
-
-    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string p3, "/"
-
-    invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    .line 2802
-    iget-object p2, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object p2, p2, Lcom/veil/rear/Panel;->prefs:Landroid/content/SharedPreferences;
-
-    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-virtual {p3}, Lcom/veil/rear/Panel;->carKey()Ljava/lang/String;
-
-    move-result-object p3
-
-    iget-object p4, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-virtual {p4}, Lcom/veil/rear/Panel;->defaultCar()Ljava/lang/String;
-
-    move-result-object p4
-
-    invoke-interface {p2, p3, p4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-nez p2, :cond_1
-
-    iget-object p2, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-virtual {p2, p1}, Lcom/veil/rear/Panel;->pickCar(Ljava/lang/String;)V
-
-    .line 2803
-    :cond_1
-    return-void
-
-    .line 2800
-    :cond_2
-    :goto_0
     return-void
 .end method
 
-.method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/widget/AdapterView<",
-            "*>;)V"
-        }
-    .end annotation
+.method public done(FFFFF)V
+    .locals 3
 
-    .line 2804
+    .line 5310
+    iget-object v0, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->fw()F
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-static {v1}, Lcom/veil/rear/Panel;->-$$Nest$fgetframer(Lcom/veil/rear/Panel;)Lcom/veil/rear/FramePicker;
+
+    move-result-object v1
+
+    iget v1, v1, Lcom/veil/rear/FramePicker;->screenW:I
+
+    int-to-float v1, v1
+
+    div-float/2addr v0, v1
+
+    iget v1, p0, Lcom/veil/rear/Panel$16;->val$visible:I
+
+    int-to-float v1, v1
+
+    mul-float/2addr p3, v0
+
+    div-float/2addr v1, p3
+
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-static {p3}, Lcom/veil/rear/Panel;->-$$Nest$fgetframer(Lcom/veil/rear/Panel;)Lcom/veil/rear/FramePicker;
+
+    move-result-object p3
+
+    iget p3, p3, Lcom/veil/rear/FramePicker;->screenW:I
+
+    int-to-float p3, p3
+
+    const/high16 v2, 0x44180000    # 608.0f
+
+    div-float/2addr v2, p3
+
+    .line 5311
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    mul-float/2addr p5, v2
+
+    invoke-static {p5}, Ljava/lang/Math;->round(F)I
+
+    move-result p5
+
+    invoke-static {p3, p5}, Lcom/veil/rear/Panel;->-$$Nest$fputcutH(Lcom/veil/rear/Panel;I)V
+
+    .line 5312
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget-object p5, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-static {p5}, Lcom/veil/rear/Panel;->-$$Nest$fgetcutH(Lcom/veil/rear/Panel;)I
+
+    move-result p5
+
+    if-lez p5, :cond_0
+
+    mul-float/2addr p4, v2
+
+    invoke-static {p4}, Ljava/lang/Math;->round(F)I
+
+    move-result p4
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p4, 0x0
+
+    :goto_0
+    invoke-static {p3, p4}, Lcom/veil/rear/Panel;->-$$Nest$fputcutY(Lcom/veil/rear/Panel;I)V
+
+    .line 5313
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget p4, p0, Lcom/veil/rear/Panel$16;->val$visible:I
+
+    iput p4, p3, Lcom/veil/rear/Panel;->width:I
+
+    .line 5314
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    const/16 p4, 0x23c
+
+    iput p4, p3, Lcom/veil/rear/Panel;->height:I
+
+    .line 5315
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget-object p3, p3, Lcom/veil/rear/Panel;->cropW:Landroid/widget/SeekBar;
+
+    if-eqz p3, :cond_1
+
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget-object p3, p3, Lcom/veil/rear/Panel;->cropW:Landroid/widget/SeekBar;
+
+    iget-object p4, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget p4, p4, Lcom/veil/rear/Panel;->width:I
+
+    add-int/lit16 p4, p4, -0xa0
+
+    invoke-virtual {p3, p4}, Landroid/widget/SeekBar;->setProgress(I)V
+
+    .line 5316
+    :cond_1
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget-object p3, p3, Lcom/veil/rear/Panel;->cropH:Landroid/widget/SeekBar;
+
+    if-eqz p3, :cond_2
+
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget-object p3, p3, Lcom/veil/rear/Panel;->cropH:Landroid/widget/SeekBar;
+
+    iget-object p4, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget p4, p4, Lcom/veil/rear/Panel;->height:I
+
+    add-int/lit16 p4, p4, -0xa0
+
+    invoke-virtual {p3, p4}, Landroid/widget/SeekBar;->setProgress(I)V
+
+    .line 5317
+    :cond_2
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iput v1, p3, Lcom/veil/rear/Panel;->scale:F
+
+    .line 5318
+    iget-object p3, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    neg-float p1, p1
+
+    mul-float/2addr p1, v0
+
+    mul-float/2addr p1, v1
+
+    iput p1, p3, Lcom/veil/rear/Panel;->left:F
+
+    .line 5319
+    iget-object p1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    neg-float p2, p2
+
+    mul-float/2addr p2, v0
+
+    mul-float/2addr p2, v1
+
+    iput p2, p1, Lcom/veil/rear/Panel;->top:F
+
+    .line 5320
+    iget-object p1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-virtual {p1}, Lcom/veil/rear/Panel;->applyCrop()V
+
+    .line 5321
+    iget-object p1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-static {p1}, Lcom/veil/rear/Panel;->-$$Nest$mendFraming(Lcom/veil/rear/Panel;)V
+
+    .line 5322
+    iget-object p1, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget-object p1, p1, Lcom/veil/rear/Panel;->status:Landroid/widget/TextView;
+
+    const-string p2, "\u53d6\u666f\u5df2\u66f4\u65b0\uff0c\u6ee1\u610f\u7684\u8bdd\u8bb0\u5f97\u4fdd\u5b58\u9884\u8bbe"
+
+    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 5323
+    return-void
+.end method
+
+.method public surface(Landroid/view/Surface;)V
+    .locals 1
+
+    .line 5306
+    iget-object v0, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget-object v0, v0, Lcom/veil/rear/Panel;->virtual:Lcom/veil/rear/ShellDisplay;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    iget-object v0, v0, Lcom/veil/rear/Panel;->virtual:Lcom/veil/rear/ShellDisplay;
+
+    invoke-virtual {v0, p1}, Lcom/veil/rear/ShellDisplay;->setSurface(Landroid/view/Surface;)V
+
+    .line 5307
+    :cond_0
+    return-void
+.end method
+
+.method public touch(Landroid/view/View;Landroid/view/MotionEvent;)V
+    .locals 1
+
+    .line 5308
+    iget-object v0, p0, Lcom/veil/rear/Panel$16;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-virtual {v0, p1, p2}, Lcom/veil/rear/Panel;->touch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+
     return-void
 .end method

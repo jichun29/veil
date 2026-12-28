@@ -26,7 +26,7 @@
 
     check-cast p2, Landroid/view/accessibility/AccessibilityWindowInfo;
 
-    invoke-static {p1, p2}, Lcom/veil/rear/UiDump;->lambda$roots$3(Landroid/view/accessibility/AccessibilityWindowInfo;Landroid/view/accessibility/AccessibilityWindowInfo;)I
+    invoke-static {p1, p2}, Lcom/veil/rear/UiDump;->lambda$roots$4(Landroid/view/accessibility/AccessibilityWindowInfo;Landroid/view/accessibility/AccessibilityWindowInfo;)I
 
     move-result p1
 

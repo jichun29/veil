@@ -9,9 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:Landroid/app/Dialog;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/app/Dialog;)V
     .locals 0
 
     .line 0
@@ -19,18 +21,22 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda131;->f$0:Lcom/veil/rear/Panel;
 
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda131;->f$1:Landroid/app/Dialog;
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 1
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda131;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-static {v0}, Lcom/veil/rear/Panel;->lambda$pictureStrayed$46(Lcom/veil/rear/Panel;)V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda131;->f$1:Landroid/app/Dialog;
+
+    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$showPresets$112$com-veil-rear-Panel(Landroid/app/Dialog;)V
 
     return-void
 .end method

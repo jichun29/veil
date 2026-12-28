@@ -3,17 +3,23 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Lcom/veil/rear/ShellDisplay;
+.field public final synthetic f$1:Landroid/widget/TextView;
+
+.field public final synthetic f$2:Landroid/widget/EditText;
+
+.field public final synthetic f$3:Landroid/widget/TextView;
+
+.field public final synthetic f$4:Landroid/app/Dialog;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/ShellDisplay;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/widget/TextView;Landroid/widget/EditText;Landroid/widget/TextView;Landroid/app/Dialog;)V
     .locals 0
 
     .line 0
@@ -21,22 +27,36 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$1:Lcom/veil/rear/ShellDisplay;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$1:Landroid/widget/TextView;
+
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$2:Landroid/widget/EditText;
+
+    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$3:Landroid/widget/TextView;
+
+    iput-object p5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$4:Landroid/app/Dialog;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 2
+.method public final onClick(Landroid/view/View;)V
+    .locals 6
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$1:Lcom/veil/rear/ShellDisplay;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$1:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$watchPrompts$110$com-veil-rear-Panel(Lcom/veil/rear/ShellDisplay;)V
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$2:Landroid/widget/EditText;
+
+    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$3:Landroid/widget/TextView;
+
+    iget-object v4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda77;->f$4:Landroid/app/Dialog;
+
+    move-object v5, p1
+
+    invoke-virtual/range {v0 .. v5}, Lcom/veil/rear/Panel;->lambda$showUnlock$46$com-veil-rear-Panel(Landroid/widget/TextView;Landroid/widget/EditText;Landroid/widget/TextView;Landroid/app/Dialog;Landroid/view/View;)V
 
     return-void
 .end method

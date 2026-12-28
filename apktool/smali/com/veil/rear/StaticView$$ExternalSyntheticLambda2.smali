@@ -3,60 +3,34 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/BiConsumer;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
-.field public final synthetic f$0:Lcom/veil/rear/StaticView;
-
-.field public final synthetic f$1:[Z
-
-.field public final synthetic f$2:Lcom/veil/rear/StaticView$Ctl;
-
-.field public final synthetic f$3:Ljava/lang/String;
+.field public final synthetic f$0:Ljava/lang/Runnable;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/StaticView;[ZLcom/veil/rear/StaticView$Ctl;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Ljava/lang/Runnable;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$0:Lcom/veil/rear/StaticView;
-
-    iput-object p2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$1:[Z
-
-    iput-object p3, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$2:Lcom/veil/rear/StaticView$Ctl;
-
-    iput-object p4, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$3:Ljava/lang/String;
+    iput-object p1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$0:Ljava/lang/Runnable;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final accept(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 6
+.method public final onClick(Landroid/view/View;)V
+    .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$0:Lcom/veil/rear/StaticView;
+    iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$0:Ljava/lang/Runnable;
 
-    iget-object v1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$1:[Z
-
-    iget-object v2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$2:Lcom/veil/rear/StaticView$Ctl;
-
-    iget-object v3, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda2;->f$3:Ljava/lang/String;
-
-    move-object v4, p1
-
-    check-cast v4, Ljava/lang/String;
-
-    move-object v5, p2
-
-    check-cast v5, Ljava/lang/Boolean;
-
-    invoke-virtual/range {v0 .. v5}, Lcom/veil/rear/StaticView;->lambda$press$14$com-veil-rear-StaticView([ZLcom/veil/rear/StaticView$Ctl;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)V
+    invoke-static {v0, p1}, Lcom/veil/rear/StaticView;->lambda$popupButton$15(Ljava/lang/Runnable;Landroid/view/View;)V
 
     return-void
 .end method

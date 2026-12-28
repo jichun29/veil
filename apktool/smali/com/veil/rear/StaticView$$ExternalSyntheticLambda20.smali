@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # direct methods
@@ -18,11 +18,11 @@
 
 
 # virtual methods
-.method public final run()V
+.method public final onClick(Landroid/view/View;)V
     .locals 0
 
     .line 0
-    invoke-static {}, Lcom/veil/rear/StaticView;->lambda$startGestureLayer$9()V
+    invoke-static {p1}, Lcom/veil/rear/StaticView;->lambda$new$4(Landroid/view/View;)V
 
     return-void
 .end method

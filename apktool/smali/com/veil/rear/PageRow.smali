@@ -3,7 +3,17 @@
 .source "PageRow.java"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/veil/rear/PageRow$Newer;
+    }
+.end annotation
+
+
 # static fields
+.field private static final BYD:Lcom/veil/rear/PageRow$Newer;
+
 .field private static final LEAST:F = 8.0f
 
 .field private static final MOST:F = 260.0f
@@ -23,7 +33,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 6
+    .locals 7
 
     .line 11
     nop
@@ -88,51 +98,99 @@
 
     sput-object v0, Lcom/veil/rear/PageRow;->ROWS:[[Ljava/lang/Object;
 
-    .line 11
+    .line 45
+    new-instance v0, Lcom/veil/rear/PageRow$Newer;
+
+    const/4 v1, 0x3
+
+    new-array v3, v1, [F
+
+    fill-array-data v3, :array_0
+
+    const-string v5, "\u667a\u6167\u5145\u7535|\u5145\u7535\u670d\u52a1|\u8f66\u8f86\u72b6\u6001|NFC\u94a5\u5319|\u4e00\u952e\u5907\u8f66|\u641c\u7d22\u5e76\u53d1\u9001\u76ee\u7684\u5730"
+
+    const/4 v6, 0x0
+
+    const/high16 v2, 0x43ee0000    # 476.0f
+
+    const-string v4, "\u8f66\u95e8\u89e3\u9501|\u8f66\u95e8\u4e0a\u9501|\u4e00\u952e\u7184\u706b|\u4e00\u952e\u542f\u52a8|\u5f00\u540e\u5907\u7bb1|\u5173\u540e\u5907\u7bb1"
+
+    move-object v1, v0
+
+    invoke-direct/range {v1 .. v6}, Lcom/veil/rear/PageRow$Newer;-><init>(F[FLjava/lang/String;Ljava/lang/String;Lcom/veil/rear/PageRow$Newer-IA;)V
+
+    sput-object v0, Lcom/veil/rear/PageRow;->BYD:Lcom/veil/rear/PageRow$Newer;
+
+    return-void
+
+    nop
+
+    :array_0
+    .array-data 4
+        0x3f0376b4
+        -0x3e6c0000    # -18.5f
+        -0x3d760000    # -69.0f
+    .end array-data
+.end method
+
+.method private constructor <init>(Ljava/lang/String;FFZ)V
+    .locals 0
+
+    .line 22
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/veil/rear/PageRow;->id:Ljava/lang/String;
+
+    iput p2, p0, Lcom/veil/rear/PageRow;->top:F
+
+    iput p3, p0, Lcom/veil/rear/PageRow;->from:F
+
+    iput-boolean p4, p0, Lcom/veil/rear/PageRow;->whole:Z
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(Ljava/lang/String;FFZLcom/veil/rear/PageRow-IA;)V
+    .locals 0
+
+    invoke-direct {p0, p1, p2, p3, p4}, Lcom/veil/rear/PageRow;-><init>(Ljava/lang/String;FFZ)V
+
     return-void
 .end method
 
 .method private constructor <init>([Ljava/lang/Object;)V
-    .locals 1
+    .locals 4
 
     .line 21
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
     const/4 v0, 0x1
 
     aget-object v0, p1, v0
 
     check-cast v0, Ljava/lang/String;
 
-    iput-object v0, p0, Lcom/veil/rear/PageRow;->id:Ljava/lang/String;
+    const/4 v1, 0x2
 
-    const/4 v0, 0x2
+    aget-object v1, p1, v1
 
-    aget-object v0, p1, v0
+    check-cast v1, Ljava/lang/Float;
 
-    check-cast v0, Ljava/lang/Float;
+    invoke-virtual {v1}, Ljava/lang/Float;->floatValue()F
 
-    invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
+    move-result v1
 
-    move-result v0
+    const/4 v2, 0x3
 
-    iput v0, p0, Lcom/veil/rear/PageRow;->top:F
+    aget-object v2, p1, v2
 
-    const/4 v0, 0x3
+    check-cast v2, Ljava/lang/Float;
 
-    aget-object v0, p1, v0
+    invoke-virtual {v2}, Ljava/lang/Float;->floatValue()F
 
-    check-cast v0, Ljava/lang/Float;
+    move-result v2
 
-    invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
+    const/4 v3, 0x4
 
-    move-result v0
-
-    iput v0, p0, Lcom/veil/rear/PageRow;->from:F
-
-    const/4 v0, 0x4
-
-    aget-object p1, p1, v0
+    aget-object p1, p1, v3
 
     check-cast p1, Ljava/lang/Boolean;
 
@@ -140,15 +198,46 @@
 
     move-result p1
 
-    iput-boolean p1, p0, Lcom/veil/rear/PageRow;->whole:Z
+    invoke-direct {p0, v0, v1, v2, p1}, Lcom/veil/rear/PageRow;-><init>(Ljava/lang/String;FFZ)V
 
     return-void
+.end method
+
+.method static newer(Ljava/lang/String;II)Lcom/veil/rear/PageRow$Newer;
+    .locals 1
+
+    .line 48
+    const/16 v0, 0x260
+
+    if-ne p1, v0, :cond_0
+
+    const/16 p1, 0x52c
+
+    if-ne p2, p1, :cond_0
+
+    const-string p1, "com.byd.aeri.caranywhere"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    sget-object p0, Lcom/veil/rear/PageRow;->BYD:Lcom/veil/rear/PageRow$Newer;
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return-object p0
 .end method
 
 .method static of(Ljava/lang/String;II)Lcom/veil/rear/PageRow;
     .locals 5
 
-    .line 24
+    .line 52
     const/16 v0, 0x260
 
     const/4 v1, 0x0
@@ -161,7 +250,7 @@
 
     goto :goto_1
 
-    .line 25
+    .line 53
     :cond_0
     sget-object p1, Lcom/veil/rear/PageRow;->ROWS:[[Ljava/lang/Object;
 
@@ -195,11 +284,11 @@
 
     goto :goto_0
 
-    .line 26
+    .line 54
     :cond_2
     return-object v1
 
-    .line 24
+    .line 52
     :cond_3
     :goto_1
     return-object v1
@@ -208,7 +297,7 @@
 .method static view(FFFFFFFF)[F
     .locals 0
 
-    .line 36
+    .line 64
     mul-float/2addr p7, p5
 
     div-float/2addr p7, p6
@@ -229,7 +318,7 @@
 
     sub-float/2addr p6, p7
 
-    .line 38
+    .line 66
     mul-float/2addr p5, p0
 
     add-float/2addr p1, p5
@@ -246,7 +335,7 @@
 
     move-result p6
 
-    .line 39
+    .line 67
     :cond_0
     mul-float/2addr p0, p4
 
@@ -276,12 +365,12 @@
 .method moved(FF)[F
     .locals 3
 
-    .line 30
+    .line 58
     iget v0, p0, Lcom/veil/rear/PageRow;->top:F
 
     sub-float v0, p1, v0
 
-    .line 31
+    .line 59
     const/4 v1, 0x0
 
     cmpg-float p1, p1, v1
@@ -304,7 +393,7 @@
 
     goto :goto_1
 
-    .line 32
+    .line 60
     :cond_0
     iget-boolean p1, p0, Lcom/veil/rear/PageRow;->whole:Z
 
@@ -344,7 +433,7 @@
 
     return-object p2
 
-    .line 31
+    .line 59
     :cond_2
     :goto_1
     new-array p1, v2, [F

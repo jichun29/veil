@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/Consumer;
+.implements Ljava/lang/Runnable;
 
 
 # direct methods
@@ -18,13 +18,11 @@
 
 
 # virtual methods
-.method public final accept(Ljava/lang/Object;)V
+.method public final run()V
     .locals 0
 
     .line 0
-    check-cast p1, Ljava/lang/Boolean;
-
-    invoke-static {p1}, Lcom/veil/rear/Panel;->lambda$wakeForWidget$131(Ljava/lang/Boolean;)V
+    invoke-static {}, Lcom/veil/rear/Shizuku;->endLines()V
 
     return-void
 .end method

@@ -3,17 +3,15 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/function/Consumer;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Lcom/veil/rear/SideBackground;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/SideBackground;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -21,22 +19,20 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda120;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda120;->f$1:Lcom/veil/rear/SideBackground;
-
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 2
+.method public final accept(Ljava/lang/Object;)V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda120;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda120;->f$1:Lcom/veil/rear/SideBackground;
+    check-cast p1, Ljava/lang/Boolean;
 
-    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$fillBackgrounds$97$com-veil-rear-Panel(Lcom/veil/rear/SideBackground;)V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildCastBox$206$com-veil-rear-Panel(Ljava/lang/Boolean;)V
 
     return-void
 .end method

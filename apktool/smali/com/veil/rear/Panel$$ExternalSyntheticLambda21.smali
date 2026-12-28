@@ -3,19 +3,15 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnDismissListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Lcom/veil/rear/ShellDisplay;
-
-.field public final synthetic f$2:Ljava/lang/String;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/ShellDisplay;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -23,26 +19,18 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda21;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda21;->f$1:Lcom/veil/rear/ShellDisplay;
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda21;->f$2:Ljava/lang/String;
-
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 3
+.method public final onDismiss(Landroid/content/DialogInterface;)V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda21;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda21;->f$1:Lcom/veil/rear/ShellDisplay;
-
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda21;->f$2:Ljava/lang/String;
-
-    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/Panel;->lambda$watchPrompts$108$com-veil-rear-Panel(Lcom/veil/rear/ShellDisplay;Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$editPin$62$com-veil-rear-Panel(Landroid/content/DialogInterface;)V
 
     return-void
 .end method

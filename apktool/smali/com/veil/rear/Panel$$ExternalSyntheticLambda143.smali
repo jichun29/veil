@@ -3,15 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLongClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:Ljava/lang/Runnable;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/Runnable;)V
     .locals 0
 
     .line 0
@@ -19,18 +21,24 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda143;->f$0:Lcom/veil/rear/Panel;
 
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda143;->f$1:Ljava/lang/Runnable;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 1
+.method public final onLongClick(Landroid/view/View;)Z
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda143;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-static {v0}, Lcom/veil/rear/Panel;->$r8$lambda$K3Im87hRToIOOa2Bv1iZfNbzDYM(Lcom/veil/rear/Panel;)V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda143;->f$1:Ljava/lang/Runnable;
 
-    return-void
+    invoke-virtual {v0, v1, p1}, Lcom/veil/rear/Panel;->lambda$repeat$88$com-veil-rear-Panel(Ljava/lang/Runnable;Landroid/view/View;)Z
+
+    move-result p1
+
+    return p1
 .end method

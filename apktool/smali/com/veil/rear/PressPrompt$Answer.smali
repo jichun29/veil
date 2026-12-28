@@ -36,7 +36,7 @@
 .method private static synthetic $values()[Lcom/veil/rear/PressPrompt$Answer;
     .locals 3
 
-    .line 13
+    .line 14
     sget-object v0, Lcom/veil/rear/PressPrompt$Answer;->PRESS:Lcom/veil/rear/PressPrompt$Answer;
 
     sget-object v1, Lcom/veil/rear/PressPrompt$Answer;->TELL:Lcom/veil/rear/PressPrompt$Answer;
@@ -53,7 +53,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 13
+    .line 14
     new-instance v0, Lcom/veil/rear/PressPrompt$Answer;
 
     const-string v1, "PRESS"
@@ -112,7 +112,7 @@
         }
     .end annotation
 
-    .line 13
+    .line 14
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -129,7 +129,7 @@
         }
     .end annotation
 
-    .line 13
+    .line 14
     const-class v0, Lcom/veil/rear/PressPrompt$Answer;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -144,7 +144,7 @@
 .method public static values()[Lcom/veil/rear/PressPrompt$Answer;
     .locals 1
 
-    .line 13
+    .line 14
     sget-object v0, Lcom/veil/rear/PressPrompt$Answer;->$VALUES:[Lcom/veil/rear/PressPrompt$Answer;
 
     invoke-virtual {v0}, [Lcom/veil/rear/PressPrompt$Answer;->clone()Ljava/lang/Object;

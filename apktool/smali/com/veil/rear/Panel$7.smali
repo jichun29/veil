@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1515
+    .line 2067
     iput-object p2, p0, Lcom/veil/rear/Panel$7;->val$filter:Ljava/lang/Runnable;
 
     iput-object p1, p0, Lcom/veil/rear/Panel$7;->this$0:Lcom/veil/rear/Panel;
@@ -58,21 +58,21 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .locals 0
 
-    .line 1518
+    .line 2070
     return-void
 .end method
 
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 1516
+    .line 2068
     return-void
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 1517
+    .line 2069
     iget-object p1, p0, Lcom/veil/rear/Panel$7;->val$filter:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V

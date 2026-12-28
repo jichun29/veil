@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/KeepAlive$$ExternalSyntheticLambda0;->f$0:Landroid/content/Context;
 
-    invoke-static {v0}, Lcom/veil/rear/KeepAlive;->lambda$resume$0(Landroid/content/Context;)V
+    invoke-static {v0}, Lcom/veil/rear/KeepAlive;->lambda$resume$1(Landroid/content/Context;)V
 
     return-void
 .end method

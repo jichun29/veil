@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/BooleanSupplier;
+.implements Landroid/content/DialogInterface$OnDismissListener;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final getAsBoolean()Z
+.method public final onDismiss(Landroid/content/DialogInterface;)V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda125;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$new$0$com-veil-rear-Panel()Z
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$twinSteps$199$com-veil-rear-Panel(Landroid/content/DialogInterface;)V
 
-    move-result v0
-
-    return v0
+    return-void
 .end method

@@ -3,17 +3,23 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Landroid/app/Dialog;
+.field public final synthetic f$1:Landroid/widget/TextView;
+
+.field public final synthetic f$2:Landroid/graphics/Bitmap;
+
+.field public final synthetic f$3:Ljava/lang/String;
+
+.field public final synthetic f$4:Landroid/app/Dialog;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/app/Dialog;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/widget/TextView;Landroid/graphics/Bitmap;Ljava/lang/String;Landroid/app/Dialog;)V
     .locals 0
 
     .line 0
@@ -21,22 +27,36 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$1:Landroid/app/Dialog;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$1:Landroid/widget/TextView;
+
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$2:Landroid/graphics/Bitmap;
+
+    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$3:Ljava/lang/String;
+
+    iput-object p5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$4:Landroid/app/Dialog;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 2
+.method public final onClick(Landroid/view/View;)V
+    .locals 6
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$1:Landroid/app/Dialog;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$1:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$showPresets$88$com-veil-rear-Panel(Landroid/app/Dialog;)V
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$2:Landroid/graphics/Bitmap;
+
+    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$3:Ljava/lang/String;
+
+    iget-object v4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda90;->f$4:Landroid/app/Dialog;
+
+    move-object v5, p1
+
+    invoke-virtual/range {v0 .. v5}, Lcom/veil/rear/Panel;->lambda$showMakerCar$235$com-veil-rear-Panel(Landroid/widget/TextView;Landroid/graphics/Bitmap;Ljava/lang/String;Landroid/app/Dialog;Landroid/view/View;)V
 
     return-void
 .end method

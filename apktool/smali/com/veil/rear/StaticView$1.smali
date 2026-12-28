@@ -5,7 +5,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/veil/rear/StaticView;-><init>(Landroid/app/Activity;Lcom/veil/rear/Panel;)V
+    value = Lcom/veil/rear/StaticView;-><init>(Landroid/content/Context;Lcom/veil/rear/Panel;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -48,17 +48,17 @@
         }
     .end annotation
 
-    .line 156
+    .line 163
     iput-object p1, p0, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
 
     invoke-direct {p0, p2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 162
+    .line 169
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/veil/rear/StaticView$1;->neighborPage:I
 
-    .line 156
+    .line 163
     return-void
 .end method
 
@@ -67,10 +67,10 @@
 .method protected dispatchDraw(Landroid/graphics/Canvas;)V
     .locals 4
 
-    .line 234
+    .line 241
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 235
+    .line 242
     invoke-virtual {p0}, Lcom/veil/rear/StaticView$1;->getWidth()I
 
     move-result v0
@@ -83,17 +83,17 @@
 
     invoke-virtual {p1, v2, v2, v0, v1}, Landroid/graphics/Canvas;->clipRect(IIII)Z
 
-    .line 236
+    .line 243
     iget v0, p0, Lcom/veil/rear/StaticView$1;->offset:F
 
     const/4 v1, 0x0
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 237
+    .line 244
     invoke-super {p0, p1}, Landroid/widget/LinearLayout;->dispatchDraw(Landroid/graphics/Canvas;)V
 
-    .line 238
+    .line 245
     iget-object v0, p0, Lcom/veil/rear/StaticView$1;->neighbor:Landroid/graphics/Bitmap;
 
     if-eqz v0, :cond_1
@@ -130,18 +130,18 @@
 
     invoke-virtual {p1, v0, v2, v1, v3}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    .line 239
+    .line 246
     :cond_1
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 240
+    .line 247
     return-void
 .end method
 
 .method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
     .locals 14
 
-    .line 165
+    .line 172
     iget-object v0, p0, Lcom/veil/rear/StaticView$1;->settling:Landroid/animation/ValueAnimator;
 
     const/4 v1, 0x1
@@ -158,13 +158,13 @@
 
     return v1
 
-    .line 166
+    .line 173
     :cond_0
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 167
+    .line 174
     const/4 v2, 0x0
 
     const/4 v3, 0x0
@@ -173,37 +173,37 @@
 
     if-nez v0, :cond_1
 
-    .line 168
+    .line 175
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v5
 
     iput v5, p0, Lcom/veil/rear/StaticView$1;->startX:F
 
-    .line 169
+    .line 176
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result v5
 
     iput v5, p0, Lcom/veil/rear/StaticView$1;->startY:F
 
-    .line 170
+    .line 177
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getEventTime()J
 
     move-result-wide v5
 
     iput-wide v5, p0, Lcom/veil/rear/StaticView$1;->startTime:J
 
-    .line 171
+    .line 178
     iput-boolean v3, p0, Lcom/veil/rear/StaticView$1;->dragged:Z
 
-    .line 172
+    .line 179
     iput-object v2, p0, Lcom/veil/rear/StaticView$1;->neighbor:Landroid/graphics/Bitmap;
 
-    .line 173
+    .line 180
     iput v4, p0, Lcom/veil/rear/StaticView$1;->neighborPage:I
 
-    .line 175
+    .line 182
     :cond_1
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -221,7 +221,7 @@
 
     sub-float/2addr v6, v7
 
-    .line 176
+    .line 183
     iget-boolean v7, p0, Lcom/veil/rear/StaticView$1;->dragged:Z
 
     const/4 v8, 0x3
@@ -236,7 +236,7 @@
 
     if-ne v0, v7, :cond_4
 
-    .line 177
+    .line 184
     :cond_2
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getPointerCount()I
 
@@ -274,30 +274,30 @@
 
     if-lez v7, :cond_4
 
-    .line 178
+    .line 185
     :cond_3
     iput-boolean v1, p0, Lcom/veil/rear/StaticView$1;->dragged:Z
 
-    .line 179
+    .line 186
     iget-object v7, p0, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
 
     invoke-static {v7}, Lcom/veil/rear/StaticView;->-$$Nest$mcancelControlConfirmation(Lcom/veil/rear/StaticView;)V
 
-    .line 180
+    .line 187
     invoke-static {p1}, Landroid/view/MotionEvent;->obtain(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
 
     move-result-object v7
 
-    .line 181
+    .line 188
     invoke-virtual {v7, v8}, Landroid/view/MotionEvent;->setAction(I)V
 
-    .line 182
+    .line 189
     invoke-super {p0, v7}, Landroid/widget/LinearLayout;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 
-    .line 183
+    .line 190
     invoke-virtual {v7}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 185
+    .line 192
     :cond_4
     iget-boolean v7, p0, Lcom/veil/rear/StaticView$1;->dragged:Z
 
@@ -309,7 +309,7 @@
 
     return p1
 
-    .line 186
+    .line 193
     :cond_5
     if-ne v0, v9, :cond_9
 
@@ -327,7 +327,7 @@
 
     if-le v7, v1, :cond_9
 
-    .line 187
+    .line 194
     iget-object v7, p0, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
 
     invoke-static {v7}, Lcom/veil/rear/StaticView;->-$$Nest$fgetdockPage(Lcom/veil/rear/StaticView;)I
@@ -350,7 +350,7 @@
     :goto_0
     add-int/2addr v7, v9
 
-    .line 188
+    .line 195
     if-ltz v7, :cond_8
 
     iget-object v9, p0, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
@@ -377,12 +377,12 @@
 
     if-lez v9, :cond_8
 
-    .line 189
+    .line 196
     iget v2, p0, Lcom/veil/rear/StaticView$1;->neighborPage:I
 
     if-eq v7, v2, :cond_7
 
-    .line 190
+    .line 197
     iget-object v2, p0, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
 
     invoke-virtual {p0}, Lcom/veil/rear/StaticView$1;->getWidth()I
@@ -399,10 +399,10 @@
 
     iput-object v2, p0, Lcom/veil/rear/StaticView$1;->neighbor:Landroid/graphics/Bitmap;
 
-    .line 191
+    .line 198
     iput v7, p0, Lcom/veil/rear/StaticView$1;->neighborPage:I
 
-    .line 193
+    .line 200
     :cond_7
     invoke-virtual {p0}, Lcom/veil/rear/StaticView$1;->getWidth()I
 
@@ -430,31 +430,31 @@
 
     goto :goto_1
 
-    .line 195
+    .line 202
     :cond_8
     iput-object v2, p0, Lcom/veil/rear/StaticView$1;->neighbor:Landroid/graphics/Bitmap;
 
-    .line 196
+    .line 203
     iput v4, p0, Lcom/veil/rear/StaticView$1;->neighborPage:I
 
-    .line 197
+    .line 204
     const v2, 0x3e23d70a    # 0.16f
 
     mul-float/2addr v2, v5
 
     iput v2, p0, Lcom/veil/rear/StaticView$1;->offset:F
 
-    .line 199
+    .line 206
     :goto_1
     invoke-virtual {p0}, Lcom/veil/rear/StaticView$1;->invalidate()V
 
-    .line 201
+    .line 208
     :cond_9
     if-eq v0, v1, :cond_a
 
     if-ne v0, v8, :cond_e
 
-    .line 202
+    .line 209
     :cond_a
     invoke-static {v5}, Ljava/lang/Math;->abs(F)F
 
@@ -478,7 +478,7 @@
 
     div-float/2addr v2, p1
 
-    .line 203
+    .line 210
     if-ne v0, v1, :cond_c
 
     iget p1, p0, Lcom/veil/rear/StaticView$1;->neighborPage:I
@@ -497,7 +497,7 @@
 
     if-lez p1, :cond_c
 
-    .line 204
+    .line 211
     invoke-static {v5}, Ljava/lang/Math;->abs(F)F
 
     move-result p1
@@ -548,7 +548,7 @@
     :cond_c
     nop
 
-    .line 205
+    .line 212
     :goto_2
     if-eqz v3, :cond_d
 
@@ -566,7 +566,7 @@
     :goto_3
     invoke-virtual {p0, p1}, Lcom/veil/rear/StaticView$1;->settle(I)V
 
-    .line 207
+    .line 214
     :cond_e
     return v1
 .end method
@@ -574,7 +574,7 @@
 .method synthetic lambda$settle$0$com-veil-rear-StaticView$1(Landroid/animation/ValueAnimator;)V
     .locals 0
 
-    .line 217
+    .line 224
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
@@ -587,17 +587,17 @@
 
     iput p1, p0, Lcom/veil/rear/StaticView$1;->offset:F
 
-    .line 218
+    .line 225
     invoke-virtual {p0}, Lcom/veil/rear/StaticView$1;->invalidate()V
 
-    .line 219
+    .line 226
     return-void
 .end method
 
 .method settle(I)V
     .locals 4
 
-    .line 211
+    .line 218
     iget-object v0, p0, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
 
     invoke-static {v0}, Lcom/veil/rear/StaticView;->-$$Nest$fgetdockPage(Lcom/veil/rear/StaticView;)I
@@ -637,7 +637,7 @@
     :goto_0
     int-to-float v0, v0
 
-    .line 212
+    .line 219
     :goto_1
     iget v2, p0, Lcom/veil/rear/StaticView$1;->offset:F
 
@@ -667,7 +667,7 @@
 
     return-void
 
-    .line 213
+    .line 220
     :cond_2
     iget v1, p0, Lcom/veil/rear/StaticView$1;->offset:F
 
@@ -689,7 +689,7 @@
 
     iput-object v0, p0, Lcom/veil/rear/StaticView$1;->settling:Landroid/animation/ValueAnimator;
 
-    .line 214
+    .line 221
     iget-object v0, p0, Lcom/veil/rear/StaticView$1;->settling:Landroid/animation/ValueAnimator;
 
     iget-object v1, p0, Lcom/veil/rear/StaticView$1;->this$0:Lcom/veil/rear/StaticView;
@@ -710,7 +710,7 @@
     :goto_2
     invoke-virtual {v0, v1, v2}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 215
+    .line 222
     iget-object v0, p0, Lcom/veil/rear/StaticView$1;->settling:Landroid/animation/ValueAnimator;
 
     new-instance v1, Landroid/view/animation/DecelerateInterpolator;
@@ -721,7 +721,7 @@
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 216
+    .line 223
     iget-object v0, p0, Lcom/veil/rear/StaticView$1;->settling:Landroid/animation/ValueAnimator;
 
     new-instance v1, Lcom/veil/rear/StaticView$1$$ExternalSyntheticLambda0;
@@ -730,7 +730,7 @@
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 220
+    .line 227
     iget-object v0, p0, Lcom/veil/rear/StaticView$1;->settling:Landroid/animation/ValueAnimator;
 
     new-instance v1, Lcom/veil/rear/StaticView$1$1;
@@ -739,11 +739,11 @@
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 230
+    .line 237
     iget-object p1, p0, Lcom/veil/rear/StaticView$1;->settling:Landroid/animation/ValueAnimator;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->start()V
 
-    .line 231
+    .line 238
     return-void
 .end method

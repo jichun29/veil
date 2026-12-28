@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 1983
+    .line 2563
     iput-object p2, p0, Lcom/veil/rear/Panel$8;->val$change:Lcom/veil/rear/Panel$IntChange;
 
     iput-object p1, p0, Lcom/veil/rear/Panel$8;->this$0:Lcom/veil/rear/Panel;
@@ -58,7 +58,7 @@
 .method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
     .locals 0
 
-    .line 1984
+    .line 2564
     if-eqz p3, :cond_0
 
     iget-object p1, p0, Lcom/veil/rear/Panel$8;->val$change:Lcom/veil/rear/Panel$IntChange;
@@ -72,13 +72,13 @@
 .method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
     .locals 0
 
-    .line 1985
+    .line 2565
     return-void
 .end method
 
 .method public onStopTrackingTouch(Landroid/widget/SeekBar;)V
     .locals 0
 
-    .line 1986
+    .line 2566
     return-void
 .end method

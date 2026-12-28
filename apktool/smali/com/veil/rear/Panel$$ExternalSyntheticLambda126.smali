@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/BooleanSupplier;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final getAsBoolean()Z
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda126;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-static {v0}, Lcom/veil/rear/Panel;->$r8$lambda$TSw_rD8JDv1hEUY4muf8Pm8Pa8s(Lcom/veil/rear/Panel;)Z
+    invoke-static {v0}, Lcom/veil/rear/Panel;->$r8$lambda$RzVs6XUBVo4qGXJU4F-Vm2hbzjM(Lcom/veil/rear/Panel;)V
 
-    move-result v0
-
-    return v0
+    return-void
 .end method

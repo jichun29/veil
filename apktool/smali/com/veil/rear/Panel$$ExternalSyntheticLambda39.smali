@@ -7,21 +7,21 @@
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/widget/TextView;
+.field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Lcom/veil/rear/SharedCard;
+.field public final synthetic f$1:Landroid/app/Dialog;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/widget/TextView;Lcom/veil/rear/SharedCard;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Landroid/app/Dialog;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda39;->f$0:Landroid/widget/TextView;
+    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda39;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda39;->f$1:Lcom/veil/rear/SharedCard;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda39;->f$1:Landroid/app/Dialog;
 
     return-void
 .end method
@@ -32,11 +32,11 @@
     .locals 2
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda39;->f$0:Landroid/widget/TextView;
+    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda39;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda39;->f$1:Lcom/veil/rear/SharedCard;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda39;->f$1:Landroid/app/Dialog;
 
-    invoke-static {v0, v1}, Lcom/veil/rear/Panel;->lambda$syncMakerCard$48(Landroid/widget/TextView;Lcom/veil/rear/SharedCard;)V
+    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$showPresetPicker$102$com-veil-rear-Panel(Landroid/app/Dialog;)V
 
     return-void
 .end method

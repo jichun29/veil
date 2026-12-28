@@ -9,15 +9,9 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Ljava/lang/String;
-
-.field public final synthetic f$2:Ljava/util/List;
-
-.field public final synthetic f$3:Z
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/String;Ljava/util/List;Z)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -25,30 +19,18 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda53;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda53;->f$1:Ljava/lang/String;
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda53;->f$2:Ljava/util/List;
-
-    iput-boolean p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda53;->f$3:Z
-
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 4
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda53;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda53;->f$1:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda53;->f$2:Ljava/util/List;
-
-    iget-boolean v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda53;->f$3:Z
-
-    invoke-virtual {v0, v1, v2, v3}, Lcom/veil/rear/Panel;->lambda$refreshCatalog$72$com-veil-rear-Panel(Ljava/lang/String;Ljava/util/List;Z)V
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$retryLater$26$com-veil-rear-Panel()V
 
     return-void
 .end method

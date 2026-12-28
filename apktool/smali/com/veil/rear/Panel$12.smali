@@ -1,14 +1,11 @@
 .class Lcom/veil/rear/Panel$12;
-.super Ljava/lang/Object;
+.super Landroid/view/ContextThemeWrapper;
 .source "Panel.java"
-
-# interfaces
-.implements Lcom/veil/rear/CastGpuView$Listener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/veil/rear/Panel;->attach(Lcom/veil/rear/Screen;)V
+    value = Lcom/veil/rear/Panel;->cardContext(Landroid/content/Context;)Landroid/content/Context;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,170 +17,95 @@
 # instance fields
 .field final synthetic this$0:Lcom/veil/rear/Panel;
 
-.field final synthetic val$screen:Lcom/veil/rear/Screen;
+.field final synthetic val$app:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/Screen;)V
+.method constructor <init>(Lcom/veil/rear/Panel;Landroid/content/Context;ILjava/lang/String;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
+            0x0,
+            0x0,
             0x1010
         }
         names = {
+            null,
+            null,
             null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 2992
-    iput-object p2, p0, Lcom/veil/rear/Panel$12;->val$screen:Lcom/veil/rear/Screen;
+    .line 3645
+    iput-object p4, p0, Lcom/veil/rear/Panel$12;->val$app:Ljava/lang/String;
 
     iput-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0, p2, p3}, Landroid/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public gone(Landroid/view/Surface;)V
-    .locals 2
+.method public startIntentSender(Landroid/content/IntentSender;Landroid/content/Intent;IIILandroid/os/Bundle;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/content/IntentSender$SendIntentException;
+        }
+    .end annotation
 
-    .line 2999
+    .line 3648
     iget-object v0, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
 
-    iget-object v0, v0, Lcom/veil/rear/Panel;->pending:Landroid/view/Surface;
-
-    if-eq p1, v0, :cond_0
-
-    return-void
-
-    .line 3000
-    :cond_0
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object p1, p1, Lcom/veil/rear/Panel;->handler:Landroid/os/Handler;
-
-    iget-object v0, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object v0, v0, Lcom/veil/rear/Panel;->refreshPreview:Ljava/lang/Runnable;
-
-    invoke-virtual {p1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
-
-    .line 3001
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    const/4 v0, 0x0
-
-    iput-object v0, p1, Lcom/veil/rear/Panel;->pending:Landroid/view/Surface;
-
-    .line 3002
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    iput-object v0, p1, Lcom/veil/rear/Panel;->surface:Landroid/view/Surface;
-
-    .line 3003
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    const/4 v1, 0x0
-
-    iput-boolean v1, p1, Lcom/veil/rear/Panel;->tracking:Z
-
-    .line 3004
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object p1, p1, Lcom/veil/rear/Panel;->virtual:Lcom/veil/rear/ShellDisplay;
-
-    if-eqz p1, :cond_1
-
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-static {p1}, Lcom/veil/rear/Panel;->-$$Nest$fgetframer(Lcom/veil/rear/Panel;)Lcom/veil/rear/FramePicker;
-
-    move-result-object p1
-
-    if-nez p1, :cond_1
-
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object p1, p1, Lcom/veil/rear/Panel;->virtual:Lcom/veil/rear/ShellDisplay;
-
-    invoke-virtual {p1, v0}, Lcom/veil/rear/ShellDisplay;->setSurface(Landroid/view/Surface;)V
-
-    .line 3005
-    :cond_1
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-static {p1}, Lcom/veil/rear/Panel;->-$$Nest$fgetsaver(Lcom/veil/rear/Panel;)Lcom/veil/rear/CastSaver;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_2
-
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-static {p1}, Lcom/veil/rear/Panel;->-$$Nest$fgetsaver(Lcom/veil/rear/Panel;)Lcom/veil/rear/CastSaver;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Lcom/veil/rear/CastSaver;->ended()V
-
-    .line 3006
-    :cond_2
-    return-void
-.end method
-
-.method public ready(Landroid/view/Surface;)V
-    .locals 2
-
-    .line 2994
-    iget-object v0, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    iget-boolean v0, v0, Lcom/veil/rear/Panel;->running:Z
-
-    if-eqz v0, :cond_1
-
-    iget-object v0, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
-
-    iget-object v0, v0, Lcom/veil/rear/Panel;->rear:Lcom/veil/rear/Screen;
-
-    iget-object v1, p0, Lcom/veil/rear/Panel$12;->val$screen:Lcom/veil/rear/Screen;
-
-    if-ne v0, v1, :cond_1
-
-    invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z
+    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$fgetpressingLink(Lcom/veil/rear/Panel;)Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-eqz v0, :cond_0
+
+    iget-object p3, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
+
+    invoke-static {p3}, Lcom/veil/rear/Panel;->-$$Nest$fgetwaker(Lcom/veil/rear/Panel;)Lcom/veil/rear/WidgetWaker;
+
+    move-result-object p3
+
+    iget-object p4, p0, Lcom/veil/rear/Panel$12;->val$app:Ljava/lang/String;
+
+    invoke-virtual {p3, p4, p1, p2}, Lcom/veil/rear/WidgetWaker;->open(Ljava/lang/String;Landroid/content/IntentSender;Landroid/content/Intent;)V
 
     goto :goto_0
 
-    .line 2995
+    .line 3649
     :cond_0
     iget-object v0, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
 
-    iput-object p1, v0, Lcom/veil/rear/Panel;->pending:Landroid/view/Surface;
+    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$fgetrefreshingLink(Lcom/veil/rear/Panel;)Z
 
-    .line 2996
-    iget-object p1, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
+    move-result v0
 
-    invoke-virtual {p1}, Lcom/veil/rear/Panel;->openSurface()V
+    if-eqz v0, :cond_1
 
-    .line 2997
-    return-void
+    iget-object p3, p0, Lcom/veil/rear/Panel$12;->this$0:Lcom/veil/rear/Panel;
 
-    .line 2994
+    invoke-static {p3}, Lcom/veil/rear/Panel;->-$$Nest$fgetwaker(Lcom/veil/rear/Panel;)Lcom/veil/rear/WidgetWaker;
+
+    move-result-object p3
+
+    iget-object p4, p0, Lcom/veil/rear/Panel$12;->val$app:Ljava/lang/String;
+
+    invoke-virtual {p3, p4, p1, p2}, Lcom/veil/rear/WidgetWaker;->look(Ljava/lang/String;Landroid/content/IntentSender;Landroid/content/Intent;)V
+
+    goto :goto_0
+
+    .line 3650
     :cond_1
+    invoke-super/range {p0 .. p6}, Landroid/view/ContextThemeWrapper;->startIntentSender(Landroid/content/IntentSender;Landroid/content/Intent;IIILandroid/os/Bundle;)V
+
+    .line 3651
     :goto_0
     return-void
 .end method

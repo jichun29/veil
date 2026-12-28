@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/CastSaver$$ExternalSyntheticLambda1;->f$0:Lcom/veil/rear/CastSaver;
 
-    invoke-virtual {v0}, Lcom/veil/rear/CastSaver;->lambda$new$0$com-veil-rear-CastSaver()V
+    invoke-static {v0}, Lcom/veil/rear/CastSaver;->$r8$lambda$6XdOrOCRjaUnMh6YV9Q4m573jOQ(Lcom/veil/rear/CastSaver;)V
 
     return-void
 .end method

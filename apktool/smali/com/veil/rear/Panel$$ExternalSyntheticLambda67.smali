@@ -3,15 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/veil/rear/Shizuku$Listener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:Z
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Z)V
     .locals 0
 
     .line 0
@@ -19,18 +21,22 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda67;->f$0:Lcom/veil/rear/Panel;
 
+    iput-boolean p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda67;->f$1:Z
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final onShizukuChanged()V
-    .locals 1
+.method public final run()V
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda67;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$onCreate$3$com-veil-rear-Panel()V
+    iget-boolean v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda67;->f$1:Z
+
+    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$cardPosted$2$com-veil-rear-Panel(Z)V
 
     return-void
 .end method

@@ -3,46 +3,40 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Ljava/util/function/Consumer;
 
 
 # instance fields
-.field public final synthetic f$0:Ljava/text/Collator;
-
-.field public final synthetic f$1:Landroid/content/pm/PackageManager;
+.field public final synthetic f$0:Lcom/veil/rear/Panel;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/text/Collator;Landroid/content/pm/PackageManager;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda151;->f$0:Ljava/text/Collator;
-
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda151;->f$1:Landroid/content/pm/PackageManager;
+    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda151;->f$0:Lcom/veil/rear/Panel;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .locals 2
+.method public final accept(Ljava/lang/Object;)V
+    .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda151;->f$0:Ljava/text/Collator;
+    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda151;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda151;->f$1:Landroid/content/pm/PackageManager;
+    check-cast p1, Ljava/lang/Boolean;
 
-    check-cast p1, Landroid/content/pm/ResolveInfo;
-
-    check-cast p2, Landroid/content/pm/ResolveInfo;
-
-    invoke-static {v0, v1, p1, p2}, Lcom/veil/rear/Panel;->lambda$pickCastApp$79(Ljava/text/Collator;Landroid/content/pm/PackageManager;Landroid/content/pm/ResolveInfo;Landroid/content/pm/ResolveInfo;)I
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result p1
 
-    return p1
+    invoke-static {v0, p1}, Lcom/veil/rear/Panel;->$r8$lambda$KhIblLVX8iwoZS7vs28nN0q_u9Y(Lcom/veil/rear/Panel;Z)V
+
+    return-void
 .end method

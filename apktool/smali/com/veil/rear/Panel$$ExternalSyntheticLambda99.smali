@@ -3,42 +3,34 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLongClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:Lcom/veil/rear/Panel;
-
-.field public final synthetic f$1:Ljava/lang/Runnable;
+.field public final synthetic f$0:Landroid/widget/TextView;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/Runnable;)V
+.method public synthetic constructor <init>(Landroid/widget/TextView;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda99;->f$0:Lcom/veil/rear/Panel;
-
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda99;->f$1:Ljava/lang/Runnable;
+    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda99;->f$0:Landroid/widget/TextView;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onLongClick(Landroid/view/View;)Z
-    .locals 2
+.method public final run()V
+    .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda99;->f$0:Lcom/veil/rear/Panel;
+    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda99;->f$0:Landroid/widget/TextView;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda99;->f$1:Ljava/lang/Runnable;
+    invoke-static {v0}, Lcom/veil/rear/Panel;->lambda$openCarWidgetControls$150(Landroid/widget/TextView;)V
 
-    invoke-virtual {v0, v1, p1}, Lcom/veil/rear/Panel;->lambda$repeat$64$com-veil-rear-Panel(Ljava/lang/Runnable;Landroid/view/View;)Z
-
-    move-result p1
-
-    return p1
+    return-void
 .end method

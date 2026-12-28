@@ -9,23 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/WidgetWaker;
 
-.field public final synthetic f$1:Ljava/lang/String;
-
-.field public final synthetic f$2:Z
-
-.field public final synthetic f$3:Z
-
-.field public final synthetic f$4:Z
-
-.field public final synthetic f$5:I
-
-.field public final synthetic f$6:Landroid/content/IntentSender;
-
-.field public final synthetic f$7:Landroid/content/Intent;
+.field public final synthetic f$1:I
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/WidgetWaker;Ljava/lang/String;ZZZILandroid/content/IntentSender;Landroid/content/Intent;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/WidgetWaker;I)V
     .locals 0
 
     .line 0
@@ -33,19 +21,7 @@
 
     iput-object p1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$0:Lcom/veil/rear/WidgetWaker;
 
-    iput-object p2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$1:Ljava/lang/String;
-
-    iput-boolean p3, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$2:Z
-
-    iput-boolean p4, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$3:Z
-
-    iput-boolean p5, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$4:Z
-
-    iput p6, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$5:I
-
-    iput-object p7, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$6:Landroid/content/IntentSender;
-
-    iput-object p8, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$7:Landroid/content/Intent;
+    iput p2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$1:I
 
     return-void
 .end method
@@ -53,26 +29,14 @@
 
 # virtual methods
 .method public final run()V
-    .locals 8
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$0:Lcom/veil/rear/WidgetWaker;
 
-    iget-object v1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$1:Ljava/lang/String;
+    iget v1, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$1:I
 
-    iget-boolean v2, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$2:Z
-
-    iget-boolean v3, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$3:Z
-
-    iget-boolean v4, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$4:Z
-
-    iget v5, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$5:I
-
-    iget-object v6, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$6:Landroid/content/IntentSender;
-
-    iget-object v7, p0, Lcom/veil/rear/WidgetWaker$$ExternalSyntheticLambda8;->f$7:Landroid/content/Intent;
-
-    invoke-virtual/range {v0 .. v7}, Lcom/veil/rear/WidgetWaker;->lambda$open$6$com-veil-rear-WidgetWaker(Ljava/lang/String;ZZZILandroid/content/IntentSender;Landroid/content/Intent;)V
+    invoke-virtual {v0, v1}, Lcom/veil/rear/WidgetWaker;->lambda$answerPrompts$9$com-veil-rear-WidgetWaker(I)V
 
     return-void
 .end method

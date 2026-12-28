@@ -27,7 +27,7 @@
 .method constructor <init>(Landroid/os/IBinder;Landroid/os/IBinder;)V
     .locals 0
 
-    .line 130
+    .line 140
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->shizuku:Landroid/os/IBinder;
@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 146
+    .line 156
     iget-object v0, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->target:Landroid/os/IBinder;
 
     invoke-interface {v0, p1, p2}, Landroid/os/IBinder;->dump(Ljava/io/FileDescriptor;[Ljava/lang/String;)V
@@ -63,7 +63,7 @@
         }
     .end annotation
 
-    .line 147
+    .line 157
     iget-object v0, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->target:Landroid/os/IBinder;
 
     invoke-interface {v0, p1, p2}, Landroid/os/IBinder;->dumpAsync(Ljava/io/FileDescriptor;[Ljava/lang/String;)V
@@ -79,7 +79,7 @@
         }
     .end annotation
 
-    .line 142
+    .line 152
     iget-object v0, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->target:Landroid/os/IBinder;
 
     invoke-interface {v0}, Landroid/os/IBinder;->getInterfaceDescriptor()Ljava/lang/String;
@@ -92,7 +92,7 @@
 .method public isBinderAlive()Z
     .locals 1
 
-    .line 144
+    .line 154
     iget-object v0, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->target:Landroid/os/IBinder;
 
     invoke-interface {v0}, Landroid/os/IBinder;->isBinderAlive()Z
@@ -110,7 +110,7 @@
         }
     .end annotation
 
-    .line 148
+    .line 158
     iget-object v0, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->target:Landroid/os/IBinder;
 
     invoke-interface {v0, p1, p2}, Landroid/os/IBinder;->linkToDeath(Landroid/os/IBinder$DeathRecipient;I)V
@@ -121,7 +121,7 @@
 .method public pingBinder()Z
     .locals 1
 
-    .line 143
+    .line 153
     iget-object v0, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->target:Landroid/os/IBinder;
 
     invoke-interface {v0}, Landroid/os/IBinder;->pingBinder()Z
@@ -134,7 +134,7 @@
 .method public queryLocalInterface(Ljava/lang/String;)Landroid/os/IInterface;
     .locals 0
 
-    .line 145
+    .line 155
     const/4 p1, 0x0
 
     return-object p1
@@ -148,29 +148,29 @@
         }
     .end annotation
 
-    .line 132
+    .line 142
     invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
 
     move-result-object v0
 
-    .line 134
+    .line 144
     :try_start_0
     const-string v1, "moe.shizuku.server.IShizukuService"
 
     invoke-virtual {v0, v1}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
 
-    .line 135
+    .line 145
     iget-object v1, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->target:Landroid/os/IBinder;
 
     invoke-virtual {v0, v1}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
 
-    .line 136
+    .line 146
     invoke-virtual {v0, p1}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 137
+    .line 147
     invoke-virtual {v0, p4}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 138
+    .line 148
     invoke-virtual {p2}, Landroid/os/Parcel;->dataSize()I
 
     move-result p1
@@ -179,7 +179,7 @@
 
     invoke-virtual {v0, p2, p4, p1}, Landroid/os/Parcel;->appendFrom(Landroid/os/Parcel;II)V
 
-    .line 139
+    .line 149
     iget-object p1, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->shizuku:Landroid/os/IBinder;
 
     const/4 p2, 0x1
@@ -190,13 +190,13 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 140
+    .line 150
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
 
-    .line 139
+    .line 149
     return p1
 
-    .line 140
+    .line 150
     :catchall_0
     move-exception p1
 
@@ -208,7 +208,7 @@
 .method public unlinkToDeath(Landroid/os/IBinder$DeathRecipient;I)Z
     .locals 1
 
-    .line 149
+    .line 159
     iget-object v0, p0, Lcom/veil/rear/ShellDisplay$Wrapper;->target:Landroid/os/IBinder;
 
     invoke-interface {v0, p1, p2}, Landroid/os/IBinder;->unlinkToDeath(Landroid/os/IBinder$DeathRecipient;I)Z

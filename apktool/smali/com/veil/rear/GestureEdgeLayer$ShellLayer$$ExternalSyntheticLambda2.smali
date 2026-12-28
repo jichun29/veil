@@ -3,34 +3,34 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/veil/rear/GestureEdgeLayer$TransactionAction;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/view/SurfaceControl;
+.field public final synthetic f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/view/SurfaceControl;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/GestureEdgeLayer$ShellLayer;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda2;->f$0:Landroid/view/SurfaceControl;
+    iput-object p1, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda2;->f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run(Ljava/lang/Object;)V
+.method public final run()V
     .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda2;->f$0:Landroid/view/SurfaceControl;
+    iget-object v0, p0, Lcom/veil/rear/GestureEdgeLayer$ShellLayer$$ExternalSyntheticLambda2;->f$0:Lcom/veil/rear/GestureEdgeLayer$ShellLayer;
 
-    invoke-static {v0, p1}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer;->lambda$releaseSurface$6(Landroid/view/SurfaceControl;Ljava/lang/Object;)V
+    invoke-virtual {v0}, Lcom/veil/rear/GestureEdgeLayer$ShellLayer;->lambda$close$5$com-veil-rear-GestureEdgeLayer$ShellLayer()V
 
     return-void
 .end method

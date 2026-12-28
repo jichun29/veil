@@ -3,15 +3,19 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/StaticView;
 
+.field public final synthetic f$1:Landroid/view/View;
+
+.field public final synthetic f$2:Landroid/view/View;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/StaticView;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/StaticView;Landroid/view/View;Landroid/view/View;)V
     .locals 0
 
     .line 0
@@ -19,18 +23,52 @@
 
     iput-object p1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda18;->f$0:Lcom/veil/rear/StaticView;
 
+    iput-object p2, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda18;->f$1:Landroid/view/View;
+
+    iput-object p3, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda18;->f$2:Landroid/view/View;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 1
+.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
+    .locals 12
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda18;->f$0:Lcom/veil/rear/StaticView;
+    move-object v0, p0
 
-    invoke-static {v0}, Lcom/veil/rear/StaticView;->$r8$lambda$A5pJ3YrD-U12do245eizZ-87Fic(Lcom/veil/rear/StaticView;)V
+    iget-object v1, v0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda18;->f$0:Lcom/veil/rear/StaticView;
+
+    iget-object v2, v0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda18;->f$1:Landroid/view/View;
+
+    iget-object v3, v0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda18;->f$2:Landroid/view/View;
+
+    move-object v0, v1
+
+    move-object v1, v2
+
+    move-object v2, v3
+
+    move-object v3, p1
+
+    move v4, p2
+
+    move v5, p3
+
+    move/from16 v6, p4
+
+    move/from16 v7, p5
+
+    move/from16 v8, p6
+
+    move/from16 v9, p7
+
+    move/from16 v10, p8
+
+    move/from16 v11, p9
+
+    invoke-virtual/range {v0 .. v11}, Lcom/veil/rear/StaticView;->lambda$new$2$com-veil-rear-StaticView(Landroid/view/View;Landroid/view/View;Landroid/view/View;IIIIIIII)V
 
     return-void
 .end method

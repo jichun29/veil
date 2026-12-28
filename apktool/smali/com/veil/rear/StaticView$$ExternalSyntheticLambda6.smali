@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda6;->f$0:Lcom/veil/rear/StaticView;
 
-    invoke-virtual {v0}, Lcom/veil/rear/StaticView;->placePicture()V
+    invoke-static {v0}, Lcom/veil/rear/StaticView;->$r8$lambda$-vkNZ-zzdL4R_BHpOaQRtR3cmdM(Lcom/veil/rear/StaticView;)V
 
     return-void
 .end method

@@ -9,15 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Z
-
-.field public final synthetic f$2:Ljava/util/function/Consumer;
-
-.field public final synthetic f$3:Lcom/veil/rear/PresetStore$Preset;
+.field public final synthetic f$1:Lcom/veil/rear/PresetStore$Preset;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;ZLjava/util/function/Consumer;Lcom/veil/rear/PresetStore$Preset;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/PresetStore$Preset;)V
     .locals 0
 
     .line 0
@@ -25,11 +21,7 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$0:Lcom/veil/rear/Panel;
 
-    iput-boolean p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$1:Z
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$2:Ljava/util/function/Consumer;
-
-    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$3:Lcom/veil/rear/PresetStore$Preset;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$1:Lcom/veil/rear/PresetStore$Preset;
 
     return-void
 .end method
@@ -37,18 +29,14 @@
 
 # virtual methods
 .method public final run()V
-    .locals 4
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$0:Lcom/veil/rear/Panel;
 
-    iget-boolean v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$1:Z
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$1:Lcom/veil/rear/PresetStore$Preset;
 
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$2:Ljava/util/function/Consumer;
-
-    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda144;->f$3:Lcom/veil/rear/PresetStore$Preset;
-
-    invoke-virtual {v0, v1, v2, v3}, Lcom/veil/rear/Panel;->lambda$appOptions$21$com-veil-rear-Panel(ZLjava/util/function/Consumer;Lcom/veil/rear/PresetStore$Preset;)V
+    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$onActivityResult$236$com-veil-rear-Panel(Lcom/veil/rear/PresetStore$Preset;)V
 
     return-void
 .end method

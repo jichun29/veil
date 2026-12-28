@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 2612
+    .line 3319
     iput-object p1, p0, Lcom/veil/rear/Panel$9;->this$0:Lcom/veil/rear/Panel;
 
     invoke-direct {p0, p2, p3}, Landroid/appwidget/AppWidgetHost;-><init>(Landroid/content/Context;I)V
@@ -47,7 +47,7 @@
 .method protected onCreateView(Landroid/content/Context;ILandroid/appwidget/AppWidgetProviderInfo;)Landroid/appwidget/AppWidgetHostView;
     .locals 0
 
-    .line 2613
+    .line 3320
     new-instance p2, Lcom/veil/rear/SharedCard;
 
     invoke-direct {p2, p1}, Lcom/veil/rear/SharedCard;-><init>(Landroid/content/Context;)V

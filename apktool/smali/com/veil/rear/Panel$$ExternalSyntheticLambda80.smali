@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda80;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0}, Lcom/veil/rear/Panel;->pinShortcut()V
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$swipeToggle$6$com-veil-rear-Panel()V
 
     return-void
 .end method

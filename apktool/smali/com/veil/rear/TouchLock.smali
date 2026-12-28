@@ -10,6 +10,8 @@
 
 .field private static final OPEN_MS:J = 0x2710L
 
+.field static final STATIC:Ljava/lang/String; = "staticLock"
+
 .field private static final WAIT_MS:J = 0x5dcL
 
 
@@ -125,10 +127,10 @@
         }
     .end annotation
 
-    .line 43
+    .line 46
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 19
+    .line 22
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -139,21 +141,21 @@
 
     iput-object v0, p0, Lcom/veil/rear/TouchLock;->main:Landroid/os/Handler;
 
-    .line 29
+    .line 32
     new-instance v0, Lcom/veil/rear/TouchLock$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/veil/rear/TouchLock$$ExternalSyntheticLambda0;-><init>(Lcom/veil/rear/TouchLock;)V
 
     iput-object v0, p0, Lcom/veil/rear/TouchLock;->close:Ljava/lang/Runnable;
 
-    .line 30
+    .line 33
     new-instance v0, Lcom/veil/rear/TouchLock$1;
 
     invoke-direct {v0, p0}, Lcom/veil/rear/TouchLock$1;-><init>(Lcom/veil/rear/TouchLock;)V
 
     iput-object v0, p0, Lcom/veil/rear/TouchLock;->opening:Ljava/lang/Runnable;
 
-    .line 43
+    .line 46
     iput-object p2, p0, Lcom/veil/rear/TouchLock;->pin:Ljava/util/function/BooleanSupplier;
 
     iput-object p1, p0, Lcom/veil/rear/TouchLock;->fresh:Ljava/util/function/BooleanSupplier;
@@ -163,51 +165,66 @@
     return-void
 .end method
 
+.method static on(Landroid/content/SharedPreferences;)Z
+    .locals 2
+
+    .line 19
+    const-string v0, "touchLock"
+
+    const/4 v1, 0x1
+
+    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p0
+
+    return p0
+.end method
+
 .method private shut()V
     .locals 2
 
-    .line 80
+    .line 83
     iget-boolean v0, p0, Lcom/veil/rear/TouchLock;->open:Z
 
     if-nez v0, :cond_0
 
     return-void
 
-    .line 81
+    .line 84
     :cond_0
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/veil/rear/TouchLock;->open:Z
 
-    .line 82
+    .line 85
     const-string v0, "VeilLock"
 
     const-string v1, "locked"
 
     invoke-static {v0, v1}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 83
+    .line 86
     iget-object v0, p0, Lcom/veil/rear/TouchLock;->say:Ljava/util/function/Consumer;
 
     const-string v1, "\u5df2\u9501\u5b9a"
 
     invoke-interface {v0, v1}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
 
-    .line 84
+    .line 87
     return-void
 .end method
 
 .method private used()V
     .locals 4
 
-    .line 86
+    .line 89
     iget-object v0, p0, Lcom/veil/rear/TouchLock;->main:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/veil/rear/TouchLock;->close:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 87
+    .line 90
     iget-object v0, p0, Lcom/veil/rear/TouchLock;->main:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/veil/rear/TouchLock;->close:Ljava/lang/Runnable;
@@ -216,7 +233,7 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 88
+    .line 91
     return-void
 .end method
 
@@ -225,12 +242,12 @@
 .method allows(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 5
 
-    .line 47
+    .line 50
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 48
+    .line 51
     if-nez v0, :cond_0
 
     iget-boolean v1, p0, Lcom/veil/rear/TouchLock;->open:Z
@@ -271,7 +288,7 @@
 
     invoke-static {v2, v1}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 49
+    .line 52
     :cond_0
     iget-boolean v1, p0, Lcom/veil/rear/TouchLock;->open:Z
 
@@ -287,7 +304,7 @@
 
     return v2
 
-    .line 50
+    .line 53
     :cond_1
     const/4 v1, 0x0
 
@@ -296,7 +313,7 @@
     :pswitch_0
     goto :goto_0
 
-    .line 61
+    .line 64
     :pswitch_1
     iget-boolean p1, p0, Lcom/veil/rear/TouchLock;->open:Z
 
@@ -334,7 +351,7 @@
 
     goto :goto_0
 
-    .line 66
+    .line 69
     :cond_2
     :pswitch_2
     iget-boolean p1, p0, Lcom/veil/rear/TouchLock;->held:Z
@@ -351,7 +368,7 @@
 
     invoke-interface {p1, p2}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
 
-    .line 67
+    .line 70
     :cond_3
     const/4 p1, 0x5
 
@@ -364,7 +381,7 @@
     :cond_4
     iput-boolean v1, p0, Lcom/veil/rear/TouchLock;->held:Z
 
-    .line 68
+    .line 71
     :cond_5
     iget-object p1, p0, Lcom/veil/rear/TouchLock;->main:Landroid/os/Handler;
 
@@ -372,45 +389,45 @@
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 69
+    .line 72
     goto :goto_0
 
-    .line 52
+    .line 55
     :pswitch_3
     iput-object p1, p0, Lcom/veil/rear/TouchLock;->view:Landroid/view/View;
 
-    .line 53
+    .line 56
     iput-boolean v2, p0, Lcom/veil/rear/TouchLock;->held:Z
 
-    .line 54
+    .line 57
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result p1
 
     iput p1, p0, Lcom/veil/rear/TouchLock;->downX:F
 
-    .line 55
+    .line 58
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result p1
 
     iput p1, p0, Lcom/veil/rear/TouchLock;->downY:F
 
-    .line 56
+    .line 59
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/veil/rear/TouchLock;->downAt:J
 
-    .line 57
+    .line 60
     iget-object p1, p0, Lcom/veil/rear/TouchLock;->main:Landroid/os/Handler;
 
     iget-object p2, p0, Lcom/veil/rear/TouchLock;->opening:Ljava/lang/Runnable;
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 58
+    .line 61
     iget-object p1, p0, Lcom/veil/rear/TouchLock;->main:Landroid/os/Handler;
 
     iget-object p2, p0, Lcom/veil/rear/TouchLock;->opening:Ljava/lang/Runnable;
@@ -419,10 +436,10 @@
 
     invoke-virtual {p1, p2, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 59
+    .line 62
     nop
 
-    .line 72
+    .line 75
     :cond_6
     :goto_0
     return v1
@@ -443,7 +460,7 @@
 .method open()Z
     .locals 1
 
-    .line 94
+    .line 97
     iget-boolean v0, p0, Lcom/veil/rear/TouchLock;->open:Z
 
     return v0
@@ -452,42 +469,42 @@
 .method reset()V
     .locals 2
 
-    .line 91
+    .line 94
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/veil/rear/TouchLock;->held:Z
 
     iput-boolean v0, p0, Lcom/veil/rear/TouchLock;->open:Z
 
-    .line 92
+    .line 95
     iget-object v0, p0, Lcom/veil/rear/TouchLock;->main:Landroid/os/Handler;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 93
+    .line 96
     return-void
 .end method
 
 .method unlock()V
     .locals 2
 
-    .line 75
+    .line 78
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/veil/rear/TouchLock;->open:Z
 
-    .line 76
+    .line 79
     iget-object v0, p0, Lcom/veil/rear/TouchLock;->say:Ljava/util/function/Consumer;
 
     const-string v1, "\u5df2\u89e3\u9501"
 
     invoke-interface {v0, v1}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
 
-    .line 77
+    .line 80
     invoke-direct {p0}, Lcom/veil/rear/TouchLock;->used()V
 
-    .line 78
+    .line 81
     return-void
 .end method

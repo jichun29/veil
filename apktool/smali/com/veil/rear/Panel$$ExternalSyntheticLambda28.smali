@@ -3,19 +3,15 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lcom/veil/rear/Panel$IntChange;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Ljava/lang/String;
-
-.field public final synthetic f$2:Landroid/graphics/Bitmap;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/String;Landroid/graphics/Bitmap;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -23,26 +19,18 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda28;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda28;->f$1:Ljava/lang/String;
-
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda28;->f$2:Landroid/graphics/Bitmap;
-
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 3
+.method public final on(I)V
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda28;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda28;->f$1:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda28;->f$2:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/Panel;->lambda$fillUnlock$28$com-veil-rear-Panel(Ljava/lang/String;Landroid/graphics/Bitmap;)V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildStaticBox$213$com-veil-rear-Panel(I)V
 
     return-void
 .end method

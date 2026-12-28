@@ -7,17 +7,21 @@
 
 
 # instance fields
-.field public final synthetic f$0:Lcom/veil/rear/Panel;
+.field public final synthetic f$0:Landroid/app/Dialog;
+
+.field public final synthetic f$1:Ljava/lang/Runnable;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Landroid/app/Dialog;Ljava/lang/Runnable;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda40;->f$0:Lcom/veil/rear/Panel;
+    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda40;->f$0:Landroid/app/Dialog;
+
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda40;->f$1:Ljava/lang/Runnable;
 
     return-void
 .end method
@@ -25,12 +29,14 @@
 
 # virtual methods
 .method public final run()V
-    .locals 1
+    .locals 2
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda40;->f$0:Lcom/veil/rear/Panel;
+    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda40;->f$0:Landroid/app/Dialog;
 
-    invoke-static {v0}, Lcom/veil/rear/Panel;->$r8$lambda$G9MDnnzHEsU7jS11m3AhsTfNIHY(Lcom/veil/rear/Panel;)V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda40;->f$1:Ljava/lang/Runnable;
+
+    invoke-static {v0, v1}, Lcom/veil/rear/Panel;->lambda$showOwn$232(Landroid/app/Dialog;Ljava/lang/Runnable;)V
 
     return-void
 .end method

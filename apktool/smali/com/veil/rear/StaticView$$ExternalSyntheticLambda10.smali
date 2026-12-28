@@ -3,34 +3,28 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
-
-
-# instance fields
-.field public final synthetic f$0:Lcom/veil/rear/StaticView;
+.implements Ljava/util/function/BooleanSupplier;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/StaticView;)V
+.method public synthetic constructor <init>()V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda10;->f$0:Lcom/veil/rear/StaticView;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
+.method public final getAsBoolean()Z
     .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda10;->f$0:Lcom/veil/rear/StaticView;
+    invoke-static {}, Lcom/veil/rear/StaticView;->lambda$dispatchBottomTouch$10()Z
 
-    invoke-static {v0}, Lcom/veil/rear/StaticView;->$r8$lambda$2xf3qGXmTTdeJO68soNQ7dqI7kQ(Lcom/veil/rear/StaticView;)V
+    move-result v0
 
-    return-void
+    return v0
 .end method

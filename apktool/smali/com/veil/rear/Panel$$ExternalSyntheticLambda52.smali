@@ -9,13 +9,17 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Lcom/veil/rear/ShellDisplay;
+.field public final synthetic f$1:Lcom/veil/rear/Screen;
 
-.field public final synthetic f$2:Ljava/lang/String;
+.field public final synthetic f$2:Landroid/appwidget/AppWidgetProviderInfo;
+
+.field public final synthetic f$3:Landroid/widget/FrameLayout;
+
+.field public final synthetic f$4:Landroid/appwidget/AppWidgetHostView;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/ShellDisplay;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Lcom/veil/rear/Screen;Landroid/appwidget/AppWidgetProviderInfo;Landroid/widget/FrameLayout;Landroid/appwidget/AppWidgetHostView;)V
     .locals 0
 
     .line 0
@@ -23,9 +27,13 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$0:Lcom/veil/rear/Panel;
 
-    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$1:Lcom/veil/rear/ShellDisplay;
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$1:Lcom/veil/rear/Screen;
 
-    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$2:Ljava/lang/String;
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$2:Landroid/appwidget/AppWidgetProviderInfo;
+
+    iput-object p4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$3:Landroid/widget/FrameLayout;
+
+    iput-object p5, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$4:Landroid/appwidget/AppWidgetHostView;
 
     return-void
 .end method
@@ -33,16 +41,20 @@
 
 # virtual methods
 .method public final run()V
-    .locals 3
+    .locals 5
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$0:Lcom/veil/rear/Panel;
 
-    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$1:Lcom/veil/rear/ShellDisplay;
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$1:Lcom/veil/rear/Screen;
 
-    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$2:Ljava/lang/String;
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$2:Landroid/appwidget/AppWidgetProviderInfo;
 
-    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/Panel;->lambda$watchPrompts$111$com-veil-rear-Panel(Lcom/veil/rear/ShellDisplay;Ljava/lang/String;)V
+    iget-object v3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$3:Landroid/widget/FrameLayout;
+
+    iget-object v4, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda52;->f$4:Landroid/appwidget/AppWidgetHostView;
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Lcom/veil/rear/Panel;->lambda$attachRearWidget$161$com-veil-rear-Panel(Lcom/veil/rear/Screen;Landroid/appwidget/AppWidgetProviderInfo;Landroid/widget/FrameLayout;Landroid/appwidget/AppWidgetHostView;)V
 
     return-void
 .end method

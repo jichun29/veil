@@ -7,33 +7,17 @@
 
 
 # instance fields
-.field public final synthetic f$0:Ljava/io/BufferedReader;
-
-.field public final synthetic f$1:[Ljava/lang/String;
-
-.field public final synthetic f$2:Ljava/lang/String;
-
-.field public final synthetic f$3:Ljava/util/concurrent/CountDownLatch;
-
-.field public final synthetic f$4:Lmoe/shizuku/server/IRemoteProcess;
+.field public final synthetic f$0:Lmoe/shizuku/server/IRemoteProcess;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/io/BufferedReader;[Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/CountDownLatch;Lmoe/shizuku/server/IRemoteProcess;)V
+.method public synthetic constructor <init>(Lmoe/shizuku/server/IRemoteProcess;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$0:Ljava/io/BufferedReader;
-
-    iput-object p2, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$1:[Ljava/lang/String;
-
-    iput-object p3, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$2:Ljava/lang/String;
-
-    iput-object p4, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$3:Ljava/util/concurrent/CountDownLatch;
-
-    iput-object p5, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$4:Lmoe/shizuku/server/IRemoteProcess;
+    iput-object p1, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$0:Lmoe/shizuku/server/IRemoteProcess;
 
     return-void
 .end method
@@ -41,20 +25,12 @@
 
 # virtual methods
 .method public final run()V
-    .locals 5
+    .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$0:Ljava/io/BufferedReader;
+    iget-object v0, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$0:Lmoe/shizuku/server/IRemoteProcess;
 
-    iget-object v1, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$1:[Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$2:Ljava/lang/String;
-
-    iget-object v3, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$3:Ljava/util/concurrent/CountDownLatch;
-
-    iget-object v4, p0, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;->f$4:Lmoe/shizuku/server/IRemoteProcess;
-
-    invoke-static {v0, v1, v2, v3, v4}, Lcom/veil/rear/Shizuku;->lambda$helperLine$2(Ljava/io/BufferedReader;[Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/CountDownLatch;Lmoe/shizuku/server/IRemoteProcess;)V
+    invoke-static {v0}, Lcom/veil/rear/Shizuku;->lambda$startKeepAlive$3(Lmoe/shizuku/server/IRemoteProcess;)V
 
     return-void
 .end method

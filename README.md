@@ -11,7 +11,7 @@
 > 提交改动请严格按下面三步走：
 >
 > 1. **新建一个自己的分支**：从 `main` 拉出分支，命名建议 `feat/<你的名字>-<简短说明>`
->    （例：`feat/xigua-add-jd-ck`）。
+>    （例：`feat/zhangsan-fix-crash`）。
 > 2. **向默认分支提交 Pull Request（PR）**：把分支推到本仓库后，向 `main` 开 PR。
 >    网页上会出现 `Create a new pull request` 提示链接，点它即可。
 > 3. **等所有者审核合并**：仓库所有者会审阅 PR，**只有所有者能合并**。
@@ -21,7 +21,15 @@
 > ⚠️ **不要直接 push 默认分支**：会被分支保护拒绝。
 <!-- 协作提交规范 · end -->
 
-> 把车控 App 投到小米背屏。完整版，无需 root（`com.veil.app` 1.0.11）。
+## ⚠️ 更名通知（给协助开发的 AI / 协作者）
+
+**本项目已正式更名为 Veil · 光幕，包名 `com.veil.app`，仓库 `jichun29/veil`。**
+
+- 一律以 **Veil / 光幕** 为准；**禁止**再把应用名、包名、类名、资源前缀、图标、文档或提交信息改回旧名。
+- 现行命名：类名 `Veil*` / `VeilApp` / `VeilGuard`，资源名 `veil_launcher*`，桌面名称「光幕」，图标 `logo/icon.svg`。
+- 若发现旧名残留，请按上述现行命名清理，不要回退到旧名。
+
+> 把车控 App 投到小米背屏。无需 root（`com.veil.app` 1.2.0 / versionCode 132）。
 
 <p align="center"><img src="logo/icon-512.png?v=4" width="160" alt="Veil"></p>
 
@@ -48,6 +56,8 @@ Veil 可以把车控 App 的界面「搬」到小米背屏（副屏），支持�
 | 充电识别 | 识别未充电 / 已插枪 / 充电中 / 已充满，联动充电状态显示与背景切换 |
 | 开发者远程协助 | 配对连接码、端到端加密（可选，默认关闭） |
 | 日志与反馈 | 「上报日志」改为本地导出脱敏诊断日志文件并调起系统分享，发给 QQ 群管理员；不再上传任何服务器 |
+| 双击息屏 | 背屏空白处双击即可息屏；锁定状态下同样生效 |
+| 通知权限 | 仅「小米背屏」模式保留常驻通知（卡片依赖它），其他模式不再常驻 |
 | 更新检测与 QQ 交流群 | 每次启动联网检测官网 `version.json`，发现新版本弹窗跳转夸克下载页；「我的」页内置 QQ 交流群入口（群号 1135269310、二维码海报展示与保存） |
 
 ## 支持品牌
@@ -68,7 +78,6 @@ Veil 可以把车控 App 的界面「搬」到小米背屏（副屏），支持�
 | `sources/` | 修改后 APK 的 jadx 反编译 Java 源码，便于阅读和二次开发 |
 | `tools/java-smali/` | 自有 Java UI/辅助组件源码 + 编译为 smali 的脚本（见其 README） |
 | `tools/build.ps1` | 一键重建 + 签名脚本 |
-| `tools/RepoConfig.sample.smali` | 日志仓库配置模板（真实 token 不入库） |
 | `tools/collect-xpeng.ps1` | 车控 App 小组件控件 id 采集脚本 |
 | `logo/` | 应用图标（`icon.svg` 矢量母版、512 预览、单色层，见 `logo/README.md`） |
 | `docs/` | 适配与开发说明 |
@@ -78,15 +87,11 @@ Veil 可以把车控 App 的界面「搬」到小米背屏（副屏），支持�
 依赖：JDK 17+、`apktool.jar`、`uber-apk-signer.jar`。
 
 ```powershell
-# 1. 配置日志仓库（复制模板后填入真实 token，local.properties 已被 .gitignore 忽略）
-copy local.properties.example local.properties
-notepad local.properties
-
-# 2. 渲染 RepoConfig（把 token 注入 smali），构建并签名
+# 构建并签名（签名口令用环境变量 VEIL_KS_PASS 传入，不写进仓库）
 pwsh tools/build.ps1 -Apktool C:\apkwork\apktool.jar -Signer C:\apkwork\uber-apk-signer.jar
 ```
 
-产物：`dist/veil-1.0.11.apk`。
+产物：`dist/veil-open.apk`。
 
 手动构建等价的命令：
 
@@ -95,15 +100,12 @@ java -jar apktool.jar b apktool -o veil-unsigned.apk
 java -jar uber-apk-signer.jar -a veil-unsigned.apk --ks veil.jks --ksAlias veil --allowResign --out dist
 ```
 
-## 日志上传协议
+## 日志导出
 
-`LogReport.upload(code, payload)` → `PUT {GITEA_API}/repos/{OWNER}/{REPO}/contents/logs/{yyyyMMdd-HHmmss}-{nanoTime}.json`
+「上报日志」为本地导出：`LogExport` 生成脱敏诊断日志 `.txt`（Veil 运行日志 + 近期系统日志 + 机型/版本/当前预设），通过只读的 `VeilLogProvider`（`com.veil.app.logfiles`）调起系统分享，由用户自行发给 QQ 群管理员。
 
-- Header：`Authorization: token <TOKEN>`、`Content-Type: application/json; charset=utf-8`
-- Body：`{"message":"log ...","content":"<base64 of {code, payload}>","branch":"main"}`
-- 成功（201）后取响应 `commit.sha` 前 8 位作为日志码，返回给用户凭此在仓库 `logs/` 里查记录。
-
-配置项在 `local.properties`：`GITEA_API` / `GITEA_OWNER` / `GITEA_REPO` / `GITEA_TOKEN`。
+- 不写入任何 Git 仓库，APK 内也不含任何仓库地址或 token。
+- 其余导出入口：仅复制日志文本。
 
 ## 维护者
 

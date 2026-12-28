@@ -9,9 +9,13 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:I
+
+.field public final synthetic f$2:Lcom/veil/rear/ShellDisplay;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;ILcom/veil/rear/ShellDisplay;)V
     .locals 0
 
     .line 0
@@ -19,18 +23,26 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda68;->f$0:Lcom/veil/rear/Panel;
 
+    iput p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda68;->f$1:I
+
+    iput-object p3, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda68;->f$2:Lcom/veil/rear/ShellDisplay;
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 1
+    .locals 3
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda68;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$onCreate$4$com-veil-rear-Panel()V
+    iget v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda68;->f$1:I
+
+    iget-object v2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda68;->f$2:Lcom/veil/rear/ShellDisplay;
+
+    invoke-virtual {v0, v1, v2}, Lcom/veil/rear/Panel;->lambda$openSurface$169$com-veil-rear-Panel(ILcom/veil/rear/ShellDisplay;)V
 
     return-void
 .end method

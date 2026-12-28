@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 354
+    .line 356
     iput-object p1, p0, Lcom/veil/rear/HomeTabs$5;->val$p:Lcom/veil/rear/Panel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 355
+    .line 357
     iget-object p1, p0, Lcom/veil/rear/HomeTabs$5;->val$p:Lcom/veil/rear/Panel;
 
     invoke-static {p1}, Lcom/veil/rear/VeilUpdate;->checkManual(Landroid/app/Activity;)V

@@ -84,7 +84,7 @@
 
     sput-object v0, Lcom/veil/rear/Shizuku;->CALLBACK:Lmoe/shizuku/server/IShizukuApplication$Stub;
 
-    .line 204
+    .line 217
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
@@ -322,6 +322,59 @@
     return p0
 .end method
 
+.method static endLines()V
+    .locals 2
+
+    .line 211
+    sget-object v0, Lcom/veil/rear/Shizuku;->LINES:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    .line 212
+    :try_start_0
+    sget-object v1, Lcom/veil/rear/Shizuku;->lines:Lmoe/shizuku/server/IRemoteProcess;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    if-eqz v1, :cond_0
+
+    :try_start_1
+    sget-object v1, Lcom/veil/rear/Shizuku;->lines:Lmoe/shizuku/server/IRemoteProcess;
+
+    invoke-interface {v1}, Lmoe/shizuku/server/IRemoteProcess;->destroy()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v1
+
+    .line 213
+    :cond_0
+    :goto_0
+    const/4 v1, 0x0
+
+    :try_start_2
+    sput-object v1, Lcom/veil/rear/Shizuku;->lines:Lmoe/shizuku/server/IRemoteProcess;
+
+    .line 214
+    monitor-exit v0
+
+    .line 215
+    return-void
+
+    .line 214
+    :catchall_1
+    move-exception v1
+
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    throw v1
+.end method
+
 .method static granted()Z
     .locals 1
 
@@ -378,7 +431,7 @@
 
     monitor-enter v0
 
-    .line 259
+    .line 274
     :try_start_0
     sget-object v1, Lcom/veil/rear/Shizuku;->keepAliveIn:Ljava/io/OutputStream;
 
@@ -420,7 +473,7 @@
 
     goto :goto_0
 
-    .line 260
+    .line 275
     :catchall_0
     move-exception p0
 
@@ -428,7 +481,7 @@
     :goto_0
     nop
 
-    .line 261
+    .line 276
     monitor-exit v0
 
     return-void
@@ -756,7 +809,7 @@
 .method private static varargs helperCommand(Landroid/content/Context;[Ljava/lang/String;)[Ljava/lang/String;
     .locals 6
 
-    .line 276
+    .line 291
     array-length v0, p1
 
     const/4 v1, 0x5
@@ -765,21 +818,21 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    .line 277
+    .line 292
     const-string v2, "sh"
 
     const/4 v3, 0x0
 
     aput-object v2, v0, v3
 
-    .line 278
+    .line 293
     const/4 v2, 0x1
 
     const-string v4, "-c"
 
     aput-object v4, v0, v2
 
-    .line 279
+    .line 294
     const-class v2, Lcom/veil/rear/RearHelper;
 
     invoke-virtual {v2}, Ljava/lang/Class;->getName()Ljava/lang/String;
@@ -814,14 +867,14 @@
 
     aput-object v2, v0, v4
 
-    .line 280
+    .line 295
     const/4 v2, 0x3
 
     const-string v4, "_"
 
     aput-object v4, v0, v2
 
-    .line 281
+    .line 296
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
 
     move-result-object p0
@@ -832,19 +885,19 @@
 
     aput-object p0, v0, v2
 
-    .line 282
+    .line 297
     array-length p0, p1
 
     invoke-static {p1, v3, v0, v1, p0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 283
+    .line 298
     return-object v0
 .end method
 
 .method static varargs helperLine(Landroid/content/Context;Ljava/lang/String;J[Ljava/lang/String;)Ljava/lang/String;
     .locals 16
 
-    .line 210
+    .line 223
     move-wide/from16 v0, p2
 
     move-object/from16 v2, p4
@@ -870,14 +923,14 @@
 
     move-result-object v14
 
-    .line 211
+    .line 224
     new-instance v10, Ljava/io/BufferedReader;
 
     new-instance v7, Ljava/io/InputStreamReader;
 
     new-instance v8, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;
 
-    .line 212
+    .line 225
     invoke-interface {v14}, Lmoe/shizuku/server/IRemoteProcess;->getInputStream()Landroid/os/ParcelFileDescriptor;
 
     move-result-object v9
@@ -890,22 +943,22 @@
 
     invoke-direct {v10, v7}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 213
+    .line 226
     new-instance v7, Ljava/util/concurrent/CountDownLatch;
 
     const/4 v8, 0x1
 
     invoke-direct {v7, v8}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
 
-    .line 214
+    .line 227
     filled-new-array {v6}, [Ljava/lang/String;
 
     move-result-object v15
 
-    .line 215
+    .line 228
     new-instance v13, Ljava/lang/Thread;
 
-    new-instance v12, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;
+    new-instance v12, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda0;
 
     move-object v9, v12
 
@@ -919,28 +972,28 @@
 
     move-object v13, v7
 
-    invoke-direct/range {v9 .. v14}, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;-><init>(Ljava/io/BufferedReader;[Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/CountDownLatch;Lmoe/shizuku/server/IRemoteProcess;)V
+    invoke-direct/range {v9 .. v14}, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda0;-><init>(Ljava/io/BufferedReader;[Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/CountDownLatch;Lmoe/shizuku/server/IRemoteProcess;)V
 
     const-string v9, "helper-out"
 
     invoke-direct {v8, v6, v9}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 223
+    .line 236
     const/4 v6, 0x1
 
     invoke-virtual {v8, v6}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 224
+    .line 237
     invoke-virtual {v8}, Ljava/lang/Thread;->start()V
 
-    .line 225
+    .line 238
     sget-object v6, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
 
     invoke-virtual {v7, v0, v1, v6}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
 
     move-result v6
 
-    .line 226
+    .line 239
     invoke-static {v4, v2}, Ljava/lang/String;->join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v7
@@ -1027,18 +1080,18 @@
 
     invoke-static {v5, v0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 227
+    .line 240
     aget-object v0, v15, v8
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object v0
 
-    .line 228
+    .line 241
     :catchall_0
     move-exception v0
 
-    .line 229
+    .line 242
     invoke-static {v4, v2}, Ljava/lang/String;->join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v1
@@ -1069,18 +1122,19 @@
 
     invoke-static {v5, v0}, Lcom/veil/rear/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 230
+    .line 243
     const/4 v1, 0x0
 
     return-object v1
 .end method
 
-.method static varargs helperLines(Landroid/content/Context;Ljava/util/function/Consumer;[Ljava/lang/String;)V
-    .locals 3
+.method static varargs helperLines(Landroid/content/Context;Ljava/lang/String;Ljava/util/function/Consumer;[Ljava/lang/String;)V
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Landroid/content/Context;",
+            "Ljava/lang/String;",
             "Ljava/util/function/Consumer<",
             "Ljava/lang/String;",
             ">;[",
@@ -1089,19 +1143,19 @@
         }
     .end annotation
 
-    .line 192
+    .line 194
     :try_start_0
     sget-object v0, Lcom/veil/rear/Shizuku;->LINES:Ljava/lang/Object;
 
     monitor-enter v0
     :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_7
+    .catchall {:try_start_0 .. :try_end_0} :catchall_9
 
-    .line 194
+    .line 196
     :try_start_1
     sget-object v1, Lcom/veil/rear/Shizuku;->lines:Lmoe/shizuku/server/IRemoteProcess;
     :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_6
+    .catchall {:try_start_1 .. :try_end_1} :catchall_8
 
     if-eqz v1, :cond_0
 
@@ -1117,146 +1171,222 @@
     :catchall_0
     move-exception v1
 
-    .line 195
+    .line 197
     :cond_0
     :goto_0
     :try_start_3
     sget-object v1, Lcom/veil/rear/Shizuku;->service:Lmoe/shizuku/server/IShizukuService;
 
-    invoke-static {p0, p2}, Lcom/veil/rear/Shizuku;->helperCommand(Landroid/content/Context;[Ljava/lang/String;)[Ljava/lang/String;
+    invoke-static {p0, p3}, Lcom/veil/rear/Shizuku;->helperCommand(Landroid/content/Context;[Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p0
 
-    const/4 p2, 0x0
+    const/4 p3, 0x0
 
-    invoke-interface {v1, p0, p2, p2}, Lmoe/shizuku/server/IShizukuService;->newProcess([Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Lmoe/shizuku/server/IRemoteProcess;
+    invoke-interface {v1, p0, p3, p3}, Lmoe/shizuku/server/IShizukuService;->newProcess([Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Lmoe/shizuku/server/IRemoteProcess;
 
     move-result-object p0
 
     sput-object p0, Lcom/veil/rear/Shizuku;->lines:Lmoe/shizuku/server/IRemoteProcess;
 
-    .line 196
+    .line 198
     monitor-exit v0
     :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_6
-
-    .line 197
-    :try_start_4
-    new-instance p2, Ljava/io/BufferedReader;
-
-    new-instance v0, Ljava/io/InputStreamReader;
-
-    new-instance v1, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;
-
-    .line 198
-    invoke-interface {p0}, Lmoe/shizuku/server/IRemoteProcess;->getInputStream()Landroid/os/ParcelFileDescriptor;
-
-    move-result-object v2
-
-    invoke-direct {v1, v2}, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;-><init>(Landroid/os/ParcelFileDescriptor;)V
-
-    sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
-
-    invoke-direct {v0, v1, v2}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
-
-    invoke-direct {p2, v0}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_4
+    .catchall {:try_start_3 .. :try_end_3} :catchall_8
 
     .line 199
-    :goto_1
-    :try_start_5
-    invoke-virtual {p2}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+    if-eqz p1, :cond_1
+
+    :try_start_4
+    new-instance p3, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;
+
+    invoke-interface {p0}, Lmoe/shizuku/server/IRemoteProcess;->getOutputStream()Landroid/os/ParcelFileDescriptor;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
-
-    invoke-interface {p1, v0}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
-
-    goto :goto_1
+    invoke-direct {p3, v0}, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;-><init>(Landroid/os/ParcelFileDescriptor;)V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_9
 
     .line 200
-    :cond_1
-    :try_start_6
-    invoke-virtual {p2}, Ljava/io/BufferedReader;->close()V
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_4
+    :try_start_5
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    :try_start_7
-    invoke-interface {p0}, Lmoe/shizuku/server/IRemoteProcess;->destroy()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_1
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v0, "\n"
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object p1
+
+    invoke-virtual {p3, p1}, Ljava/io/OutputStream;->write([B)V
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_1
+
+    .line 201
+    :try_start_6
+    invoke-virtual {p3}, Ljava/io/OutputStream;->close()V
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_9
 
     goto :goto_2
 
+    .line 199
     :catchall_1
     move-exception p0
 
-    .line 201
-    :goto_2
-    goto :goto_5
+    :try_start_7
+    invoke-virtual {p3}, Ljava/io/OutputStream;->close()V
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_2
 
-    .line 197
+    goto :goto_1
+
     :catchall_2
     move-exception p1
 
     :try_start_8
-    invoke-virtual {p2}, Ljava/io/BufferedReader;->close()V
+    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_1
+    throw p0
     :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_3
+    .catchall {:try_start_8 .. :try_end_8} :catchall_9
+
+    .line 202
+    :cond_1
+    :goto_2
+    :try_start_9
+    new-instance p1, Ljava/io/BufferedReader;
+
+    new-instance p3, Ljava/io/InputStreamReader;
+
+    new-instance v0, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;
+
+    .line 203
+    invoke-interface {p0}, Lmoe/shizuku/server/IRemoteProcess;->getInputStream()Landroid/os/ParcelFileDescriptor;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;-><init>(Landroid/os/ParcelFileDescriptor;)V
+
+    sget-object v1, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-direct {p3, v0, v1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+
+    invoke-direct {p1, p3}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_6
+
+    .line 204
+    :goto_3
+    :try_start_a
+    invoke-virtual {p1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+
+    move-result-object p3
+
+    if-eqz p3, :cond_2
+
+    invoke-interface {p2, p3}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_4
 
     goto :goto_3
 
-    :catchall_3
-    move-exception p2
+    .line 205
+    :cond_2
+    :try_start_b
+    invoke-virtual {p1}, Ljava/io/BufferedReader;->close()V
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_6
 
-    :try_start_9
-    invoke-virtual {p1, p2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
-
-    :goto_3
-    throw p1
-    :try_end_9
-    .catchall {:try_start_9 .. :try_end_9} :catchall_4
-
-    .line 200
-    :catchall_4
-    move-exception p1
-
-    :try_start_a
+    :try_start_c
     invoke-interface {p0}, Lmoe/shizuku/server/IRemoteProcess;->destroy()V
-    :try_end_a
-    .catchall {:try_start_a .. :try_end_a} :catchall_5
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_3
 
     goto :goto_4
 
-    :catchall_5
+    :catchall_3
     move-exception p0
 
+    .line 206
     :goto_4
-    :try_start_b
-    throw p1
-    :try_end_b
-    .catchall {:try_start_b .. :try_end_b} :catchall_7
+    goto :goto_7
 
-    .line 196
-    :catchall_6
-    move-exception p0
-
-    :try_start_c
-    monitor-exit v0
-    :try_end_c
-    .catchall {:try_start_c .. :try_end_c} :catchall_6
+    .line 202
+    :catchall_4
+    move-exception p2
 
     :try_start_d
-    throw p0
+    invoke-virtual {p1}, Ljava/io/BufferedReader;->close()V
     :try_end_d
-    .catchall {:try_start_d .. :try_end_d} :catchall_7
+    .catchall {:try_start_d .. :try_end_d} :catchall_5
 
-    .line 201
+    goto :goto_5
+
+    :catchall_5
+    move-exception p1
+
+    :try_start_e
+    invoke-virtual {p2, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_5
+    throw p2
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_6
+
+    .line 205
+    :catchall_6
+    move-exception p1
+
+    :try_start_f
+    invoke-interface {p0}, Lmoe/shizuku/server/IRemoteProcess;->destroy()V
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_7
+
+    goto :goto_6
+
     :catchall_7
+    move-exception p0
+
+    :goto_6
+    :try_start_10
+    throw p1
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_9
+
+    .line 198
+    :catchall_8
+    move-exception p0
+
+    :try_start_11
+    monitor-exit v0
+    :try_end_11
+    .catchall {:try_start_11 .. :try_end_11} :catchall_8
+
+    :try_start_12
+    throw p0
+    :try_end_12
+    .catchall {:try_start_12 .. :try_end_12} :catchall_9
+
+    .line 206
+    :catchall_9
     move-exception p0
 
     const-string p1, "Veil"
@@ -1265,8 +1395,30 @@
 
     invoke-static {p1, p2, p0}, Lcom/veil/rear/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 202
-    :goto_5
+    .line 207
+    :goto_7
+    return-void
+.end method
+
+.method static varargs helperLines(Landroid/content/Context;Ljava/util/function/Consumer;[Ljava/lang/String;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/content/Context;",
+            "Ljava/util/function/Consumer<",
+            "Ljava/lang/String;",
+            ">;[",
+            "Ljava/lang/String;",
+            ")V"
+        }
+    .end annotation
+
+    .line 189
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0, p1, p2}, Lcom/veil/rear/Shizuku;->helperLines(Landroid/content/Context;Ljava/lang/String;Ljava/util/function/Consumer;[Ljava/lang/String;)V
+
     return-void
 .end method
 
@@ -1326,7 +1478,7 @@
 
     monitor-enter v0
 
-    .line 264
+    .line 279
     const/4 v1, 0x0
 
     :try_start_0
@@ -1375,7 +1527,7 @@
 .method static synthetic lambda$helperLine$2(Ljava/io/BufferedReader;[Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/CountDownLatch;Lmoe/shizuku/server/IRemoteProcess;)V
     .locals 3
 
-    .line 217
+    .line 230
     nop
 
     :cond_0
@@ -1387,7 +1539,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 218
+    .line 231
     const/4 v1, 0x0
 
     aget-object v2, p1, v1
@@ -1408,17 +1560,17 @@
 
     goto :goto_0
 
-    .line 219
+    .line 232
     :catchall_0
     move-exception p0
 
     :cond_1
     nop
 
-    .line 220
+    .line 233
     invoke-virtual {p3}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
-    .line 221
+    .line 234
     :try_start_1
     invoke-interface {p4}, Lmoe/shizuku/server/IRemoteProcess;->waitFor()I
 
@@ -1431,7 +1583,7 @@
     :catchall_1
     move-exception p0
 
-    .line 222
+    .line 235
     :goto_1
     return-void
 .end method
@@ -1460,7 +1612,7 @@
 .method static synthetic lambda$startKeepAlive$3(Lmoe/shizuku/server/IRemoteProcess;)V
     .locals 5
 
-    .line 243
+    .line 258
     const-string v0, "VeilGuard"
 
     :try_start_0
@@ -1470,7 +1622,7 @@
 
     new-instance v3, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;
 
-    .line 244
+    .line 259
     invoke-interface {p0}, Lmoe/shizuku/server/IRemoteProcess;->getInputStream()Landroid/os/ParcelFileDescriptor;
 
     move-result-object v4
@@ -1485,7 +1637,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 245
+    .line 260
     :cond_0
     :goto_0
     :try_start_1
@@ -1495,10 +1647,10 @@
 
     if-eqz v2, :cond_1
 
-    .line 246
+    .line 261
     invoke-static {v0, v2}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 247
+    .line 262
     sget-object v3, Lcom/veil/rear/Shizuku;->keepAlive:Lmoe/shizuku/server/IRemoteProcess;
 
     if-ne v3, p0, :cond_0
@@ -1517,7 +1669,7 @@
 
     goto :goto_0
 
-    .line 249
+    .line 264
     :cond_1
     :try_start_2
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
@@ -1526,7 +1678,7 @@
 
     goto :goto_2
 
-    .line 243
+    .line 258
     :catchall_0
     move-exception v2
 
@@ -1548,11 +1700,11 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_2
 
-    .line 249
+    .line 264
     :catchall_2
     move-exception v1
 
-    .line 250
+    .line 265
     :goto_2
     sget-object v1, Lcom/veil/rear/Shizuku;->keepAlive:Lmoe/shizuku/server/IRemoteProcess;
 
@@ -1568,7 +1720,7 @@
     :goto_3
     invoke-static {v0, p0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 251
+    .line 266
     return-void
 .end method
 
@@ -1843,14 +1995,14 @@
 .method private static readAll(Landroid/os/ParcelFileDescriptor;)Ljava/lang/String;
     .locals 5
 
-    .line 287
+    .line 302
     const-string v0, ""
 
     if-nez p0, :cond_0
 
     return-object v0
 
-    .line 288
+    .line 303
     :cond_0
     :try_start_0
     new-instance v1, Landroid/os/ParcelFileDescriptor$AutoCloseInputStream;
@@ -1859,18 +2011,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 289
+    .line 304
     :try_start_1
     new-instance p0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {p0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 290
+    .line 305
     const/16 v2, 0x1000
 
     new-array v2, v2, [B
 
-    .line 291
+    .line 306
     :goto_0
     invoke-virtual {v1, v2}, Ljava/io/InputStream;->read([B)I
 
@@ -1884,7 +2036,7 @@
 
     goto :goto_0
 
-    .line 292
+    .line 307
     :cond_1
     sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
@@ -1898,16 +2050,16 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 293
+    .line 308
     :try_start_2
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 292
+    .line 307
     return-object p0
 
-    .line 288
+    .line 303
     :catchall_0
     move-exception p0
 
@@ -1929,11 +2081,11 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_2
 
-    .line 293
+    .line 308
     :catchall_2
     move-exception p0
 
-    .line 294
+    .line 309
     return-object v0
 .end method
 
@@ -2061,44 +2213,63 @@
     return-object p0
 .end method
 
-.method static declared-synchronized startKeepAlive(Landroid/content/Context;IZ)V
-    .locals 4
+.method static startKeepAlive(Landroid/content/Context;IZ)V
+    .locals 1
+
+    .line 249
+    const/4 v0, 0x1
+
+    invoke-static {p0, p1, p2, v0}, Lcom/veil/rear/Shizuku;->startKeepAlive(Landroid/content/Context;IZZ)V
+
+    return-void
+.end method
+
+.method static declared-synchronized startKeepAlive(Landroid/content/Context;IZZ)V
+    .locals 3
 
     const-class v0, Lcom/veil/rear/Shizuku;
 
     monitor-enter v0
 
-    .line 237
+    .line 252
     :try_start_0
     invoke-static {}, Lcom/veil/rear/Shizuku;->stopKeepAlive()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 239
+    .line 254
     :try_start_1
     sget-object v1, Lcom/veil/rear/Shizuku;->service:Lmoe/shizuku/server/IShizukuService;
 
     const-string v2, "guard"
 
+    if-eqz p3, :cond_0
+
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
-    move-result-object v3
-
-    invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
-
-    move-result-object p1
-
-    if-eqz p2, :cond_0
-
-    const-string p2, "1"
+    move-result-object p3
 
     goto :goto_0
 
     :cond_0
-    const-string p2, "0"
+    const-string p3, "-"
 
     :goto_0
-    filled-new-array {v2, v3, p1, p2}, [Ljava/lang/String;
+    invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    if-eqz p2, :cond_1
+
+    const-string p2, "1"
+
+    goto :goto_1
+
+    :cond_1
+    const-string p2, "0"
+
+    :goto_1
+    filled-new-array {v2, p3, p1, p2}, [Ljava/lang/String;
 
     move-result-object p1
 
@@ -2112,10 +2283,10 @@
 
     move-result-object p0
 
-    .line 240
+    .line 255
     sput-object p0, Lcom/veil/rear/Shizuku;->keepAlive:Lmoe/shizuku/server/IRemoteProcess;
 
-    .line 241
+    .line 256
     new-instance p1, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;
 
     invoke-interface {p0}, Lmoe/shizuku/server/IRemoteProcess;->getOutputStream()Landroid/os/ParcelFileDescriptor;
@@ -2126,30 +2297,30 @@
 
     sput-object p1, Lcom/veil/rear/Shizuku;->keepAliveIn:Ljava/io/OutputStream;
 
-    .line 242
+    .line 257
     new-instance p1, Ljava/lang/Thread;
 
-    new-instance p2, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda0;
+    new-instance p2, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;
 
-    invoke-direct {p2, p0}, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda0;-><init>(Lmoe/shizuku/server/IRemoteProcess;)V
+    invoke-direct {p2, p0}, Lcom/veil/rear/Shizuku$$ExternalSyntheticLambda1;-><init>(Lmoe/shizuku/server/IRemoteProcess;)V
 
     const-string p0, "guard-out"
 
     invoke-direct {p1, p2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 252
+    .line 267
     const/4 p0, 0x1
 
     invoke-virtual {p1, p0}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 253
+    .line 268
     invoke-virtual {p1}, Ljava/lang/Thread;->start()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    goto :goto_1
+    goto :goto_2
 
-    .line 254
+    .line 269
     :catchall_0
     move-exception p0
 
@@ -2162,15 +2333,15 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    :goto_1
+    :goto_2
     nop
 
-    .line 255
+    .line 270
     monitor-exit v0
 
     return-void
 
-    .line 236
+    .line 251
     :catchall_1
     move-exception p0
 
@@ -2186,18 +2357,18 @@
 
     monitor-enter v0
 
-    .line 268
+    .line 283
     :try_start_0
     sget-object v1, Lcom/veil/rear/Shizuku;->keepAlive:Lmoe/shizuku/server/IRemoteProcess;
 
-    .line 269
+    .line 284
     const/4 v2, 0x0
 
     sput-object v2, Lcom/veil/rear/Shizuku;->keepAlive:Lmoe/shizuku/server/IRemoteProcess;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 270
+    .line 285
     :try_start_1
     sget-object v3, Lcom/veil/rear/Shizuku;->keepAliveIn:Ljava/io/OutputStream;
 
@@ -2214,7 +2385,7 @@
     :catchall_0
     move-exception v3
 
-    .line 271
+    .line 286
     :cond_0
     :goto_0
     :try_start_2
@@ -2222,7 +2393,7 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 272
+    .line 287
     if-eqz v1, :cond_1
 
     :try_start_3
@@ -2235,14 +2406,14 @@
     :catchall_1
     move-exception v1
 
-    .line 273
+    .line 288
     :cond_1
     :goto_1
     monitor-exit v0
 
     return-void
 
-    .line 267
+    .line 282
     :catchall_2
     move-exception v1
 

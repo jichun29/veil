@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.veil.app" platformBuildVersionCode="35" platformBuildVersionName="15">
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.veil.app" platformBuildVersionCode="35" platformBuildVersionName="15">
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <queries>
@@ -11,24 +12,17 @@
         </intent>
         <package android:name="moe.shizuku.privileged.api"/>
         <package android:name="com.lynkco.customer"/>
-        <package android:name="com.xiaopeng.mycarinfo"/>
-        <package android:name="com.xiaopeng.common"/>
-        <package android:name="com.xiaopeng.carcontroller"/>
-        <package android:name="com.xiaopeng.appstore"/>
     </queries>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.BIND_APPWIDGET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
-    <application android:allowBackup="false" android:icon="@mipmap/veil_launcher" android:label="光幕" android:name="com.veil.rear.VeilApp" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.NoActionBar">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:allowBackup="false" android:icon="@mipmap/veil_launcher" android:label="Veil" android:name="com.veil.rear.VeilApp" android:theme="@android:style/Theme.Material.NoActionBar">
         <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
-        <activity android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:excludeFromRecents="true" android:exported="true" android:name="com.veil.rear.Screen" android:taskAffinity="com.veil.app.screen" android:theme="@style/RearScreen"/>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.veil.rear.KeepAlive">
-            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Keeps the app cast on the rear screen running"/>
-        </service>
+        <activity android:configChanges="keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density" android:excludeFromRecents="true" android:exported="true" android:name="com.veil.rear.Screen" android:taskAffinity="com.veil.app.screen" android:theme="@style/RearScreen"/>
+        <receiver android:exported="false" android:name="com.veil.rear.StockCardTap"/>
+        <service android:exported="false" android:name="com.veil.rear.KeepAlive"/>
         <provider android:authorities="com.veil.app.shizuku" android:exported="true" android:name="com.veil.rear.ShizukuProvider" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
-        <provider android:name="com.veil.rear.VeilLogProvider" android:authorities="com.veil.app.logfiles" android:exported="false" android:grantUriPermissions="true"/>
         <activity android:exported="true" android:launchMode="singleTask" android:name="com.veil.rear.Panel" android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

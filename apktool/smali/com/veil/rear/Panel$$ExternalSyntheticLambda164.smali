@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLongClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final onLongClick(Landroid/view/View;)Z
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda164;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildHome$10$com-veil-rear-Panel(Landroid/view/View;)Z
+    invoke-static {v0}, Lcom/veil/rear/Panel;->$r8$lambda$JZWGNheM0TvxU5Eak7CYHOD6XW0(Lcom/veil/rear/Panel;)V
 
-    move-result p1
-
-    return p1
+    return-void
 .end method

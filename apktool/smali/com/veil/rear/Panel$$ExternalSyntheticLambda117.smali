@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda117;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-static {v0}, Lcom/veil/rear/Panel;->$r8$lambda$JZWGNheM0TvxU5Eak7CYHOD6XW0(Lcom/veil/rear/Panel;)V
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->pinShortcut()V
 
     return-void
 .end method

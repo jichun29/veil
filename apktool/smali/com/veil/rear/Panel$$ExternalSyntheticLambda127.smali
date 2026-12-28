@@ -30,9 +30,9 @@
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda127;->f$0:Lcom/veil/rear/Panel;
 
-    check-cast p1, Ljava/lang/String;
+    check-cast p1, Ljava/lang/Boolean;
 
-    invoke-static {v0, p1}, Lcom/veil/rear/Panel;->$r8$lambda$k3cycQxaFw3xooOLTc6PLIfTkyk(Lcom/veil/rear/Panel;Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildMakerCard$71$com-veil-rear-Panel(Ljava/lang/Boolean;)V
 
     return-void
 .end method

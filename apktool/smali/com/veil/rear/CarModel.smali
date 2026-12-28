@@ -124,7 +124,7 @@
 .method private constructor <init>(Ljava/io/File;)V
     .locals 2
 
-    .line 132
+    .line 144
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 59
@@ -138,44 +138,44 @@
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->main:Landroid/os/Handler;
 
-    .line 142
+    .line 154
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_DISPLAY:Landroid/opengl/EGLDisplay;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
-    .line 143
+    .line 155
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->context:Landroid/opengl/EGLContext;
 
-    .line 144
+    .line 156
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->surface:Landroid/opengl/EGLSurface;
 
-    .line 133
+    .line 145
     iput-object p1, p0, Lcom/veil/rear/CarModel;->file:Ljava/io/File;
 
-    .line 134
+    .line 146
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/veil/rear/CarModel;->shown:Ljava/util/function/Consumer;
 
-    .line 135
+    .line 147
     iput-object p1, p0, Lcom/veil/rear/CarModel;->failed:Ljava/util/function/Consumer;
 
-    .line 136
+    .line 148
     iput-object p1, p0, Lcom/veil/rear/CarModel;->thread:Landroid/os/HandlerThread;
 
-    .line 137
+    .line 149
     iput-object p1, p0, Lcom/veil/rear/CarModel;->gl:Landroid/os/Handler;
 
-    .line 138
+    .line 150
     const-string p1, ""
 
     iput-object p1, p0, Lcom/veil/rear/CarModel;->key:Ljava/lang/String;
 
-    .line 139
+    .line 151
     return-void
 .end method
 
@@ -208,17 +208,17 @@
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->main:Landroid/os/Handler;
 
-    .line 142
+    .line 154
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_DISPLAY:Landroid/opengl/EGLDisplay;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
-    .line 143
+    .line 155
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->context:Landroid/opengl/EGLContext;
 
-    .line 144
+    .line 156
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->surface:Landroid/opengl/EGLSurface;
@@ -272,10 +272,107 @@
     return-void
 .end method
 
+.method static around(Ljava/io/File;Lcom/veil/rear/CarModel$Look;I)[Landroid/graphics/Bitmap;
+    .locals 9
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .line 134
+    new-instance v0, Lcom/veil/rear/CarModel;
+
+    invoke-direct {v0, p0}, Lcom/veil/rear/CarModel;-><init>(Ljava/io/File;)V
+
+    .line 136
+    :try_start_0
+    new-array p0, p2, [Landroid/graphics/Bitmap;
+
+    .line 137
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, p2, :cond_1
+
+    .line 138
+    new-instance v8, Lcom/veil/rear/CarModel$Look;
+
+    iget v2, p1, Lcom/veil/rear/CarModel$Look;->yaw:F
+
+    const/high16 v3, 0x43b40000    # 360.0f
+
+    int-to-float v4, v1
+
+    mul-float/2addr v4, v3
+
+    int-to-float v3, p2
+
+    div-float/2addr v4, v3
+
+    add-float v3, v2, v4
+
+    iget v4, p1, Lcom/veil/rear/CarModel$Look;->pitch:F
+
+    iget v5, p1, Lcom/veil/rear/CarModel$Look;->tip:I
+
+    iget-boolean v6, p1, Lcom/veil/rear/CarModel$Look;->dark:Z
+
+    iget-boolean v7, p1, Lcom/veil/rear/CarModel$Look;->green:Z
+
+    move-object v2, v8
+
+    invoke-direct/range {v2 .. v7}, Lcom/veil/rear/CarModel$Look;-><init>(FFIZZ)V
+
+    invoke-direct {v0, v8}, Lcom/veil/rear/CarModel;->draw(Lcom/veil/rear/CarModel$Look;)Lcom/veil/rear/CarModel$Shot;
+
+    move-result-object v2
+
+    .line 139
+    iget-boolean v3, p1, Lcom/veil/rear/CarModel$Look;->dark:Z
+
+    if-eqz v3, :cond_0
+
+    iget-object v2, v2, Lcom/veil/rear/CarModel$Shot;->dark:Landroid/graphics/Bitmap;
+
+    goto :goto_1
+
+    :cond_0
+    iget-object v2, v2, Lcom/veil/rear/CarModel$Shot;->lit:Landroid/graphics/Bitmap;
+
+    :goto_1
+    aput-object v2, p0, v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 137
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    .line 141
+    :cond_1
+    nop
+
+    .line 142
+    invoke-direct {v0}, Lcom/veil/rear/CarModel;->release()V
+
+    .line 141
+    return-object p0
+
+    .line 142
+    :catchall_0
+    move-exception p0
+
+    invoke-direct {v0}, Lcom/veil/rear/CarModel;->release()V
+
+    throw p0
+.end method
+
 .method private at(Ljava/lang/String;)I
     .locals 1
 
-    .line 404
+    .line 416
     iget v0, p0, Lcom/veil/rear/CarModel;->program:I
 
     invoke-static {v0, p1}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
@@ -288,7 +385,7 @@
 .method private bind(II)I
     .locals 2
 
-    .line 419
+    .line 431
     const/4 v0, 0x0
 
     if-ltz p2, :cond_0
@@ -308,7 +405,7 @@
     :cond_0
     move p2, v0
 
-    .line 420
+    .line 432
     :goto_0
     const v1, 0x84c0
 
@@ -316,12 +413,12 @@
 
     invoke-static {p1}, Landroid/opengl/GLES30;->glActiveTexture(I)V
 
-    .line 421
+    .line 433
     const/16 p1, 0xde1
 
     invoke-static {p1, p2}, Landroid/opengl/GLES30;->glBindTexture(II)V
 
-    .line 422
+    .line 434
     if-nez p2, :cond_1
 
     goto :goto_1
@@ -341,23 +438,23 @@
         }
     .end annotation
 
-    .line 426
+    .line 438
     invoke-static {}, Landroid/opengl/GLES30;->glGetError()I
 
     move-result v0
 
-    .line 427
+    .line 439
     const/16 v1, 0x505
 
     if-eq v0, v1, :cond_1
 
-    .line 428
+    .line 440
     if-nez v0, :cond_0
 
-    .line 429
+    .line 441
     return-void
 
-    .line 428
+    .line 440
     :cond_0
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -391,7 +488,7 @@
 
     throw v1
 
-    .line 427
+    .line 439
     :cond_1
     new-instance p0, Ljava/io/IOException;
 
@@ -405,7 +502,7 @@
 .method private static depth([F[F)F
     .locals 4
 
-    .line 402
+    .line 414
     const/4 v0, 0x2
 
     aget v1, p0, v0
@@ -455,7 +552,7 @@
         }
     .end annotation
 
-    .line 151
+    .line 163
     move-object/from16 v0, p0
 
     move-object/from16 v2, p1
@@ -464,7 +561,7 @@
 
     move-result-wide v7
 
-    .line 152
+    .line 164
     iget-object v1, v0, Lcom/veil/rear/CarModel;->model:Lcom/veil/rear/GlbModel;
 
     const/4 v3, 0x1
@@ -480,13 +577,13 @@
     :cond_0
     move v9, v4
 
-    .line 153
+    .line 165
     :goto_0
     if-eqz v9, :cond_1
 
     invoke-direct/range {p0 .. p0}, Lcom/veil/rear/CarModel;->load()V
 
-    .line 154
+    .line 166
     :cond_1
     iget-object v1, v0, Lcom/veil/rear/CarModel;->model:Lcom/veil/rear/GlbModel;
 
@@ -496,27 +593,27 @@
 
     move-result-object v1
 
-    .line 155
+    .line 167
     nop
 
-    .line 156
+    .line 168
     iget-boolean v5, v2, Lcom/veil/rear/CarModel$Look;->dark:Z
 
     const/4 v6, 0x2
 
     if-eqz v5, :cond_3
 
-    .line 158
+    .line 170
     invoke-direct {v0, v2, v1, v4}, Lcom/veil/rear/CarModel;->picture(Lcom/veil/rear/CarModel$Look;[FZ)Landroid/graphics/Bitmap;
 
     move-result-object v5
 
-    .line 159
+    .line 171
     invoke-static {v5}, Lcom/veil/rear/StaticView;->solid(Landroid/graphics/Bitmap;)[I
 
     move-result-object v11
 
-    .line 160
+    .line 172
     const/16 v12, 0x1b8
 
     sget-object v13, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
@@ -527,10 +624,10 @@
 
     move-result-object v12
 
-    .line 161
+    .line 173
     invoke-virtual {v12, v4}, Landroid/graphics/Bitmap;->setDensity(I)V
 
-    .line 162
+    .line 174
     if-eqz v11, :cond_2
 
     new-instance v13, Landroid/graphics/Canvas;
@@ -555,7 +652,7 @@
 
     sub-int v10, v16, v17
 
-    .line 163
+    .line 175
     invoke-static {v5, v14, v15, v6, v10}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;
 
     move-result-object v5
@@ -574,22 +671,22 @@
 
     int-to-float v10, v10
 
-    .line 162
+    .line 174
     const/4 v11, 0x0
 
     invoke-virtual {v13, v5, v6, v10, v11}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    .line 165
+    .line 177
     :cond_2
     move-object v11, v12
 
     goto :goto_1
 
-    .line 156
+    .line 168
     :cond_3
     const/4 v11, 0x0
 
-    .line 165
+    .line 177
     :goto_1
     iget v5, v2, Lcom/veil/rear/CarModel$Look;->pitch:F
 
@@ -607,7 +704,7 @@
 
     move-result-wide v12
 
-    .line 166
+    .line 178
     const/4 v10, 0x2
 
     aget v10, v1, v10
@@ -640,7 +737,7 @@
 
     add-double/2addr v14, v3
 
-    .line 167
+    .line 179
     new-instance v12, Lcom/veil/rear/CarModel$Shot;
 
     const/4 v3, 0x1
@@ -659,7 +756,7 @@
 
     float-to-double v1, v1
 
-    .line 168
+    .line 180
     invoke-static {v5, v6}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v16
@@ -700,7 +797,7 @@
 
     invoke-direct/range {v1 .. v6}, Lcom/veil/rear/CarModel$Shot;-><init>(Lcom/veil/rear/CarModel$Look;Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;FF)V
 
-    .line 169
+    .line 181
     const-string v1, " ms"
 
     const-string v2, "VeilModel"
@@ -727,7 +824,7 @@
 
     move-result v0
 
-    .line 170
+    .line 182
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v6
@@ -786,12 +883,12 @@
 
     move-result-object v0
 
-    .line 169
+    .line 181
     invoke-static {v2, v0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_2
 
-    .line 171
+    .line 183
     :cond_4
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -835,7 +932,7 @@
 
     invoke-static {v2, v0}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 172
+    .line 184
     :cond_5
     :goto_2
     return-object v12
@@ -844,10 +941,10 @@
 .method private draw(Lcom/veil/rear/GlbModel$Part;)V
     .locals 10
 
-    .line 407
+    .line 419
     iget-object v0, p1, Lcom/veil/rear/GlbModel$Part;->material:Lcom/veil/rear/GlbModel$Material;
 
-    .line 408
+    .line 420
     iget-boolean v1, v0, Lcom/veil/rear/GlbModel$Material;->twoSided:Z
 
     const/16 v2, 0xb44
@@ -861,7 +958,7 @@
     :cond_0
     invoke-static {v2}, Landroid/opengl/GLES30;->glEnable(I)V
 
-    .line 409
+    .line 421
     :goto_0
     const-string v1, "base"
 
@@ -877,7 +974,7 @@
 
     invoke-static {v1, v3, v2, v4}, Landroid/opengl/GLES30;->glUniform4fv(II[FI)V
 
-    .line 410
+    .line 422
     const-string v1, "glow"
 
     invoke-direct {p0, v1}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -888,7 +985,7 @@
 
     invoke-static {v1, v3, v2, v4}, Landroid/opengl/GLES30;->glUniform3fv(II[FI)V
 
-    .line 411
+    .line 423
     const-string v1, "surface"
 
     invoke-direct {p0, v1}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -919,7 +1016,7 @@
     :goto_1
     invoke-static {v1, v2, v5, v6, v7}, Landroid/opengl/GLES30;->glUniform4f(IFFFF)V
 
-    .line 412
+    .line 424
     const-string v1, "cutoff"
 
     invoke-direct {p0, v1}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -930,7 +1027,7 @@
 
     invoke-static {v1, v2}, Landroid/opengl/GLES30;->glUniform1f(IF)V
 
-    .line 413
+    .line 425
     const-string v1, "unlit"
 
     invoke-direct {p0, v1}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -949,7 +1046,7 @@
     :goto_2
     invoke-static {v1, v8}, Landroid/opengl/GLES30;->glUniform1f(IF)V
 
-    .line 414
+    .line 426
     const-string v1, "has"
 
     invoke-direct {p0, v1}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -978,7 +1075,7 @@
 
     invoke-static {v1, v2, v3, v0}, Landroid/opengl/GLES30;->glUniform3i(IIII)V
 
-    .line 415
+    .line 427
     iget v0, p1, Lcom/veil/rear/GlbModel$Part;->count:I
 
     iget p1, p1, Lcom/veil/rear/GlbModel$Part;->first:I
@@ -991,7 +1088,7 @@
 
     invoke-static {v1, v0, v2, p1}, Landroid/opengl/GLES30;->glDrawElements(IIII)V
 
-    .line 416
+    .line 428
     return-void
 .end method
 
@@ -1145,7 +1242,7 @@
 .method static synthetic lambda$picture$4([FLcom/veil/rear/GlbModel$Part;Lcom/veil/rear/GlbModel$Part;)I
     .locals 0
 
-    .line 384
+    .line 396
     iget-object p1, p1, Lcom/veil/rear/GlbModel$Part;->centre:[F
 
     invoke-static {p0, p1}, Lcom/veil/rear/CarModel;->depth([F[F)F
@@ -1182,27 +1279,27 @@
         }
     .end annotation
 
-    .line 177
+    .line 189
     iget-object v0, p0, Lcom/veil/rear/CarModel;->file:Ljava/io/File;
 
     invoke-static {v0}, Lcom/veil/rear/GlbModel;->read(Ljava/io/File;)Lcom/veil/rear/GlbModel;
 
     move-result-object v0
 
-    .line 178
+    .line 190
     invoke-direct {p0}, Lcom/veil/rear/CarModel;->start()V
 
-    .line 179
+    .line 191
     const/4 v1, 0x3
 
     new-array v2, v1, [I
 
-    .line 180
+    .line 192
     const/4 v3, 0x0
 
     invoke-static {v1, v2, v3}, Landroid/opengl/GLES30;->glGenBuffers(I[II)V
 
-    .line 181
+    .line 193
     const/4 v4, 0x2
 
     aget v5, v2, v4
@@ -1211,7 +1308,7 @@
 
     invoke-static {v6, v5}, Landroid/opengl/GLES30;->glBindBuffer(II)V
 
-    .line 182
+    .line 194
     const/16 v5, 0x20
 
     invoke-static {v5}, Ljava/nio/ByteBuffer;->allocateDirect(I)Ljava/nio/ByteBuffer;
@@ -1226,7 +1323,7 @@
 
     move-result-object v7
 
-    .line 183
+    .line 195
     invoke-virtual {v7}, Ljava/nio/ByteBuffer;->asFloatBuffer()Ljava/nio/FloatBuffer;
 
     move-result-object v8
@@ -1239,22 +1336,22 @@
 
     invoke-virtual {v8, v9}, Ljava/nio/FloatBuffer;->put([F)Ljava/nio/FloatBuffer;
 
-    .line 184
+    .line 196
     const v8, 0x88e4
 
     invoke-static {v6, v5, v7, v8}, Landroid/opengl/GLES30;->glBufferData(IILjava/nio/Buffer;I)V
 
-    .line 185
+    .line 197
     aget v4, v2, v4
 
     iput v4, p0, Lcom/veil/rear/CarModel;->quad:I
 
-    .line 186
+    .line 198
     aget v4, v2, v3
 
     invoke-static {v6, v4}, Landroid/opengl/GLES30;->glBindBuffer(II)V
 
-    .line 187
+    .line 199
     iget-object v4, v0, Lcom/veil/rear/GlbModel;->vertices:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->limit()I
@@ -1265,12 +1362,12 @@
 
     invoke-static {v6, v4, v5, v8}, Landroid/opengl/GLES30;->glBufferData(IILjava/nio/Buffer;I)V
 
-    .line 188
+    .line 200
     aget v4, v2, v3
 
     iput v4, p0, Lcom/veil/rear/CarModel;->vertexBuffer:I
 
-    .line 189
+    .line 201
     const/4 v4, 0x1
 
     aget v2, v2, v4
@@ -1279,7 +1376,7 @@
 
     invoke-static {v4, v2}, Landroid/opengl/GLES30;->glBindBuffer(II)V
 
-    .line 190
+    .line 202
     iget-object v2, v0, Lcom/veil/rear/GlbModel;->indices:Ljava/nio/IntBuffer;
 
     invoke-virtual {v2}, Ljava/nio/IntBuffer;->limit()I
@@ -1292,7 +1389,7 @@
 
     invoke-static {v4, v2, v5, v8}, Landroid/opengl/GLES30;->glBufferData(IILjava/nio/Buffer;I)V
 
-    .line 191
+    .line 203
     iget-object v2, v0, Lcom/veil/rear/GlbModel;->indices:Ljava/nio/IntBuffer;
 
     invoke-virtual {v2}, Ljava/nio/IntBuffer;->limit()I
@@ -1303,18 +1400,18 @@
 
     iput v2, p0, Lcom/veil/rear/CarModel;->triangles:I
 
-    .line 193
+    .line 205
     const/4 v1, 0x0
 
     iput-object v1, v0, Lcom/veil/rear/GlbModel;->vertices:Ljava/nio/ByteBuffer;
 
-    .line 194
+    .line 206
     iput-object v1, v0, Lcom/veil/rear/GlbModel;->indices:Ljava/nio/IntBuffer;
 
-    .line 195
+    .line 207
     nop
 
-    .line 196
+    .line 208
     iget-object v2, v0, Lcom/veil/rear/GlbModel;->images:[Ljava/nio/ByteBuffer;
 
     array-length v4, v2
@@ -1337,7 +1434,7 @@
 
     goto :goto_0
 
-    .line 197
+    .line 209
     :cond_1
     iget-object v2, v0, Lcom/veil/rear/GlbModel;->images:[Ljava/nio/ByteBuffer;
 
@@ -1347,7 +1444,7 @@
 
     iput-object v2, p0, Lcom/veil/rear/CarModel;->textures:[I
 
-    .line 198
+    .line 210
     nop
 
     :goto_1
@@ -1357,7 +1454,7 @@
 
     if-ge v3, v2, :cond_4
 
-    .line 199
+    .line 211
     iget-object v2, v0, Lcom/veil/rear/GlbModel;->images:[Ljava/nio/ByteBuffer;
 
     aget-object v2, v2, v3
@@ -1388,27 +1485,27 @@
 
     aput v4, v2, v3
 
-    .line 200
+    .line 212
     :cond_3
     iget-object v2, v0, Lcom/veil/rear/GlbModel;->images:[Ljava/nio/ByteBuffer;
 
     aput-object v1, v2, v3
 
-    .line 198
+    .line 210
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1
 
-    .line 202
+    .line 214
     :cond_4
     const-string v1, "load"
 
     invoke-static {v1}, Lcom/veil/rear/CarModel;->check(Ljava/lang/String;)V
 
-    .line 203
+    .line 215
     iput-object v0, p0, Lcom/veil/rear/CarModel;->model:Lcom/veil/rear/GlbModel;
 
-    .line 204
+    .line 216
     return-void
 
     nop
@@ -1470,7 +1567,7 @@
         }
     .end annotation
 
-    .line 331
+    .line 343
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -1489,7 +1586,7 @@
 
     new-array v2, v2, [F
 
-    .line 332
+    .line 344
     iget v5, v1, Lcom/veil/rear/CarModel$Look;->yaw:F
 
     const/high16 v7, 0x3f800000    # 1.0f
@@ -1504,7 +1601,7 @@
 
     invoke-static/range {v3 .. v8}, Landroid/opengl/Matrix;->setRotateM([FIFFFF)V
 
-    .line 333
+    .line 345
     iget-object v3, v0, Lcom/veil/rear/CarModel;->model:Lcom/veil/rear/GlbModel;
 
     iget v4, v1, Lcom/veil/rear/CarModel$Look;->tip:I
@@ -1525,7 +1622,7 @@
 
     invoke-static/range {v3 .. v8}, Landroid/opengl/Matrix;->multiplyMM([FI[FI[FI)V
 
-    .line 334
+    .line 346
     iget v3, v1, Lcom/veil/rear/CarModel$Look;->pitch:F
 
     float-to-double v3, v3
@@ -1534,7 +1631,7 @@
 
     move-result-wide v3
 
-    .line 335
+    .line 347
     invoke-static {v3, v4}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v5
@@ -1571,7 +1668,7 @@
 
     aput v3, v7, v5
 
-    .line 336
+    .line 348
     aget v3, v7, v6
 
     aget v16, v7, v11
@@ -1622,10 +1719,10 @@
 
     invoke-static/range {v10 .. v20}, Landroid/opengl/Matrix;->setLookAtM([FIFFFFFFFFF)V
 
-    .line 337
+    .line 349
     nop
 
-    .line 339
+    .line 351
     const v21, -0x416b82a7
 
     const v23, 0x40a66666    # 5.2f
@@ -1644,7 +1741,7 @@
 
     invoke-static/range {v16 .. v23}, Landroid/opengl/Matrix;->frustumM([FIFFFFFF)V
 
-    .line 340
+    .line 352
     const/4 v10, 0x0
 
     const/4 v11, 0x0
@@ -1677,49 +1774,49 @@
 
     invoke-static/range {v3 .. v8}, Landroid/opengl/Matrix;->multiplyMM([FI[FI[FI)V
 
-    .line 342
+    .line 354
     const v3, 0x8d40
 
     iget v4, v0, Lcom/veil/rear/CarModel;->drawInto:I
 
     invoke-static {v3, v4}, Landroid/opengl/GLES30;->glBindFramebuffer(II)V
 
-    .line 343
+    .line 355
     const/16 v11, 0x2f8
 
     const/16 v8, 0x1b8
 
     invoke-static {v15, v15, v11, v8}, Landroid/opengl/GLES30;->glViewport(IIII)V
 
-    .line 344
+    .line 356
     invoke-static/range {v25 .. v25}, Landroid/opengl/GLES30;->glDepthMask(Z)V
 
-    .line 345
+    .line 357
     invoke-static {v14, v14, v14, v14}, Landroid/opengl/GLES30;->glClearColor(FFFF)V
 
-    .line 346
+    .line 358
     const/16 v3, 0x4100
 
     invoke-static {v3}, Landroid/opengl/GLES30;->glClear(I)V
 
-    .line 347
+    .line 359
     const/16 v3, 0xbe2
 
     invoke-static {v3}, Landroid/opengl/GLES30;->glEnable(I)V
 
-    .line 348
+    .line 360
     const/16 v3, 0x303
 
     move/from16 v7, v25
 
     invoke-static {v7, v3}, Landroid/opengl/GLES30;->glBlendFunc(II)V
 
-    .line 349
+    .line 361
     const/16 v3, 0x900
 
     invoke-static {v3}, Landroid/opengl/GLES30;->glFrontFace(I)V
 
-    .line 350
+    .line 362
     const v6, 0x8892
 
     const-string v5, "all"
@@ -1738,20 +1835,20 @@
 
     if-lez v1, :cond_1
 
-    .line 351
+    .line 363
     invoke-static/range {v17 .. v17}, Landroid/opengl/GLES30;->glDisable(I)V
 
-    .line 352
+    .line 364
     const/16 v1, 0xb44
 
     invoke-static {v1}, Landroid/opengl/GLES30;->glDisable(I)V
 
-    .line 353
+    .line 365
     iget v1, v0, Lcom/veil/rear/CarModel;->shadowProgram:I
 
     invoke-static {v1}, Landroid/opengl/GLES30;->glUseProgram(I)V
 
-    .line 354
+    .line 366
     const/4 v1, 0x0
 
     const/4 v14, 0x0
@@ -1780,7 +1877,7 @@
 
     invoke-static/range {v3 .. v8}, Landroid/opengl/Matrix;->multiplyMM([FI[FI[FI)V
 
-    .line 355
+    .line 367
     iget v3, v0, Lcom/veil/rear/CarModel;->shadowProgram:I
 
     invoke-static {v3, v11}, Landroid/opengl/GLES30;->glGetUniformLocation(ILjava/lang/String;)I
@@ -1789,7 +1886,7 @@
 
     invoke-static {v3, v1, v15, v2, v15}, Landroid/opengl/GLES30;->glUniformMatrix4fv(IIZ[FI)V
 
-    .line 356
+    .line 368
     iget v3, v0, Lcom/veil/rear/CarModel;->shadowProgram:I
 
     const-string v4, "ground"
@@ -1820,14 +1917,14 @@
 
     invoke-static {v3, v4, v5, v6}, Landroid/opengl/GLES30;->glUniform3f(IFFF)V
 
-    .line 357
+    .line 369
     iget v3, v0, Lcom/veil/rear/CarModel;->quad:I
 
     const v4, 0x8892
 
     invoke-static {v4, v3}, Landroid/opengl/GLES30;->glBindBuffer(II)V
 
-    .line 358
+    .line 370
     move v3, v1
 
     :goto_0
@@ -1841,11 +1938,11 @@
 
     goto :goto_0
 
-    .line 359
+    .line 371
     :cond_0
     invoke-static {v15}, Landroid/opengl/GLES30;->glEnableVertexAttribArray(I)V
 
-    .line 360
+    .line 372
     const/16 v24, 0x0
 
     const/16 v25, 0x0
@@ -1860,7 +1957,7 @@
 
     invoke-static/range {v20 .. v25}, Landroid/opengl/GLES30;->glVertexAttribPointer(IIIZII)V
 
-    .line 361
+    .line 373
     const/4 v3, 0x5
 
     const/4 v5, 0x4
@@ -1869,7 +1966,7 @@
 
     goto :goto_1
 
-    .line 350
+    .line 362
     :cond_1
     move v3, v4
 
@@ -1881,16 +1978,16 @@
 
     move v9, v8
 
-    .line 364
+    .line 376
     :goto_1
     invoke-static/range {v17 .. v17}, Landroid/opengl/GLES30;->glEnable(I)V
 
-    .line 365
+    .line 377
     iget v5, v0, Lcom/veil/rear/CarModel;->program:I
 
     invoke-static {v5}, Landroid/opengl/GLES30;->glUseProgram(I)V
 
-    .line 366
+    .line 378
     const-string v5, "place"
 
     invoke-direct {v0, v5}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -1899,7 +1996,7 @@
 
     invoke-static {v5, v1, v15, v13, v15}, Landroid/opengl/GLES30;->glUniformMatrix4fv(IIZ[FI)V
 
-    .line 367
+    .line 379
     invoke-direct {v0, v11}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
 
     move-result v5
@@ -1908,7 +2005,7 @@
 
     invoke-static {v5, v1, v15, v6, v15}, Landroid/opengl/GLES30;->glUniformMatrix4fv(IIZ[FI)V
 
-    .line 368
+    .line 380
     const-string v5, "turn"
 
     invoke-direct {v0, v5}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -1969,7 +2066,7 @@
 
     invoke-static {v5, v1, v15, v9, v15}, Landroid/opengl/GLES30;->glUniformMatrix3fv(IIZ[FI)V
 
-    .line 369
+    .line 381
     const-string v3, "eye"
 
     invoke-direct {v0, v3}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -1978,7 +2075,7 @@
 
     invoke-static {v3, v1, v10, v15}, Landroid/opengl/GLES30;->glUniform3fv(II[FI)V
 
-    .line 370
+    .line 382
     const-string v3, "baseMap"
 
     invoke-direct {v0, v3}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -1987,7 +2084,7 @@
 
     invoke-static {v3, v15}, Landroid/opengl/GLES30;->glUniform1i(II)V
 
-    .line 371
+    .line 383
     const-string v3, "surfaceMap"
 
     invoke-direct {v0, v3}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -1996,7 +2093,7 @@
 
     invoke-static {v3, v1}, Landroid/opengl/GLES30;->glUniform1i(II)V
 
-    .line 372
+    .line 384
     const-string v1, "glowMap"
 
     invoke-direct {v0, v1}, Lcom/veil/rear/CarModel;->at(Ljava/lang/String;)I
@@ -2005,12 +2102,12 @@
 
     invoke-static {v1, v12}, Landroid/opengl/GLES30;->glUniform1i(II)V
 
-    .line 373
+    .line 385
     iget v1, v0, Lcom/veil/rear/CarModel;->vertexBuffer:I
 
     invoke-static {v4, v1}, Landroid/opengl/GLES30;->glBindBuffer(II)V
 
-    .line 374
+    .line 386
     move v6, v15
 
     :goto_2
@@ -2024,7 +2121,7 @@
 
     goto :goto_2
 
-    .line 375
+    .line 387
     :cond_2
     const/16 v11, 0x1c
 
@@ -2040,7 +2137,7 @@
 
     invoke-static/range {v7 .. v12}, Landroid/opengl/GLES30;->glVertexAttribPointer(IIIZII)V
 
-    .line 376
+    .line 388
     const/16 v33, 0x1c
 
     const/16 v34, 0xc
@@ -2055,7 +2152,7 @@
 
     invoke-static/range {v29 .. v34}, Landroid/opengl/GLES30;->glVertexAttribPointer(IIIZII)V
 
-    .line 377
+    .line 389
     const/16 v7, 0x1c
 
     const/16 v8, 0x10
@@ -2070,7 +2167,7 @@
 
     invoke-static/range {v3 .. v8}, Landroid/opengl/GLES30;->glVertexAttribPointer(IIIZII)V
 
-    .line 378
+    .line 390
     const/16 v34, 0x18
 
     const/16 v29, 0x3
@@ -2081,12 +2178,12 @@
 
     invoke-static/range {v29 .. v34}, Landroid/opengl/GLES30;->glVertexAttribPointer(IIIZII)V
 
-    .line 380
+    .line 392
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 381
+    .line 393
     iget-object v3, v0, Lcom/veil/rear/CarModel;->model:Lcom/veil/rear/GlbModel;
 
     iget-object v3, v3, Lcom/veil/rear/GlbModel;->parts:Ljava/util/List;
@@ -2123,11 +2220,11 @@
 
     goto :goto_3
 
-    .line 382
+    .line 394
     :cond_4
     invoke-static {v15}, Landroid/opengl/GLES30;->glDepthMask(Z)V
 
-    .line 383
+    .line 395
     const/4 v6, 0x0
 
     const/4 v8, 0x0
@@ -2142,14 +2239,14 @@
 
     invoke-static/range {v3 .. v8}, Landroid/opengl/Matrix;->multiplyMM([FI[FI[FI)V
 
-    .line 384
+    .line 396
     new-instance v3, Lcom/veil/rear/CarModel$$ExternalSyntheticLambda2;
 
     invoke-direct {v3, v2}, Lcom/veil/rear/CarModel$$ExternalSyntheticLambda2;-><init>([F)V
 
     invoke-interface {v1, v3}, Ljava/util/List;->sort(Ljava/util/Comparator;)V
 
-    .line 385
+    .line 397
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -2171,7 +2268,7 @@
 
     goto :goto_4
 
-    .line 387
+    .line 399
     :cond_5
     iget v1, v0, Lcom/veil/rear/CarModel;->drawInto:I
 
@@ -2179,14 +2276,14 @@
 
     invoke-static {v2, v1}, Landroid/opengl/GLES30;->glBindFramebuffer(II)V
 
-    .line 388
+    .line 400
     const v1, 0x8ca9
 
     iget v3, v0, Lcom/veil/rear/CarModel;->readFrom:I
 
     invoke-static {v1, v3}, Landroid/opengl/GLES30;->glBindFramebuffer(II)V
 
-    .line 389
+    .line 401
     const/16 v12, 0x4000
 
     const/16 v13, 0x2600
@@ -2209,17 +2306,17 @@
 
     invoke-static/range {v4 .. v13}, Landroid/opengl/GLES30;->glBlitFramebuffer(IIIIIIIIII)V
 
-    .line 390
+    .line 402
     iget v1, v0, Lcom/veil/rear/CarModel;->readFrom:I
 
     invoke-static {v2, v1}, Landroid/opengl/GLES30;->glBindFramebuffer(II)V
 
-    .line 391
+    .line 403
     iget-object v1, v0, Lcom/veil/rear/CarModel;->pixels:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1, v15}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/ByteBuffer;
 
-    .line 392
+    .line 404
     const/16 v7, 0x1401
 
     iget-object v8, v0, Lcom/veil/rear/CarModel;->pixels:Ljava/nio/ByteBuffer;
@@ -2236,12 +2333,12 @@
 
     invoke-static/range {v2 .. v8}, Landroid/opengl/GLES30;->glReadPixels(IIIIIILjava/nio/Buffer;)V
 
-    .line 393
+    .line 405
     const-string v1, "draw"
 
     invoke-static {v1}, Lcom/veil/rear/CarModel;->check(Ljava/lang/String;)V
 
-    .line 394
+    .line 406
     sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     const/16 v2, 0x2f8
@@ -2252,37 +2349,37 @@
 
     move-result-object v1
 
-    .line 395
+    .line 407
     iget-object v2, v0, Lcom/veil/rear/CarModel;->pixels:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v2, v15}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/ByteBuffer;
 
-    .line 396
+    .line 408
     iget-object v0, v0, Lcom/veil/rear/CarModel;->pixels:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1, v0}, Landroid/graphics/Bitmap;->copyPixelsFromBuffer(Ljava/nio/Buffer;)V
 
-    .line 397
+    .line 409
     invoke-virtual {v1, v15}, Landroid/graphics/Bitmap;->setDensity(I)V
 
-    .line 398
+    .line 410
     return-object v1
 .end method
 
 .method private static program(Ljava/lang/String;Ljava/lang/String;)I
     .locals 8
 
-    .line 271
+    .line 283
     invoke-static {}, Landroid/opengl/GLES30;->glCreateProgram()I
 
     move-result v0
 
-    .line 272
+    .line 284
     const/4 v1, 0x1
 
     new-array v1, v1, [I
 
-    .line 273
+    .line 285
     const v2, 0x8b30
 
     const v3, 0x8b31
@@ -2302,12 +2399,12 @@
 
     aget v6, v2, v5
 
-    .line 274
+    .line 286
     invoke-static {v6}, Landroid/opengl/GLES30;->glCreateShader(I)I
 
     move-result v7
 
-    .line 275
+    .line 287
     if-ne v6, v3, :cond_0
 
     move-object v6, p0
@@ -2320,28 +2417,28 @@
     :goto_1
     invoke-static {v7, v6}, Landroid/opengl/GLES30;->glShaderSource(ILjava/lang/String;)V
 
-    .line 276
+    .line 288
     invoke-static {v7}, Landroid/opengl/GLES30;->glCompileShader(I)V
 
-    .line 277
+    .line 289
     const v6, 0x8b81
 
     invoke-static {v7, v6, v1, v4}, Landroid/opengl/GLES30;->glGetShaderiv(II[II)V
 
-    .line 278
+    .line 290
     aget v6, v1, v4
 
     if-eqz v6, :cond_1
 
-    .line 279
+    .line 291
     invoke-static {v0, v7}, Landroid/opengl/GLES30;->glAttachShader(II)V
 
-    .line 273
+    .line 285
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_0
 
-    .line 278
+    .line 290
     :cond_1
     new-instance p0, Ljava/lang/IllegalStateException;
 
@@ -2353,24 +2450,24 @@
 
     throw p0
 
-    .line 281
+    .line 293
     :cond_2
     invoke-static {v0}, Landroid/opengl/GLES30;->glLinkProgram(I)V
 
-    .line 282
+    .line 294
     const p0, 0x8b82
 
     invoke-static {v0, p0, v1, v4}, Landroid/opengl/GLES30;->glGetProgramiv(II[II)V
 
-    .line 283
+    .line 295
     aget p0, v1, v4
 
     if-eqz p0, :cond_3
 
-    .line 284
+    .line 296
     return v0
 
-    .line 283
+    .line 295
     :cond_3
     new-instance p0, Ljava/lang/IllegalStateException;
 
@@ -2386,12 +2483,12 @@
 .method private release()V
     .locals 4
 
-    .line 432
+    .line 444
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->model:Lcom/veil/rear/GlbModel;
 
-    .line 433
+    .line 445
     iget-object v0, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
     sget-object v1, Landroid/opengl/EGL14;->EGL_NO_DISPLAY:Landroid/opengl/EGLDisplay;
@@ -2400,7 +2497,7 @@
 
     return-void
 
-    .line 434
+    .line 446
     :cond_0
     iget-object v0, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
@@ -2412,7 +2509,7 @@
 
     invoke-static {v0, v1, v2, v3}, Landroid/opengl/EGL14;->eglMakeCurrent(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;Landroid/opengl/EGLSurface;Landroid/opengl/EGLContext;)Z
 
-    .line 436
+    .line 448
     iget-object v0, p0, Lcom/veil/rear/CarModel;->surface:Landroid/opengl/EGLSurface;
 
     sget-object v1, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
@@ -2425,7 +2522,7 @@
 
     invoke-static {v0, v1}, Landroid/opengl/EGL14;->eglDestroySurface(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;)Z
 
-    .line 437
+    .line 449
     :cond_1
     iget-object v0, p0, Lcom/veil/rear/CarModel;->context:Landroid/opengl/EGLContext;
 
@@ -2439,26 +2536,26 @@
 
     invoke-static {v0, v1}, Landroid/opengl/EGL14;->eglDestroyContext(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLContext;)Z
 
-    .line 438
+    .line 450
     :cond_2
     invoke-static {}, Landroid/opengl/EGL14;->eglReleaseThread()Z
 
-    .line 439
+    .line 451
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_DISPLAY:Landroid/opengl/EGLDisplay;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
-    .line 440
+    .line 452
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->surface:Landroid/opengl/EGLSurface;
 
-    .line 441
+    .line 453
     sget-object v0, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->context:Landroid/opengl/EGLContext;
 
-    .line 442
+    .line 454
     return-void
 .end method
 
@@ -2517,7 +2614,7 @@
         }
     .end annotation
 
-    .line 233
+    .line 245
     const/4 v0, 0x0
 
     invoke-static {v0}, Landroid/opengl/EGL14;->eglGetDisplay(I)Landroid/opengl/EGLDisplay;
@@ -2526,7 +2623,7 @@
 
     iput-object v1, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
-    .line 234
+    .line 246
     const/4 v1, 0x2
 
     new-array v2, v1, [I
@@ -2535,15 +2632,15 @@
 
     new-array v12, v3, [I
 
-    .line 235
+    .line 247
     iget-object v4, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
     invoke-static {v4, v2, v0, v2, v3}, Landroid/opengl/EGL14;->eglInitialize(Landroid/opengl/EGLDisplay;[II[II)Z
 
-    .line 236
+    .line 248
     new-array v2, v3, [Landroid/opengl/EGLConfig;
 
-    .line 237
+    .line 249
     iget-object v4, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
     const/16 v5, 0xb
@@ -2566,14 +2663,14 @@
 
     invoke-static/range {v4 .. v11}, Landroid/opengl/EGL14;->eglChooseConfig(Landroid/opengl/EGLDisplay;[II[Landroid/opengl/EGLConfig;II[II)Z
 
-    .line 239
+    .line 251
     aget v4, v12, v0
 
     const-string v5, "\u624b\u673a\u7684\u56fe\u5f62\u63a5\u53e3\u6ca1\u6709\u54cd\u5e94"
 
     if-eqz v4, :cond_2
 
-    .line 240
+    .line 252
     iget-object v4, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
     aget-object v6, v2, v0
@@ -2596,7 +2693,7 @@
 
     iput-object v4, p0, Lcom/veil/rear/CarModel;->context:Landroid/opengl/EGLContext;
 
-    .line 241
+    .line 253
     iget-object v4, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
     aget-object v2, v2, v0
@@ -2615,7 +2712,7 @@
 
     iput-object v2, p0, Lcom/veil/rear/CarModel;->surface:Landroid/opengl/EGLSurface;
 
-    .line 242
+    .line 254
     iget-object v2, p0, Lcom/veil/rear/CarModel;->display:Landroid/opengl/EGLDisplay;
 
     iget-object v4, p0, Lcom/veil/rear/CarModel;->surface:Landroid/opengl/EGLSurface;
@@ -2630,35 +2727,35 @@
 
     if-eqz v2, :cond_1
 
-    .line 244
+    .line 256
     new-array v2, v1, [I
 
     new-array v4, v9, [I
 
-    .line 245
+    .line 257
     invoke-static {v1, v2, v0}, Landroid/opengl/GLES30;->glGenFramebuffers(I[II)V
 
-    .line 246
+    .line 258
     invoke-static {v9, v4, v0}, Landroid/opengl/GLES30;->glGenRenderbuffers(I[II)V
 
-    .line 247
+    .line 259
     aget v6, v2, v0
 
     iput v6, p0, Lcom/veil/rear/CarModel;->drawInto:I
 
-    .line 248
+    .line 260
     aget v2, v2, v3
 
     iput v2, p0, Lcom/veil/rear/CarModel;->readFrom:I
 
-    .line 249
+    .line 261
     aget v2, v4, v0
 
     const v6, 0x8d41
 
     invoke-static {v6, v2}, Landroid/opengl/GLES30;->glBindRenderbuffer(II)V
 
-    .line 250
+    .line 262
     const/4 v2, 0x4
 
     const v7, 0x8058
@@ -2669,38 +2766,38 @@
 
     invoke-static {v6, v2, v7, v8, v9}, Landroid/opengl/GLES30;->glRenderbufferStorageMultisample(IIIII)V
 
-    .line 251
+    .line 263
     aget v10, v4, v3
 
     invoke-static {v6, v10}, Landroid/opengl/GLES30;->glBindRenderbuffer(II)V
 
-    .line 252
+    .line 264
     const v10, 0x81a6
 
     invoke-static {v6, v2, v10, v8, v9}, Landroid/opengl/GLES30;->glRenderbufferStorageMultisample(IIIII)V
 
-    .line 253
+    .line 265
     iget v2, p0, Lcom/veil/rear/CarModel;->drawInto:I
 
     const v10, 0x8d40
 
     invoke-static {v10, v2}, Landroid/opengl/GLES30;->glBindFramebuffer(II)V
 
-    .line 254
+    .line 266
     aget v0, v4, v0
 
     const v2, 0x8ce0
 
     invoke-static {v10, v2, v6, v0}, Landroid/opengl/GLES30;->glFramebufferRenderbuffer(IIII)V
 
-    .line 255
+    .line 267
     const v0, 0x8d00
 
     aget v3, v4, v3
 
     invoke-static {v10, v0, v6, v3}, Landroid/opengl/GLES30;->glFramebufferRenderbuffer(IIII)V
 
-    .line 256
+    .line 268
     invoke-static {v10}, Landroid/opengl/GLES30;->glCheckFramebufferStatus(I)I
 
     move-result v0
@@ -2709,25 +2806,25 @@
 
     if-ne v0, v3, :cond_0
 
-    .line 257
+    .line 269
     aget v0, v4, v1
 
     invoke-static {v6, v0}, Landroid/opengl/GLES30;->glBindRenderbuffer(II)V
 
-    .line 258
+    .line 270
     invoke-static {v6, v7, v8, v9}, Landroid/opengl/GLES30;->glRenderbufferStorage(IIII)V
 
-    .line 259
+    .line 271
     iget v0, p0, Lcom/veil/rear/CarModel;->readFrom:I
 
     invoke-static {v10, v0}, Landroid/opengl/GLES30;->glBindFramebuffer(II)V
 
-    .line 260
+    .line 272
     aget v0, v4, v1
 
     invoke-static {v10, v2, v6, v0}, Landroid/opengl/GLES30;->glFramebufferRenderbuffer(IIII)V
 
-    .line 261
+    .line 273
     const v0, 0x146900
 
     invoke-static {v0}, Ljava/nio/ByteBuffer;->allocateDirect(I)Ljava/nio/ByteBuffer;
@@ -2744,7 +2841,7 @@
 
     iput-object v0, p0, Lcom/veil/rear/CarModel;->pixels:Ljava/nio/ByteBuffer;
 
-    .line 262
+    .line 274
     const-string v0, "#version 300 es\nlayout(location=0) in vec3 at; layout(location=1) in vec3 normal; layout(location=2) in vec2 uv; layout(location=3) in vec4 tint;\nuniform mat4 place,all; uniform mat3 turn; out vec3 world,facing; out vec2 point; out vec4 shade;\nvoid main(){vec4 p=place*vec4(at,1.);world=p.xyz;facing=turn*normal;point=uv;shade=tint;gl_Position=all*p;}"
 
     const-string v1, "#version 300 es\nprecision highp float;\nin vec3 world,facing; in vec2 point; in vec4 shade; out vec4 colour;\nuniform vec4 base; uniform vec3 glow,eye; uniform vec4 surface; uniform float cutoff,unlit; uniform ivec3 has;\nuniform sampler2D baseMap,surfaceMap,glowMap;\nvec3 lin(vec3 c){return pow(c,vec3(2.2));}\nfloat studio(vec3 d,float r){\n float s=mix(.10,.62,smoothstep(-.12-r*.6,.22+r*.6,d.y));\n s+=1.9*smoothstep(.62-.5*r,.86+.12*r,d.y)*(1.-.45*r);\n float band=(d.y-.27)/(.055+.35*r);\n s+=1.25*exp(-band*band)*(1.-.75*r)*smoothstep(.15,.7,abs(d.z));\n return s;}\nvoid main(){\n vec4 c=base*vec4(lin(shade.rgb),shade.a);\n if(has.x==1){vec4 t=texture(baseMap,point);c*=vec4(lin(t.rgb),t.a);}\n if(cutoff>=0.){if(c.a<cutoff)discard;c.a=1.;}\n float metal=surface.x,rough=surface.y;\n if(has.y==1){vec4 t=texture(surfaceMap,point);rough*=t.g;metal*=t.b;}\n rough=clamp(rough,.04,1.);\n vec3 light=glow;if(has.z==1)light*=lin(texture(glowMap,point).rgb);\n vec3 result;float alpha=surface.w>.5?c.a:1.;\n if(unlit>.5)result=(c.rgb+light)*alpha;\n else{\n  vec3 v=normalize(eye-world),n=normalize(facing);if(dot(n,v)<0.)n=-n;\n  float facingUs=clamp(dot(n,v),0.,1.),f=pow(1.-facingUs,5.);\n  vec3 f0=mix(vec3(.04),c.rgb,metal);\n  vec3 spec=(f0+(max(vec3(1.-rough),f0)-f0)*f)*studio(reflect(-v,n),rough);\n  spec+=surface.z*(.04+.96*f)*studio(reflect(-v,n),.04);\n  vec3 sun=normalize(vec3(-.35,.8,.6)),h=normalize(sun+v);\n  float power=2./(rough*rough*rough*rough+.002);\n  spec+=f0*pow(max(dot(n,h),0.),power)*min(6.,.12*(power+2.))*max(dot(n,sun),0.);\n  vec3 diff=c.rgb*(1.-metal)*(mix(.26,.78,n.y*.5+.5)+.62*max(dot(n,sun),0.));\n  result=diff*alpha+spec+light;}\n result=clamp(result*(2.51*result+.03)/(result*(2.43*result+.59)+.14),0.,1.);\n result=pow(result,vec3(1./2.2));\n alpha=max(alpha,max(result.r,max(result.g,result.b)));\n colour=vec4(result,alpha);}\n"
@@ -2755,7 +2852,7 @@
 
     iput v0, p0, Lcom/veil/rear/CarModel;->program:I
 
-    .line 263
+    .line 275
     const-string v0, "#version 300 es\nlayout(location=0) in vec2 at; uniform mat4 all; uniform vec3 ground; out vec2 point;\nvoid main(){point=at;gl_Position=all*vec4(at.x*ground.x,ground.y,at.y*ground.z,1.);}"
 
     const-string v1, "#version 300 es\nprecision highp float; in vec2 point; out vec4 colour;\nvoid main(){vec2 d=max(abs(point)-vec2(.62,.5),0.)/vec2(.38,.5);float a=1.-smoothstep(0.,1.,length(d));colour=vec4(0.,0.,0.,.55*a*a);}"
@@ -2766,10 +2863,10 @@
 
     iput v0, p0, Lcom/veil/rear/CarModel;->shadowProgram:I
 
-    .line 268
+    .line 280
     return-void
 
-    .line 256
+    .line 268
     :cond_0
     new-instance v0, Ljava/io/IOException;
 
@@ -2777,7 +2874,7 @@
 
     throw v0
 
-    .line 242
+    .line 254
     :cond_1
     new-instance v0, Ljava/io/IOException;
 
@@ -2785,7 +2882,7 @@
 
     throw v0
 
-    .line 239
+    .line 251
     :cond_2
     new-instance v0, Ljava/io/IOException;
 
@@ -2812,46 +2909,46 @@
 .method private static texture(Ljava/nio/ByteBuffer;I)I
     .locals 6
 
-    .line 209
+    .line 221
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->remaining()I
 
     move-result v0
 
     new-array v1, v0, [B
 
-    .line 210
+    .line 222
     invoke-virtual {p0, v1}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
 
-    .line 211
+    .line 223
     new-instance p0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {p0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 212
+    .line 224
     const/4 v2, 0x1
 
     iput-boolean v2, p0, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 213
+    .line 225
     const/4 v3, 0x0
 
     invoke-static {v1, v3, v0, p0}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 214
+    .line 226
     iget v4, p0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
     if-gtz v4, :cond_0
 
     return v3
 
-    .line 215
+    .line 227
     :cond_0
     iput-boolean v3, p0, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 216
+    .line 228
     iput-boolean v3, p0, Landroid/graphics/BitmapFactory$Options;->inPremultiplied:Z
 
-    .line 217
+    .line 229
     :goto_0
     iget v4, p0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
@@ -2883,18 +2980,18 @@
 
     goto :goto_0
 
-    .line 218
+    .line 230
     :cond_1
     invoke-static {v1, v3, v0, p0}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
     move-result-object p0
 
-    .line 219
+    .line 231
     if-nez p0, :cond_2
 
     return v3
 
-    .line 220
+    .line 232
     :cond_2
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
 
@@ -2910,44 +3007,44 @@
 
     move-result-object p0
 
-    .line 221
+    .line 233
     :cond_3
     new-array p1, v2, [I
 
-    .line 222
+    .line 234
     invoke-static {v2, p1, v3}, Landroid/opengl/GLES30;->glGenTextures(I[II)V
 
-    .line 223
+    .line 235
     aget v0, p1, v3
 
     const/16 v1, 0xde1
 
     invoke-static {v1, v0}, Landroid/opengl/GLES30;->glBindTexture(II)V
 
-    .line 224
+    .line 236
     invoke-static {v1, v3, p0, v3}, Landroid/opengl/GLUtils;->texImage2D(IILandroid/graphics/Bitmap;I)V
 
-    .line 225
+    .line 237
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 226
+    .line 238
     invoke-static {v1}, Landroid/opengl/GLES30;->glGenerateMipmap(I)V
 
-    .line 227
+    .line 239
     const/16 p0, 0x2801
 
     const/16 v0, 0x2703
 
     invoke-static {v1, p0, v0}, Landroid/opengl/GLES30;->glTexParameteri(III)V
 
-    .line 228
+    .line 240
     const/16 p0, 0x2800
 
     const/16 v0, 0x2601
 
     invoke-static {v1, p0, v0}, Landroid/opengl/GLES30;->glTexParameteri(III)V
 
-    .line 229
+    .line 241
     aget p0, p1, v3
 
     return p0

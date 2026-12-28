@@ -3,15 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/veil/rear/Panel$IntChange;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
+.field public final synthetic f$1:Ljava/lang/Runnable;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Ljava/lang/Runnable;)V
     .locals 0
 
     .line 0
@@ -19,18 +21,22 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda19;->f$0:Lcom/veil/rear/Panel;
 
+    iput-object p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda19;->f$1:Ljava/lang/Runnable;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final on(I)V
-    .locals 1
+.method public final run()V
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda19;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-virtual {v0, p1}, Lcom/veil/rear/Panel;->lambda$buildStaticBox$157$com-veil-rear-Panel(I)V
+    iget-object v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda19;->f$1:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$castByUser$140$com-veil-rear-Panel(Ljava/lang/Runnable;)V
 
     return-void
 .end method

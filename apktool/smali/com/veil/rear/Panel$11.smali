@@ -1,5 +1,5 @@
 .class Lcom/veil/rear/Panel$11;
-.super Landroid/view/ContextThemeWrapper;
+.super Landroid/content/ContextWrapper;
 .source "Panel.java"
 
 
@@ -17,33 +17,25 @@
 # instance fields
 .field final synthetic this$0:Lcom/veil/rear/Panel;
 
-.field final synthetic val$app:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lcom/veil/rear/Panel;Landroid/content/Context;ILjava/lang/String;)V
+.method constructor <init>(Lcom/veil/rear/Panel;Landroid/content/Context;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
-            0x0,
-            0x0,
-            0x1010
+            0x0
         }
         names = {
-            null,
-            null,
             null,
             null
         }
     .end annotation
 
-    .line 2895
-    iput-object p4, p0, Lcom/veil/rear/Panel$11;->val$app:Ljava/lang/String;
-
+    .line 3636
     iput-object p1, p0, Lcom/veil/rear/Panel$11;->this$0:Lcom/veil/rear/Panel;
 
-    invoke-direct {p0, p2, p3}, Landroid/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
+    invoke-direct {p0, p2}, Landroid/content/ContextWrapper;-><init>(Landroid/content/Context;)V
 
     return-void
 .end method
@@ -51,61 +43,58 @@
 
 # virtual methods
 .method public startIntentSender(Landroid/content/IntentSender;Landroid/content/Intent;IIILandroid/os/Bundle;)V
-    .locals 1
+    .locals 2
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Landroid/content/IntentSender$SendIntentException;
         }
     .end annotation
 
-    .line 2898
+    .line 3639
     iget-object v0, p0, Lcom/veil/rear/Panel$11;->this$0:Lcom/veil/rear/Panel;
 
-    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$fgetpressingLink(Lcom/veil/rear/Panel;)Z
+    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$fgetautoRefreshing(Lcom/veil/rear/Panel;)Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object p3, p0, Lcom/veil/rear/Panel$11;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-static {p3}, Lcom/veil/rear/Panel;->-$$Nest$fgetwaker(Lcom/veil/rear/Panel;)Lcom/veil/rear/WidgetWaker;
-
-    move-result-object p3
-
-    iget-object p4, p0, Lcom/veil/rear/Panel$11;->val$app:Ljava/lang/String;
-
-    invoke-virtual {p3, p4, p1, p2}, Lcom/veil/rear/WidgetWaker;->open(Ljava/lang/String;Landroid/content/IntentSender;Landroid/content/Intent;)V
-
-    goto :goto_0
-
-    .line 2899
-    :cond_0
-    iget-object v0, p0, Lcom/veil/rear/Panel$11;->this$0:Lcom/veil/rear/Panel;
-
-    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$fgetrefreshingLink(Lcom/veil/rear/Panel;)Z
+    invoke-static {p1}, Lcom/veil/rear/Panel;->-$$Nest$smopensPage(Landroid/content/IntentSender;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_0
 
-    iget-object p3, p0, Lcom/veil/rear/Panel$11;->this$0:Lcom/veil/rear/Panel;
+    const-string p1, "VeilWidget"
 
-    invoke-static {p3}, Lcom/veil/rear/Panel;->-$$Nest$fgetwaker(Lcom/veil/rear/Panel;)Lcom/veil/rear/WidgetWaker;
+    const-string p2, "its refresh opens a page: left to the user"
 
-    move-result-object p3
+    invoke-static {p1, p2}, Lcom/veil/rear/Log;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    iget-object p4, p0, Lcom/veil/rear/Panel$11;->val$app:Ljava/lang/String;
+    return-void
 
-    invoke-virtual {p3, p4, p1, p2}, Lcom/veil/rear/WidgetWaker;->look(Ljava/lang/String;Landroid/content/IntentSender;Landroid/content/Intent;)V
+    .line 3640
+    :cond_0
+    if-eqz p6, :cond_1
 
-    goto :goto_0
+    iget-object v0, p0, Lcom/veil/rear/Panel$11;->this$0:Lcom/veil/rear/Panel;
 
-    .line 2900
+    invoke-static {v0}, Lcom/veil/rear/Panel;->-$$Nest$fgetwaker(Lcom/veil/rear/Panel;)Lcom/veil/rear/WidgetWaker;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/veil/rear/WidgetWaker;->pagesOn()I
+
+    move-result v0
+
+    const-string v1, "android.activity.launchDisplayId"
+
+    invoke-virtual {p6, v1, v0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 3641
     :cond_1
-    invoke-super/range {p0 .. p6}, Landroid/view/ContextThemeWrapper;->startIntentSender(Landroid/content/IntentSender;Landroid/content/Intent;IIILandroid/os/Bundle;)V
+    invoke-super/range {p0 .. p6}, Landroid/content/ContextWrapper;->startIntentSender(Landroid/content/IntentSender;Landroid/content/Intent;IIILandroid/os/Bundle;)V
 
-    .line 2901
-    :goto_0
+    .line 3642
     return-void
 .end method

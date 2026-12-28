@@ -3,30 +3,34 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/ToIntFunction;
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic f$0:Lcom/veil/rear/Panel;
 
 
 # direct methods
-.method public synthetic constructor <init>()V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda154;->f$0:Lcom/veil/rear/Panel;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final applyAsInt(Ljava/lang/Object;)I
-    .locals 0
+.method public final run()V
+    .locals 1
 
     .line 0
-    check-cast p1, Landroid/appwidget/AppWidgetProviderInfo;
+    iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda154;->f$0:Lcom/veil/rear/Panel;
 
-    invoke-static {p1}, Lcom/veil/rear/Panel;->lambda$pickRearWidget$127(Landroid/appwidget/AppWidgetProviderInfo;)I
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$givePermissions$130$com-veil-rear-Panel()V
 
-    move-result p1
-
-    return p1
+    return-void
 .end method

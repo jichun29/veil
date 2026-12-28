@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final run()V
+.method public final onClick(Landroid/view/View;)V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/StaticView$$ExternalSyntheticLambda19;->f$0:Lcom/veil/rear/StaticView;
 
-    invoke-virtual {v0}, Lcom/veil/rear/StaticView;->lambda$startGestureLayer$8$com-veil-rear-StaticView()V
+    invoke-virtual {v0, p1}, Lcom/veil/rear/StaticView;->lambda$new$3$com-veil-rear-StaticView(Landroid/view/View;)V
 
     return-void
 .end method

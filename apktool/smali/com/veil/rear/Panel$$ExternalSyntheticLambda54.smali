@@ -9,11 +9,9 @@
 # instance fields
 .field public final synthetic f$0:Lcom/veil/rear/Panel;
 
-.field public final synthetic f$1:Z
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/veil/rear/Panel;Z)V
+.method public synthetic constructor <init>(Lcom/veil/rear/Panel;)V
     .locals 0
 
     .line 0
@@ -21,22 +19,18 @@
 
     iput-object p1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda54;->f$0:Lcom/veil/rear/Panel;
 
-    iput-boolean p2, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda54;->f$1:Z
-
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .locals 2
+    .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda54;->f$0:Lcom/veil/rear/Panel;
 
-    iget-boolean v1, p0, Lcom/veil/rear/Panel$$ExternalSyntheticLambda54;->f$1:Z
-
-    invoke-virtual {v0, v1}, Lcom/veil/rear/Panel;->lambda$refreshCatalog$73$com-veil-rear-Panel(Z)V
+    invoke-virtual {v0}, Lcom/veil/rear/Panel;->lambda$givePermissions$129$com-veil-rear-Panel()V
 
     return-void
 .end method
