@@ -371,7 +371,7 @@ public class HomeTabs {
 
             addGuideRow(p, card, "01", "授权 Shizuku", "按引导开启权限，Veil 才能把画面投到背屏");
             addGuideRow(p, card, "02", "绑定车控小组件", "在桌面添加官方小组件，用来读取车况");
-            addGuideRow(p, card, "03", "开始投屏", "在车机背屏打开 Veil，选择「车况」即可");
+            addGuideRow(p, card, "03", "开始投屏", "在小米背屏打开 Veil，选择「车况」即可");
         }
     }
 
