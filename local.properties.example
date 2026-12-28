@@ -1,0 +1,5 @@
+# 复制为 local.properties 后填写；local.properties 不入库
+GITEA_API=https://git.jichun29.cc.cd/api/v1
+GITEA_OWNER=jichun29
+GITEA_REPO=veil-logs
+GITEA_TOKEN=your-token-here
